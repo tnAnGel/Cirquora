@@ -50,7 +50,10 @@ async fn migration_creates_tables_on_existing_v3_database() {
     {
         let st = Storage::open(&path).await.unwrap();
         let latest = st.schema_version().await.unwrap();
-        assert!(latest >= 4, "the stats tables arrived with schema version 4");
+        assert!(
+            latest >= 4,
+            "the stats tables arrived with schema version 4"
+        );
         st.close().await;
     }
     // Downgrade the bookkeeping to v3 to emulate a database created by the previous release.

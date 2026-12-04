@@ -139,11 +139,12 @@ fn trusted_daemon_file(p: &Path) -> bool {
     {
         use std::os::unix::fs::MetadataExt;
         let me = crate::single::euid();
-        if meta.mode() & 0o022 != 0 || (meta.uid() != me && meta.uid() != 0) {
-            return false;
-        }
+        !(meta.mode() & 0o022 != 0 || (meta.uid() != me && meta.uid() != 0))
     }
-    true
+    #[cfg(not(unix))]
+    {
+        true
+    }
 }
 
 /// Where to find `cirquora-daemon`, never through `PATH`. Trusted locations only:

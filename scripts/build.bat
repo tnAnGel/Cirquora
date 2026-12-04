@@ -899,9 +899,8 @@ rem running steps with a progress bar
 rem ===========================================================================
 :now
 rem NOWS = seconds since midnight (handles leading zeros)
-for /f "tokens=1-3 delims=:.,; " %%a in ("%TIME: =0%") do (
-  set /a NOWS=(1%%a-100)*3600+(1%%b-100)*60+(1%%c-100)
-)
+set "NOWT=%TIME: =0%"
+set /a NOWS=(1%NOWT:~0,2%-100)*3600+(1%NOWT:~3,2%-100)*60+(1%NOWT:~6,2%-100)
 exit /b 0
 
 :fmt_dur

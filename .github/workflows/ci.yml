@@ -61,7 +61,7 @@ jobs:
         run: scripts/release/check-version.sh
       - name: Release scripts
         run: |
-          shellcheck scripts/release/*.sh scripts/system/stage-helper-bins.sh
+          shellcheck -x -P SCRIPTDIR scripts/release/*.sh scripts/system/stage-helper-bins.sh
           v="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
           scripts/release/extract-notes.sh "$v" > /dev/null || echo "::warning::CHANGELOG.md has no section for $v yet"
           scripts/release/expected-assets.sh "$v" | sort | uniq -d | grep . && { echo "::error::duplicate asset names"; exit 1; } || true

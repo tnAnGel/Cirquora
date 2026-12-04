@@ -414,7 +414,11 @@ async fn drive(
     use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::SeqCst};
     measure_load().await;
     let quiet = t_quiet(plan.slow);
-    let cap = if plan.slow { Duration::from_secs(12) } else { Duration::from_secs(5) };
+    let cap = if plan.slow {
+        Duration::from_secs(12)
+    } else {
+        Duration::from_secs(5)
+    };
     // Ephemeral-port exhaustion (TIME_WAIT) is an OS limit, not a finding: back off and retry.
     let mut tries = 0;
     let s = loop {
@@ -452,7 +456,14 @@ async fn drive(
         while i < data.len() {
             if !gated && i >= plan.split {
                 let _ = wr.flush().await;
-                wait_until(&activity, &eof, &|| recvd.load(SeqCst) >= plan.gate_reply, cap, None).await;
+                wait_until(
+                    &activity,
+                    &eof,
+                    &|| recvd.load(SeqCst) >= plan.gate_reply,
+                    cap,
+                    None,
+                )
+                .await;
                 gated = true;
             }
             let lim = if gated { data.len() } else { plan.split };
@@ -487,7 +498,9 @@ async fn drive(
         let _ = wr.flush().await;
         if !stall {
             match plan.expect_len {
-                Some(n) => wait_until(&activity, &eof, &|| recvd.load(SeqCst) >= n, cap, None).await,
+                Some(n) => {
+                    wait_until(&activity, &eof, &|| recvd.load(SeqCst) >= n, cap, None).await
+                }
                 None => wait_until(&activity, &eof, &|| false, cap, Some(quiet)).await,
             }
             let _ = wr.shutdown().await;
@@ -556,8 +569,16 @@ fn plan_for(http: bool, auth: bool, data: &[u8], stall: bool) -> Plan {
     if stall {
         return Plan::default();
     }
-    match if http { model::http_connect(data, auth) } else { model::socks5(data, auth) } {
-        Verdict::Accept { class: Class::Public, consumed, .. } => {
+    match if http {
+        model::http_connect(data, auth)
+    } else {
+        model::socks5(data, auth)
+    } {
+        Verdict::Accept {
+            class: Class::Public,
+            consumed,
+            ..
+        } => {
             let exp = expected_reply(http, auth, data, consumed);
             let hs = exp.len() - (data.len() - consumed);
             Plan {
@@ -623,9 +644,16 @@ pub fn throttle_loopback_never_locks_out() -> Result<(), String> {
     block_on(async {
         let mock = MockEngine::new(MockBehavior::default());
         mock.start().await.map_err(|e| e.to_string())?;
-        let engine = Arc::new(RecEngine { inner: mock, seen: Mutex::new(vec![]) });
-        let mut cfg = cirquora_core::ProxyConfig::new("fz-throttle", 0, cirquora_core::Protocol::Socks5);
-        cfg.auth = Some(cirquora_core::ListenAuth { username: model::USER.into(), secret_ref: "x".into() });
+        let engine = Arc::new(RecEngine {
+            inner: mock,
+            seen: Mutex::new(vec![]),
+        });
+        let mut cfg =
+            cirquora_core::ProxyConfig::new("fz-throttle", 0, cirquora_core::Protocol::Socks5);
+        cfg.auth = Some(cirquora_core::ListenAuth {
+            username: model::USER.into(),
+            secret_ref: "x".into(),
+        });
         let mut l = ConnLimits::new(64, 1024);
         l.handshake_timeout = Duration::from_secs(2);
         l.auth_throttle = AuthThrottleConfig {
@@ -635,9 +663,15 @@ pub fn throttle_loopback_never_locks_out() -> Result<(), String> {
             base_delay: Duration::from_millis(1),
             max_delay: Duration::from_millis(4),
         };
-        let srv = ProxyServer::start(cfg, engine.clone() as Arc<dyn TorEngine>, GeoPolicy::default(), l, Some(model::PASS.to_string()))
-            .await
-            .map_err(|e| e.to_string())?;
+        let srv = ProxyServer::start(
+            cfg,
+            engine.clone() as Arc<dyn TorEngine>,
+            GeoPolicy::default(),
+            l,
+            Some(model::PASS.to_string()),
+        )
+        .await
+        .map_err(|e| e.to_string())?;
         let mk = |u: &[u8], p: &[u8]| {
             let mut v = vec![5, 1, 2, 1, u.len() as u8];
             v.extend(u);
@@ -650,14 +684,28 @@ pub fn throttle_loopback_never_locks_out() -> Result<(), String> {
         };
         for _ in 0..8 {
             let bad = mk(b"user", b"wrong");
-            drive(srv.local_addr(), &bad, Frag::Fixed(100_000), false, Plan::default()).await?;
+            drive(
+                srv.local_addr(),
+                &bad,
+                Frag::Fixed(100_000),
+                false,
+                Plan::default(),
+            )
+            .await?;
         }
         let good = mk(b"user", b"pw");
         let exp = [5u8, 2, 1, 0, 5, 0, 0, 1, 0, 0, 0, 0, 0, 0];
-        let plan = Plan { split: good.len(), gate_reply: 0, expect_len: Some(exp.len()), slow: false };
+        let plan = Plan {
+            split: good.len(),
+            gate_reply: 0,
+            expect_len: Some(exp.len()),
+            slow: false,
+        };
         let out = drive(srv.local_addr(), &good, Frag::Fixed(100_000), false, plan).await?;
         if out != exp {
-            return Err(format!("correct login after failures was not accepted: {out:02x?}"));
+            return Err(format!(
+                "correct login after failures was not accepted: {out:02x?}"
+            ));
         }
         if engine.seen.lock().unwrap().len() != 1 {
             return Err("correct login after failures was not forwarded exactly once".into());
