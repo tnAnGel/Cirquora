@@ -104,9 +104,9 @@ jobs:
           # ubuntu-22.04 keeps the glibc baseline at 2.35 (Debian 12, Ubuntu 22.04, Fedora 36+).
           - { platform: linux-x86_64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, native: true, required: true }
           - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, native: true, required: true }
-          - { platform: macos-arm64, runner: macos-14, target: aarch64-apple-darwin, native: true, required: true }
+          - { platform: macos-arm64, runner: macos-15, target: aarch64-apple-darwin, native: true, required: true }
           # macos-13 (Intel) was retired by GitHub: x86_64 is cross-compiled on the arm64 runner (not run there).
-          - { platform: macos-x86_64, runner: macos-14, target: x86_64-apple-darwin, native: false, required: true }
+          - { platform: macos-x86_64, runner: macos-15, target: x86_64-apple-darwin, native: false, required: true }
           - { platform: windows-x86_64, runner: windows-latest, target: x86_64-pc-windows-msvc, native: true, required: true }
           # Native ARM64 Windows runner (free for public repositories only); best effort.
           - { platform: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc, native: true, required: false }
@@ -153,8 +153,8 @@ jobs:
         include:
           - { platform: linux-x86_64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, bundles: "deb,rpm,appimage", required: true }
           - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, bundles: "deb,rpm,appimage", required: true }
-          - { platform: macos-arm64, runner: macos-14, target: aarch64-apple-darwin, bundles: "dmg,app", required: true }
-          - { platform: macos-x86_64, runner: macos-14, target: x86_64-apple-darwin, bundles: "dmg,app", required: true }
+          - { platform: macos-arm64, runner: macos-15, target: aarch64-apple-darwin, bundles: "dmg,app", required: true }
+          - { platform: macos-x86_64, runner: macos-15, target: x86_64-apple-darwin, bundles: "dmg,app", required: true }
           - { platform: windows-x86_64, runner: windows-latest, target: x86_64-pc-windows-msvc, bundles: "nsis,msi", required: true }
           - { platform: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc, bundles: "nsis,msi", required: false }
     defaults:

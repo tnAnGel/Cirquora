@@ -20,7 +20,7 @@ On Gitea/Forgejo (`act_runner`) expect to change: `runs-on` labels, the ARM and 
 - **workflows**: actionlint (docker image `rhysd/actionlint`, pinned tag) and YAML parsing of workflows, templates and config examples.
 - **versions**: `scripts/release/check-version.sh` (every declared version agrees: Cargo manifests and lockfiles, `tauri.conf.json`, `package.json` and its lock, `docs/openapi.yaml`), shellcheck of the release scripts, sanity checks of the asset list.
 - **msrv**: `cargo +1.94 check --workspace --all-targets --locked` (the manifests declare `rust-version = "1.94"`).
-- **rust** (matrix `ubuntu-24.04`, `macos-14`, `windows-latest`): `cargo fmt --check`, clippy `-D warnings` with `--all-features` and with default features, `cargo test --workspace --all-features --locked`, and (Linux only) `cargo doc` with warnings denied. The network tests (`crates/cirquora-engine-arti/tests/live.rs`, `crates/cirquora-engine-ctor/tests/live.rs`, the keychain test) are `#[ignore]`d in the code, so `cargo test` never touches the public Tor network. **The Windows test step is `continue-on-error`** (matrix field `test_experimental: true`) because the suite has never been run on Windows: a red step there is reported but does not block. When it has been green once, set the field to `false`.
+- **rust** (matrix `ubuntu-24.04`, `macos-15`, `windows-latest`): `cargo fmt --check`, clippy `-D warnings` with `--all-features` and with default features, `cargo test --workspace --all-features --locked`, and (Linux only) `cargo doc` with warnings denied. The network tests (`crates/cirquora-engine-arti/tests/live.rs`, `crates/cirquora-engine-ctor/tests/live.rs`, the keychain test) are `#[ignore]`d in the code, so `cargo test` never touches the public Tor network. **The Windows test step is `continue-on-error`** (matrix field `test_experimental: true`) because the suite has never been run on Windows: a red step there is reported but does not block. When it has been green once, set the field to `false`.
 - **standalone**: `benchmarks/` and `tests/e2e/` (own workspace and lockfile): fmt, clippy, tests.
 - **desktop-shell** (same three OSes): builds the UI first (`generate_context!` needs `frontendDist`), then fmt, clippy, tests of `apps/desktop/src-tauri`; installs the Tauri Linux system packages (`libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev`, `libssl-dev`, `patchelf`).
 - **build-script** (same three OSes): `scripts/build.sh|bat --list`, `all --selftest`, then a real `daemon cli` build through the script.
@@ -35,11 +35,11 @@ Common settings: `permissions: contents: read`, per-ref `concurrency` with cance
 | Label | Arch | Where used | Blocking |
 | --- | --- | --- | --- |
 | `ubuntu-24.04` | x86_64 | ci.yml | yes |
-| `macos-14` | arm64 | ci.yml; release (arm64 native, x86_64 cross-compiled) | yes |
+| `macos-15` | arm64 | ci.yml; release (arm64 native, x86_64 cross-compiled) | yes |
 | `windows-latest` | x86_64 | ci.yml; release | yes (Windows test step: no, see above) |
 | `ubuntu-22.04` | x86_64 | release (glibc 2.35 baseline for the Linux packages) | yes |
 | `ubuntu-22.04-arm`, `ubuntu-24.04-arm` | arm64 | release (22.04); nightly (24.04) | release: yes; nightly: no |
-| `macos-15-intel` | x86_64 | nightly only | no. `macos-13` was retired by GitHub, so the Intel Mac release build is cross-compiled on `macos-14` |
+| `macos-15-intel` | x86_64 | nightly only | no. `macos-13` was retired by GitHub, so the Intel Mac release build is cross-compiled on `macos-15` |
 | `windows-11-arm` | arm64 | release (best effort), nightly | no |
 
 ARM Linux/Windows runners are free only for **public** repositories; on a private repository they need paid larger runners and the job would queue indefinitely. That is why they are not in the per-push matrix of `ci.yml` (a queued job would keep every run pending), why the nightly ARM job is skipped on private repositories, and why `release.yml` assumes a public repository (the Linux arm64 release legs are required). Re-check the labels before relying on them; `actionlint` knows the labels of its own release date.

@@ -3,7 +3,7 @@ name: CI
 # Written for GitHub Actions. NOT YET EXECUTED on any runner: actionlint is clean and the same commands were
 # run locally (macOS arm64) where possible. See docs/ci.md for the job list and runner notes.
 #
-# Runner matrix: Linux x86_64 (ubuntu-24.04), macOS arm64 (macos-14) and Windows x86_64 (windows-latest) on every
+# Runner matrix: Linux x86_64 (ubuntu-24.04), macOS arm64 (macos-15) and Windows x86_64 (windows-latest) on every
 # push and pull request. ARM Linux/Windows and macOS Intel are NOT in this per-push matrix: the GitHub-hosted ARM
 # images are free only for public repositories (on a private one the job would queue forever and keep the run
 # pending), and macos-13 was retired. Those targets are built (and smoke-tested natively where the runner can run
@@ -95,7 +95,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, experimental: false, test_experimental: false }
-          - { os: macos-14, experimental: false, test_experimental: false } # Apple Silicon (arm64)
+          - { os: macos-15, experimental: false, test_experimental: false } # Apple Silicon (arm64)
           - { os: windows-latest, experimental: false, test_experimental: true }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -161,7 +161,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, experimental: false }
-          - { os: macos-14, experimental: false } # Apple Silicon (arm64)
+          - { os: macos-15, experimental: false } # Apple Silicon (arm64)
           - { os: windows-latest, experimental: false }
     defaults:
       run:
@@ -215,7 +215,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, experimental: false }
-          - { os: macos-14, experimental: false } # Apple Silicon (arm64)
+          - { os: macos-15, experimental: false } # Apple Silicon (arm64)
           - { os: windows-latest, experimental: false }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
