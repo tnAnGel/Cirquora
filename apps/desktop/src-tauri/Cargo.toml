@@ -28,7 +28,7 @@ mock-engine = ["cirquora-daemon/mock-engine", "cirquora-engine/mock-engine"]
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 # Bakes the helper-installer hashes into the executable (build.rs).
-sha2 = "0.10"
+sha2 = "0.11"
 serde_json = "1"
 
 [dependencies]
@@ -47,7 +47,7 @@ cirquora-daemon = { path = "../../../crates/cirquora-daemon" }
 cirquora-netd = { path = "../../../crates/cirquora-netd" }
 # privilege separation: service.json, the gateway control client, the service IPC policy (docs/system-mode-desktop.md)
 cirquora-system = { path = "../../../crates/cirquora-system" }
-sha2 = "0.10"
+sha2 = "0.11"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "process"] }
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }
