@@ -25,7 +25,7 @@ thiserror.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 # Data-channel session tokens (src/datapipe.rs).
-getrandom = "0.3"
+getrandom = "0.4"
 
 # TUN hand-off (src/tunfd.rs, narrow documented `unsafe` for TUNSETIFF) and SCM_RIGHTS (rustix: safe API).
 [target.'cfg(unix)'.dependencies]

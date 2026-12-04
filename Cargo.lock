@@ -1032,7 +1032,7 @@ version = "0.9.8"
 dependencies = [
  "async-trait",
  "cirquora-core",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "libc",
  "rand 0.8.8",
  "rustix",
@@ -1666,7 +1666,7 @@ dependencies = [
  "quote",
  "sha3",
  "strum",
- "syn 3.0.10",
+ "syn 2.0.119",
  "unicode-ident",
  "void",
 ]
