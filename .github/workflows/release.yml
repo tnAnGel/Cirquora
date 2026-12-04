@@ -415,14 +415,18 @@ jobs:
           api() { gh api "$@"; }
           repo="$GITHUB_REPOSITORY"
 
-          # 1. find or create the DRAFT release for the tag (a published one is never touched)
+          # 1. find the release for the tag. A release page you published by hand (with this tag) is kept as it is:
+          #    its title, notes and pre-release flag stay yours and the files are simply added to it. Otherwise a
+          #    draft is created (or reused) and published only after every file is verified.
           existing="$(api "repos/$repo/releases" --paginate \
             --jq ".[] | select(.tag_name==\"$TAG\") | \"\(.id) \(.draft)\"" | head -n1 || true)"
-          if [ -n "$existing" ] && [ "${existing#* }" != true ]; then
-            echo "::error::a published release for $TAG already exists; delete it or use a new tag"; exit 1
-          fi
           pre=false; [ "$PRERELEASE" = true ] && pre=true
-          if [ -n "$existing" ]; then
+          keep_published=false
+          if [ -n "$existing" ] && [ "${existing#* }" != true ]; then
+            id="${existing% *}"
+            keep_published=true
+            echo "release $id for $TAG is already published: adding the files to it, title and notes are not changed"
+          elif [ -n "$existing" ]; then
             id="${existing% *}"
             echo "reusing draft release $id"
             api -X PATCH "repos/$repo/releases/$id" -f name="Cirquora $TAG" -F prerelease=$pre -F body=@release-notes.md > /dev/null
@@ -454,9 +458,17 @@ jobs:
             local_size="$(wc -c < "assets/$name" | tr -d ' ')"
             [ "$state" = uploaded ] && [ "$size" = "$local_size" ] || { echo "::error::$name state=$state size=$size (local $local_size)"; fail=1; }
           done < <(scripts/release/expected-assets.sh "$TAG")
-          [ "$fail" = 0 ] || { echo "::error::asset verification failed; the release stays a DRAFT (id $id)"; exit 1; }
+          if [ "$fail" != 0 ]; then
+            if [ "$keep_published" = true ]; then echo "::error::asset verification failed for the published release $id (files are missing or incomplete)"
+            else echo "::error::asset verification failed; the release stays a DRAFT (id $id)"; fi
+            exit 1
+          fi
 
-          # 4. publish
+          # 4. publish (a release you already published is left as it is)
+          if [ "$keep_published" = true ]; then
+            api "repos/$repo/releases/$id" --jq '"files added to: \(.html_url) draft=\(.draft) prerelease=\(.prerelease)"'
+            exit 0
+          fi
           if [ "$pre" = true ]; then
             api -X PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true > /dev/null
           else

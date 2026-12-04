@@ -17,7 +17,7 @@ How a release is prepared, built, published and verified. **No release has been 
 
 - The first public version, **0.9.8**, is a beta: it is published as a GitHub pre-release (every version below 1.0.0, and every version with a suffix, is).
 - A platform is listed as supported only if **this exact build** was installed on real hardware or a clean VM of that platform and the core scenarios were run (start, create an endpoint, proxy a request, stop cleanly). The release notes say what is and is not verified; the file list is not a support claim.
-- No half-published release: the workflow creates a **draft**, uploads everything, re-reads the asset list from the API, and only then publishes. Any failure leaves a draft you can inspect or delete.
+- No half-published release: the workflow creates a **draft**, uploads everything, re-reads the asset list from the API, and only then publishes. Any failure leaves a draft you can inspect or delete. Two ways to release: push the tag and let the workflow create the page, or publish the page yourself with the tag and let the workflow attach the files.
 - Nothing needs a signing certificate. Builds are unsigned (macOS: ad-hoc), and the docs say so ([installing.md](installing.md#unsigned-builds-gatekeeper-and-smartscreen)). Signing is claimed only when the credentials were actually used.
 - Checksums protect against corruption, not against a compromised release page.
 
@@ -51,7 +51,7 @@ How a release is prepared, built, published and verified. **No release has been 
 4. **sbom** (optional): CycloneDX SBOMs for the Rust and npm trees in one tarball.
 5. **assemble**: downloads everything, compares the files with `scripts/release/expected-assets.sh <version>` (required, optional; stray files are an error too), fails if a required file is missing or empty, writes `SHA256SUMS`, uploads the set as `release-assets`.
 6. **attest** (optional, publishing runs only): build-provenance attestation for every file; `continue-on-error`.
-7. **publish** (publishing runs only): fills `.github/RELEASE_TEMPLATE.md` and the changelog section into the notes, creates (or reuses) a **draft** release for the tag, uploads every file, **re-reads** the asset list (names, state, size equal to the local file), and flips the draft to published (pre-release when applicable). An already published release for the tag is never modified.
+7. **publish** (publishing runs only): fills `.github/RELEASE_TEMPLATE.md` and the changelog section into the notes, creates (or reuses) a **draft** release for the tag, uploads every file, **re-reads** the asset list (names, state, size equal to the local file), and flips the draft to published (pre-release when applicable). If you already published the release page by hand (Releases -> Draft a new release, with the tag `0.9.8`), the workflow keeps its title, notes and pre-release flag and only adds the files to it; creating that page also creates the tag, which starts the build.
 8. **docker** (tag pushes only): `docker.yml` builds the daemon image, smoke-tests it and pushes `ghcr.io/<owner>/<repo>-daemon` for `linux/amd64` and `linux/arm64`. It runs in parallel and does not gate the release.
 
 ### Asset names
