@@ -21,7 +21,6 @@ use std::net::{IpAddr, SocketAddr};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex as StdMutex};
 use std::time::{Duration, Instant};
-use tokio::io::AsyncWriteExt;
 use tokio::net::TcpStream;
 use tokio::sync::{watch, Mutex};
 use tokio::task::JoinHandle;
@@ -454,6 +453,7 @@ impl CTorEngine {
 async fn write_private(path: &std::path::Path, data: &[u8]) -> Result<()> {
     #[cfg(unix)]
     {
+        use tokio::io::AsyncWriteExt;
         let mut f = tokio::fs::OpenOptions::new()
             .write(true)
             .create(true)

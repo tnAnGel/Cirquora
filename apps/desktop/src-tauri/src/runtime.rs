@@ -132,18 +132,15 @@ fn trusted_daemon_file(p: &Path) -> bool {
     let Ok(meta) = std::fs::metadata(p) else {
         return false;
     };
-    if !meta.is_file() {
-        return false;
-    }
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;
         let me = crate::single::euid();
-        !(meta.mode() & 0o022 != 0 || (meta.uid() != me && meta.uid() != 0))
+        meta.is_file() && meta.mode() & 0o022 == 0 && (meta.uid() == me || meta.uid() == 0)
     }
     #[cfg(not(unix))]
     {
-        true
+        meta.is_file()
     }
 }
 
