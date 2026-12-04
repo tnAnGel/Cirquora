@@ -134,7 +134,7 @@ jobs:
           smoke=""; [ "${{ matrix.native }}" = true ] && smoke="--smoke"
           scripts/release/package-cli.sh "$TAG" "${{ matrix.platform }}" "target/${{ matrix.target }}/release" out $smoke
           ls -l out
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: asset-cli-${{ matrix.platform }}
           path: out/*
@@ -256,7 +256,7 @@ jobs:
           scripts/release/collect-desktop.sh "$TAG" "${{ matrix.platform }}" \
             "apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle" out "${{ steps.args.outputs.bundles }}"
           ls -l out
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: asset-desktop-${{ matrix.platform }}
           path: out/*
@@ -297,7 +297,7 @@ jobs:
                  --output-file "$GITHUB_WORKSPACE/sbom/npm-cirquora-ui.cdx.json")
           ls sbom
           tar -czf "out/cirquora-$TAG-sbom.tar.gz" -C sbom .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: asset-sbom
           path: out/*
@@ -343,7 +343,7 @@ jobs:
           [ "$missing" = 0 ] || { echo "::error::the asset list is incomplete; nothing will be published"; exit 1; }
           sha256sum -- * > SHA256SUMS
           cat SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets
           path: assets/*
