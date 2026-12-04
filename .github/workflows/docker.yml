@@ -1,6 +1,6 @@
 name: Docker
 
-# Builds the headless daemon image, smoke-tests it (mock engine, non-root, healthcheck) and pushes a
+# Builds the headless daemon image, smoke-tests it (non-root, healthcheck) and pushes a
 # multi-arch image to the container registry only for version tags (0.9.8, 0.9.8-beta.1; no leading v).
 # Tag builds are started by release.yml (workflow_call); a plain tag push does not trigger this file.
 # GitHub-specific: the registry is ghcr.io. On another host (e.g. a self-hosted Gitea/Forgejo registry),
@@ -59,7 +59,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Smoke test (mock engine, non-root, read-only root, healthcheck)
+      - name: Smoke test (non-root, read-only root, healthcheck)
         run: |
           set -euo pipefail
           docker volume create cq-smoke-data
@@ -67,7 +67,7 @@ jobs:
             --security-opt no-new-privileges:true \
             --tmpfs /tmp --tmpfs /run/cirquora:uid=10001,gid=10001,mode=0700 \
             -v cq-smoke-data:/var/lib/cirquora \
-            "$IMAGE_LOCAL" --engine mock \
+            "$IMAGE_LOCAL" \
             --data-dir /var/lib/cirquora --socket /run/cirquora/cirquora.sock
           uid=$(docker exec cq-smoke id -u 2>/dev/null || docker inspect -f '{{.Config.User}}' cq-smoke)
           echo "container user: $uid"
