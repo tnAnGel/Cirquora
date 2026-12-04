@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Privileged launchd DAEMON of the Cirquora helper (root, system domain), installed to
+     /Library/LaunchDaemons/dev.cirquora.netd.plist, binary in /Library/PrivilegedHelperTools/.
+     RunAtLoad + the helper's own start-up re-arm give boot persistence of the kill switch: the pf anchor
+     is loaded as soon as launchd starts the daemon, before any user logs in. KeepAlive restarts it after a crash;
+     pf rules live in the kernel and stay meanwhile. Do NOT use KeepAlive.SuccessfulExit tricks that
+     stop restarting: the helper must always come back.
+     Placeholders @BIN@ @CONFIG@ @LOG@ are filled in by scripts/system/install-macos.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.cirquora.netd</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--config</string>
+    <string>@CONFIG@</string>
+  </array>
+  <key>UserName</key>
+  <string>root</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>2</integer>
+  <key>ExitTimeOut</key>
+  <integer>20</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>AbandonProcessGroup</key>
+  <false/>
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>4096</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>RUST_LOG</key>
+    <string>info</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@LOG@</string>
+  <key>StandardErrorPath</key>
+  <string>@LOG@</string>
+</dict>
+</plist>

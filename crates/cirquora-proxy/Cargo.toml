@@ -1,0 +1,17 @@
+[package]
+name = "cirquora-proxy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+tokio.workspace = true
+tokio-util = { workspace = true, features = ["rt"] }
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+cirquora-engine = { workspace = true, features = ["mock-engine"] }

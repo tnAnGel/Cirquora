@@ -1,0 +1,32 @@
+[package]
+name = "cirquora-bench"
+version = "0.9.8"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+description = "Cirquora benchmark harness (Manager + MockEngine + loopback SOCKS5 clients). Not part of the product workspace."
+
+# Standalone: deliberately NOT a member of the root workspace.
+[workspace]
+
+[[bin]]
+name = "cirquora-bench"
+path = "src/main.rs"
+
+[dependencies]
+cirquora-core = { path = "../crates/cirquora-core" }
+cirquora-engine = { path = "../crates/cirquora-engine", features = ["mock-engine"] }
+cirquora-daemon = { path = "../crates/cirquora-daemon", default-features = false, features = ["mock-engine"] }
+cirquora-metrics = { path = "../crates/cirquora-metrics" }
+cirquora-proxy = { path = "../crates/cirquora-proxy" }
+cirquora-storage = { path = "../crates/cirquora-storage" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+libc = "0.2"
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+debug = false

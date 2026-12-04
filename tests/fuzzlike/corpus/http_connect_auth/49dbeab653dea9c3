@@ -1,0 +1,5 @@
+CONNECT y0n-.z4bwl_716-o.com:14253 HTTP/1.1
+Host: y0n-.z4bwl_716-o.com
+Proxy-Authorization: Basic dXNlcjpwdw==
+User-Agent: curl/8.0
+

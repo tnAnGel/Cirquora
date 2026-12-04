@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "resources": {
+      "helper-bin/cirquora-netd": "system/bin/cirquora-netd",
+      "helper-bin/cirquora-restore": "system/bin/cirquora-restore",
+      "helper-bin/cirquora-gateway": "system/bin/cirquora-gateway",
+      "helper-bin/cirquora-daemon": "system/bin/cirquora-daemon",
+      "helper-bin/cirquora-svc-check": "system/bin/cirquora-svc-check"
+    }
+  }
+}

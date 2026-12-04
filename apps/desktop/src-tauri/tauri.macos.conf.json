@@ -1,0 +1,27 @@
+{
+  "bundle": {
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "macOS": {
+      "signingIdentity": "-",
+      "hardenedRuntime": true,
+      "entitlements": "../../../scripts/macos/entitlements.plist"
+    },
+    "resources": {
+      "../../../scripts/system/install-macos.sh": "system/scripts/system/install-macos.sh",
+      "../../../scripts/system/uninstall-macos.sh": "system/scripts/system/uninstall-macos.sh",
+      "../../../scripts/system/restore-macos.sh": "system/scripts/system/restore-macos.sh",
+      "../../../scripts/system/verify-clean.sh": "system/scripts/system/verify-clean.sh",
+      "../../../scripts/system/lib.sh": "system/scripts/system/lib.sh",
+      "../../../deploy/netd/dev.cirquora.netd.plist": "system/deploy/netd/dev.cirquora.netd.plist",
+      "../../../deploy/netd/dev.cirquora.netd.smappservice.plist": "system/deploy/netd/dev.cirquora.netd.smappservice.plist",
+      "../../../deploy/netd/dev.cirquora.gateway.plist": "system/deploy/netd/dev.cirquora.gateway.plist",
+      "../../../deploy/netd/dev.cirquora.engine.plist": "system/deploy/netd/dev.cirquora.engine.plist",
+      "../../../deploy/netd/netd.json.example": "system/deploy/netd/netd.json.example",
+      "../../../deploy/netd/service.json.example": "system/deploy/netd/service.json.example",
+      "../../../deploy/netd/RESTORE.txt": "system/deploy/netd/RESTORE.txt"
+    }
+  }
+}

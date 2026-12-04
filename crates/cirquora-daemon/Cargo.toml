@@ -1,0 +1,95 @@
+[package]
+name = "cirquora-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cirquora daemon: endpoint pool manager (library) and headless daemon binary"
+
+[lib]
+name = "cirquora_daemon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cirquora-daemon"
+path = "src/main.rs"
+
+# The controller of whole-system mode (privilege separation, docs/system-mode-architecture.md section 13): the only
+# peer of the privileged helper. It runs NO Tor, NO packet parsing and NO DNS; it forwards the engine service's safe
+# requests to the helper and executes the unsafe ones only under a user grant.
+[[bin]]
+name = "cirquora-gateway"
+path = "src/bin/cirquora-gateway.rs"
+required-features = ["system"]
+
+[features]
+# The real Tor backend is part of the default build: a mock-only daemon is not a product.
+default = ["arti", "ctor", "keychain", "system"]
+arti = ["dep:cirquora-engine-arti"]
+# C Tor backend (drives the official `tor` binary, which must be installed separately).
+ctor = ["dep:cirquora-engine-ctor"]
+# In-process fake Tor engine for tests and development (`--engine mock`). NOT in default/release builds.
+mock-engine = ["cirquora-engine/mock-engine"]
+# Whole-system ("direct connect") mode: SystemController + privileged helper client (docs/system-mode.md).
+system = ["dep:cirquora-system", "dep:cirquora-netd", "dep:cirquora-tunstack"]
+# Optional loopback-only HTTP API (still disabled at runtime unless `api_enabled` is set).
+http-api = ["dep:axum"]
+# OS keychain `SecretResolver` (macOS Keychain, Windows Credential Manager, Secret Service).
+keychain = ["dep:keyring"]
+# Windows Service mode: `cirquora-daemon service install|uninstall|run` (Windows only; no effect
+# on other platforms).
+windows-service = ["dep:windows-service"]
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+cirquora-proxy = { path = "../cirquora-proxy" }
+cirquora-health = { path = "../cirquora-health" }
+cirquora-metrics = { path = "../cirquora-metrics" }
+cirquora-storage = { path = "../cirquora-storage" }
+cirquora-ipc = { path = "../cirquora-ipc" }
+cirquora-geo = { path = "../cirquora-geo" }
+cirquora-stats = { path = "../cirquora-stats" }
+cirquora-system = { path = "../cirquora-system", optional = true }
+cirquora-netd = { path = "../cirquora-netd", optional = true }
+cirquora-tunstack = { path = "../cirquora-tunstack", optional = true }
+cirquora-engine-arti = { path = "../cirquora-engine-arti", optional = true }
+cirquora-engine-ctor = { path = "../cirquora-engine-ctor", optional = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal", "fs"] }
+tokio-util = { workspace = true, features = ["rt"] }
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+rand.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap = { version = "4", features = ["derive"] }
+axum = { version = "0.7", optional = true, default-features = false, features = ["http1", "tokio", "json"] }
+
+[target.'cfg(unix)'.dependencies]
+rlimit = "0.12"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"], optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-service = { version = "0.8", optional = true }
+keyring = { version = "3", default-features = false, features = ["windows-native"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["sync-secret-service", "crypto-rust", "vendored"], optional = true }
+
+[dev-dependencies]
+# Tests (and the daemon binary they spawn) use the fake engine.
+cirquora-daemon = { path = ".", default-features = false, features = ["mock-engine", "system"] }
+cirquora-system = { path = "../cirquora-system" }
+cirquora-netd = { path = "../cirquora-netd" }
+cirquora-lanes = { path = "../cirquora-lanes", features = ["testkit"] }
+cirquora-engine = { workspace = true, features = ["mock-engine"] }
+cirquora-geo = { path = "../cirquora-geo", features = ["testkit"] }
+tempfile = "3"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util"] }
+tower = { version = "0.5", features = ["util"] }

@@ -1,0 +1,10 @@
+{
+  "engine_uids": [998],
+  "controller_uids": [997],
+  "user_uids": [1000],
+  "netd_config": "/etc/cirquora/netd.json",
+  "ipc_socket": "/run/cirquora/daemon.sock",
+  "gateway_socket": "/run/cirquora-gateway/gateway.sock",
+  "control_socket": "/run/cirquora-control/control.sock",
+  "netd_socket": "/run/cirquora-netd/netd.sock"
+}

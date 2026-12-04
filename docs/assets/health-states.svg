@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Cirquora endpoint health states</title>
+  <desc id="d">Nine-state machine per endpoint. Stopped starts into Starting, then Bootstrapping or directly Ready. Ready and Healthy and Degraded are the serving states: probes move Ready to Healthy, failures move to Degraded, success returns to Healthy. A tripped breaker or engine failure leads to Recovering, which retries by returning to Starting or ends in Failed when exhausted. A fatal engine error leads to Failed. Failed restarts to Starting on a manual start. Stop from any live state goes through Stopping to Stopped.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1722"/>
+      <stop offset="1" stop-color="#08111a"/>
+    </linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".30"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".30"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".11"/></linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b" stop-opacity=".30"/><stop offset="1" stop-color="#64748b" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e" stop-opacity=".26"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".10"/></linearGradient>
+    <marker id="aData" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="aCtl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aIpc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+    <marker id="aSvc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444" stop-opacity=".30"/><stop offset="1" stop-color="#ef4444" stop-opacity=".11"/></linearGradient>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+    <marker id="aAmb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  </defs>
+  <rect width="1280" height="720" rx="20" fill="url(#bg)"/>
+  <rect x="240" y="50" width="1010" height="310" rx="18" fill="#60a5fa" fill-opacity="0.03" stroke="#60a5fa" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="770" y="72" font-size="11.5" fill="#60a5fa" text-anchor="start" font-weight="700" letter-spacing="1.5">ENGINE STARTING OR UP</text>
+  <rect x="700" y="100" width="530" height="240" rx="18" fill="#2dd4bf" fill-opacity="0.05" stroke="#2dd4bf" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="1030" y="120" font-size="11.5" fill="#2dd4bf" text-anchor="start" font-weight="700" letter-spacing="1.5">SERVING  ·  is_serving()</text>
+  <rect x="35" y="130" width="150" height="56" rx="13" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="110.0" y="164" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="middle">Stopped</text>
+  <rect x="270" y="130" width="150" height="56" rx="13" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="345.0" y="164" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Starting</text>
+  <rect x="470" y="130" width="170" height="56" rx="13" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="555.0" y="164" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Bootstrapping</text>
+  <rect x="730" y="130" width="150" height="56" rx="13" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="805.0" y="164" font-size="15" font-weight="700" fill="#e8fffb" text-anchor="middle">Ready</text>
+  <rect x="1040" y="130" width="150" height="56" rx="13" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="1115.0" y="164" font-size="15" font-weight="700" fill="#e8fffb" text-anchor="middle">Healthy</text>
+  <rect x="885" y="260" width="150" height="56" rx="13" fill="url(#gAmber)" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="960.0" y="294" font-size="15" font-weight="700" fill="#fff4dc" text-anchor="middle">Degraded</text>
+  <rect x="255" y="472" width="150" height="56" rx="13" fill="url(#gRed)" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="330.0" y="506" font-size="15" font-weight="700" fill="#ffe4e4" text-anchor="middle">Failed</text>
+  <rect x="565" y="472" width="150" height="56" rx="13" fill="url(#gAmber)" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="640.0" y="506" font-size="15" font-weight="700" fill="#fff4dc" text-anchor="middle">Recovering</text>
+  <rect x="30" y="472" width="150" height="56" rx="13" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="105.0" y="506" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="middle">Stopping</text>
+  <circle cx="110" cy="92" r="7" fill="#cbd5e1"/>
+  <path d="M110 100 V128" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <path d="M185 158 H268" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="226" y="148" font-size="11.5" fill="#cbd5e1" text-anchor="middle" font-weight="400" >start</text>
+  <path d="M420 158 H468" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="444" y="122" font-size="11" fill="#cbd5e1" text-anchor="middle" font-weight="400" >engine</text>
+  <text x="444" y="135" font-size="11" fill="#cbd5e1" text-anchor="middle" font-weight="400" >not ready</text>
+  <path d="M345 130 C345 60 790 60 790 128" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="568" y="76" font-size="11.5" fill="#cbd5e1" text-anchor="middle" font-weight="400" >engine ready · listener bound</text>
+  <path d="M640 158 H728" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="684" y="146" font-size="11" fill="#cbd5e1" text-anchor="middle" font-weight="400" >bootstrapped</text>
+  <path d="M880 158 H1038" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#aData)" fill="none"/>
+  <text x="960" y="148" font-size="11.5" fill="#99f6e4" text-anchor="middle" font-weight="400" >probe ok</text>
+  <path d="M850 188 C850 240 868 286 883 288" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+  <text x="838" y="236" font-size="11" fill="#fcd58a" text-anchor="end" font-weight="400" >probe failed ·</text>
+  <text x="838" y="250" font-size="11" fill="#fcd58a" text-anchor="end" font-weight="400" >passive error</text>
+  <path d="M1090 188 C1090 230 1062 268 1037 274" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+  <text x="1078" y="222" font-size="11" fill="#fcd58a" text-anchor="end" font-weight="400" >probe failed ·</text>
+  <text x="1078" y="236" font-size="11" fill="#fcd58a" text-anchor="end" font-weight="400" >passive error</text>
+  <path d="M1037 302 C1130 302 1150 240 1150 188" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#aData)" fill="none"/>
+  <text x="1160" y="260" font-size="11" fill="#99f6e4" text-anchor="start" font-weight="400" >probe ok ·</text>
+  <text x="1160" y="274" font-size="11" fill="#99f6e4" text-anchor="start" font-weight="400" >recovered</text>
+  <path d="M620 360 V470" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+  <text x="612" y="418" font-size="11.5" fill="#fcd58a" text-anchor="end" font-weight="400" >engine failed</text>
+  <path d="M900 340 V396 H690 V470" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+  <text x="795" y="388" font-size="11.5" fill="#fcd58a" text-anchor="middle" font-weight="400" >breaker tripped</text>
+  <path d="M590 472 C590 400 390 330 380 188" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+  <text x="470" y="330" font-size="11" fill="#fcd58a" text-anchor="middle" font-weight="400" >recovery timer</text>
+  <text x="470" y="344" font-size="11" fill="#fcd58a" text-anchor="middle" font-weight="400" >fired</text>
+  <path d="M565 500 H407" stroke="#f87171" stroke-width="2.2" marker-end="url(#aRed)" fill="none"/>
+  <text x="486" y="490" font-size="11" fill="#fca5a5" text-anchor="middle" font-weight="400" >recovery exhausted</text>
+  <path d="M282 360 V470" stroke="#f87171" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aRed)" fill="none"/>
+  <text x="272" y="418" font-size="11.5" fill="#fca5a5" text-anchor="end" font-weight="400" >engine fatal</text>
+  <path d="M335 472 V188" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#aIpc)" fill="none"/>
+  <text x="325" y="262" font-size="11.5" fill="#93c5fd" text-anchor="end" font-weight="400" >start</text>
+  <text x="325" y="277" font-size="11" fill="#93c5fd" text-anchor="end" font-weight="400" >(manual retry)</text>
+  <path d="M240 300 H140 V470" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="150" y="392" font-size="11.5" fill="#cbd5e1" text-anchor="start" font-weight="400" >stop</text>
+  <path d="M255 512 H182" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="218" y="502" font-size="11" fill="#cbd5e1" text-anchor="middle" font-weight="400" >stop</text>
+  <path d="M640 530 V600 H105 V530" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="380" y="592" font-size="11.5" fill="#cbd5e1" text-anchor="middle" font-weight="400" >stop (also from every state except Stopped and Stopping)</text>
+  <path d="M60 470 V188" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+  <text x="68" y="330" font-size="11" fill="#cbd5e1" text-anchor="start" font-weight="400" >listeners</text>
+  <text x="68" y="344" font-size="11" fill="#cbd5e1" text-anchor="start" font-weight="400" >closed</text>
+  <rect x="800" y="450" width="430" height="190" rx="13" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="1015.0" y="484" font-size="14" font-weight="700" fill="#eaf0f6" text-anchor="middle">Reading the diagram</text>
+  <text x="1015.0" y="506" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="526" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="544" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="564" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="582" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="602" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="1015.0" y="620" font-size="12" fill="#a9b8c8" text-anchor="middle"></text>
+  <text x="820" y="510" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >is_serving(): Ready, Healthy, Degraded</text>
+  <text x="820" y="528" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >is_problem(): Degraded, Recovering, Failed</text>
+  <text x="820" y="546" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >Self-loops (probe ok in Healthy, probe failed in Degraded)</text>
+  <text x="820" y="564" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >are not drawn. Recovering returns to Starting, never</text>
+  <text x="820" y="582" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >straight to Healthy. The circuit breaker, bounded retries</text>
+  <text x="820" y="600" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >and backoff with jitter keep one failing endpoint from</text>
+  <text x="820" y="618" font-size="11.5" fill="#a9b8c8" text-anchor="start" font-weight="400" >affecting the others.</text>
+  <text x="40" y="700" font-size="12.5" fill="#6fd0c2" text-anchor="start" font-weight="400" >State of one endpoint (HealthState). Transitions follow the table in cirquora-health.</text>
+
+</svg>

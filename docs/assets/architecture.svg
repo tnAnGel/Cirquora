@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Cirquora architecture</title>
+  <desc id="d">Your software connects to local proxy endpoints. Endpoints open streams through one shared TorEngine (Arti or C Tor) into the Tor network and on to destination sites. The Manager controls endpoints and the engine; the desktop app, CLI and HTTP API control the Manager over IPC. Storage and a local GeoIP database support the Manager.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1722"/>
+      <stop offset="1" stop-color="#08111a"/>
+    </linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".30"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".30"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".11"/></linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b" stop-opacity=".30"/><stop offset="1" stop-color="#64748b" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e" stop-opacity=".26"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".10"/></linearGradient>
+    <marker id="aData" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="aCtl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aIpc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+    <marker id="aSvc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+
+  <rect width="1280" height="700" rx="20" fill="url(#bg)"/>
+
+  <!-- control plane -->
+  <text x="330" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#60a5fa">CONTROL</text>
+  <g>
+    <rect x="330" y="56" width="210" height="58" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="435" y="82" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Desktop app</text>
+    <text x="435" y="101" font-size="12" fill="#9db4c8" text-anchor="middle">Tauri · embeds the Manager</text>
+    <rect x="570" y="56" width="170" height="58" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="655" y="82" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">cirquora CLI</text>
+    <text x="655" y="101" font-size="12" fill="#9db4c8" text-anchor="middle">scripts · cron · CI</text>
+    <rect x="770" y="56" width="210" height="58" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="875" y="82" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">HTTP API</text>
+    <text x="875" y="101" font-size="12" fill="#9db4c8" text-anchor="middle">optional · loopback · token</text>
+  </g>
+  <path d="M435 114 V176" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <path d="M655 114 V176" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <path d="M875 114 V176" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <text x="1000" y="140" font-size="12" fill="#7aa7e6">IPC: Unix socket / named pipe</text>
+  <text x="1000" y="157" font-size="11" fill="#6784a8">(or in-process in the desktop app)</text>
+
+  <!-- Cirquora container -->
+  <rect x="300" y="170" width="720" height="456" rx="18" fill="#14b8a6" fill-opacity=".045" stroke="#14b8a6" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="322" y="196" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2dd4bf">CIRQUORA  ·  daemon, or embedded in the desktop app</text>
+
+  <!-- manager -->
+  <rect x="330" y="212" width="660" height="70" rx="14" fill="url(#gPurple)" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="660" y="240" font-size="17" font-weight="700" fill="#efe9ff" text-anchor="middle">Manager</text>
+  <text x="660" y="264" font-size="13" fill="#c4b5fd" text-anchor="middle">pool  ·  unique exit IP  ·  “New IP” and rotation  ·  health and recovery  ·  limits</text>
+
+  <!-- endpoints -->
+  <rect x="330" y="338" width="260" height="104" rx="14" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="460" y="366" font-size="16" font-weight="700" fill="#e8fffb" text-anchor="middle">Proxy endpoints</text>
+  <text x="460" y="388" font-size="13" fill="#99f6e4" text-anchor="middle">SOCKS5 · HTTP CONNECT</text>
+  <text x="460" y="408" font-size="12.5" fill="#7ee8d8" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">127.0.0.1:10801 … :108NN</text>
+  <text x="460" y="428" font-size="12" fill="#6fd0c2" text-anchor="middle">one isolation key per endpoint</text>
+
+  <!-- TorEngine -->
+  <rect x="650" y="338" width="170" height="104" rx="14" fill="url(#gAmber)" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="735" y="366" font-size="16" font-weight="700" fill="#fff4dc" text-anchor="middle">TorEngine</text>
+  <text x="735" y="388" font-size="12.5" fill="#fcd58a" text-anchor="middle">one shared Tor client</text>
+  <text x="735" y="408" font-size="12" fill="#e9bd6c" text-anchor="middle">streams · circuits</text>
+  <text x="735" y="428" font-size="12" fill="#e9bd6c" text-anchor="middle">geo policy (fail-closed)</text>
+
+  <!-- backends -->
+  <rect x="860" y="314" width="130" height="52" rx="12" fill="url(#gRose)" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="925" y="337" font-size="14" font-weight="700" fill="#ffe4ea" text-anchor="middle">Arti</text>
+  <text x="925" y="355" font-size="11.5" fill="#fda4b5" text-anchor="middle">Rust, in-process</text>
+  <rect x="860" y="414" width="130" height="52" rx="12" fill="url(#gRose)" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="925" y="437" font-size="14" font-weight="700" fill="#ffe4ea" text-anchor="middle">C Tor</text>
+  <text x="925" y="455" font-size="11.5" fill="#fda4b5" text-anchor="middle">managed tor process</text>
+  <text x="925" y="391" font-size="11" fill="#c97a8a" text-anchor="middle">one at a time</text>
+
+  <!-- services -->
+  <text x="330" y="512" font-size="11" font-weight="700" letter-spacing="1.4" fill="#94a3b8">LOCAL SERVICES · NO TELEMETRY</text>
+  <rect x="330" y="526" width="200" height="76" rx="12" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.4"/>
+  <text x="430" y="552" font-size="14" font-weight="700" fill="#eaf0f6" text-anchor="middle">Storage</text>
+  <text x="430" y="572" font-size="11.5" fill="#a9b8c8" text-anchor="middle">SQLite: pools, groups,</text>
+  <text x="430" y="588" font-size="11.5" fill="#a9b8c8" text-anchor="middle">settings, bounded log</text>
+  <rect x="550" y="526" width="230" height="76" rx="12" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.4"/>
+  <text x="665" y="552" font-size="14" font-weight="700" fill="#eaf0f6" text-anchor="middle">GeoIP database</text>
+  <text x="665" y="572" font-size="11.5" fill="#a9b8c8" text-anchor="middle">GeoLite data, looked up locally;</text>
+  <text x="665" y="588" font-size="11.5" fill="#a9b8c8" text-anchor="middle">auto-updated through Tor</text>
+  <rect x="800" y="526" width="190" height="76" rx="12" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.4"/>
+  <text x="895" y="552" font-size="14" font-weight="700" fill="#eaf0f6" text-anchor="middle">Metrics</text>
+  <text x="895" y="572" font-size="11.5" fill="#a9b8c8" text-anchor="middle">coalesced, at most 4 updates/s</text>
+  <text x="895" y="588" font-size="11.5" fill="#a9b8c8" text-anchor="middle">to the UI</text>
+
+  <!-- manager control arrows -->
+  <path d="M460 282 V338" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <text x="472" y="318" font-size="11.5" fill="#b9a6f5">start · stop · limits</text>
+  <path d="M735 282 V338" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <text x="747" y="318" font-size="11.5" fill="#b9a6f5">probe exit · rotate</text>
+
+  <!-- data path -->
+  <rect x="40" y="338" width="220" height="104" rx="14" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="150" y="368" font-size="16" font-weight="700" fill="#e6eef5" text-anchor="middle">Your software</text>
+  <text x="150" y="391" font-size="12.5" fill="#9db4c8" text-anchor="middle">curl · browsers</text>
+  <text x="150" y="410" font-size="12.5" fill="#9db4c8" text-anchor="middle">scrapers · bots</text>
+  <text x="150" y="429" font-size="11.5" fill="#7d93a8" text-anchor="middle">any app with a proxy setting</text>
+  <path d="M260 390 H328" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M590 390 H648" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M820 372 C838 372 840 340 858 340" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M820 408 C838 408 840 440 858 440" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+
+  <!-- tor network -->
+  <circle cx="1150" cy="390" r="70" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.8"/>
+  <circle cx="1150" cy="390" r="70" fill="none" stroke="#14b8a6" stroke-opacity=".25" stroke-width="10"/>
+  <text x="1150" y="380" font-size="16" font-weight="700" fill="#e8fffb" text-anchor="middle">Tor network</text>
+  <text x="1150" y="402" font-size="12" fill="#99f6e4" text-anchor="middle">3 hops</text>
+  <text x="1150" y="419" font-size="12" fill="#99f6e4" text-anchor="middle">exit relays</text>
+  <path d="M990 340 C1040 340 1050 372 1080 376" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M990 440 C1040 440 1050 408 1080 404" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+
+  <rect x="1060" y="520" width="190" height="64" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="1155" y="547" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Destination sites</text>
+  <text x="1155" y="566" font-size="12" fill="#9db4c8" text-anchor="middle">see the exit relay’s IP</text>
+  <path d="M1150 460 V518" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <text x="1164" y="494" font-size="11.5" fill="#7ee8d8">exit IP</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#9db4c8">
+    <path d="M40 646 H76" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)"/><text x="88" y="650">traffic (DNS resolved at the exit)</text>
+    <path d="M330 646 H366" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)"/><text x="378" y="650">control</text>
+    <path d="M470 646 H506" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)"/><text x="518" y="650">IPC</text>
+  </g>
+  <text x="40" y="684" font-size="12.5" fill="#6fd0c2">One Tor client, many endpoints, one isolation key each. Exit-IP uniqueness is best effort (Cirquora probes and rotates); Tor does not guarantee it.</text>
+</svg>

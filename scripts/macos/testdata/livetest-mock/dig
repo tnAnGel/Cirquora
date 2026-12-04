@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+S="${MOCK_STATE:?}"; echo "dig $*" >>"$S/calls.log"
+ls "$S"/anchor.* >/dev/null 2>&1 && exit 9
+echo 93.184.216.34

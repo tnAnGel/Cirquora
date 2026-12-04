@@ -1,0 +1,4 @@
+{"id":null,"method":"restart_proxy","params":{"id":[1.5e-320,"a\u0000b"]},"protocol_version":18446744073709551615}
+{"id":1,"method":"geoip_status","params":{}}
+{"id":1,"method":"ping"}
+{"id":1.5,"method":"create_proxy","params":{"config":{"allow_external":false,"auth":null,"auto_start":false,"group":null,"id":"00dd756f-8ae1-4bb5-931a-878a51ca2938","listen_ip":"0.0.0.0","listen_port":-1,"name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","overrides":{"geo":null,"recovery":null,"rotation":null,"unique_exit":null},"protocol":"http_connect","rotation":null,"unique_exit":true}},"protocol_version":1}

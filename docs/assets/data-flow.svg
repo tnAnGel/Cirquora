@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 656" width="1320" height="656" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Cirquora data flow</title>
+  <desc id="d">Seven steps. 1: an application connects to a local proxy port using SOCKS5 or HTTP CONNECT. 2: the proxy listener checks limits and parses the request, leaving domain names unresolved. 3: it calls engine.connect with the isolation key and geo policy. 4: a Tor circuit and stream carry bytes copied both ways, with counters. 5: passive errors and probes feed the health state machine. 6: the metrics aggregator publishes bounded-rate snapshots. 7: storage receives config changes, activity log entries and aggregated stats. Failures return an error to the client with no direct fallback.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1722"/>
+      <stop offset="1" stop-color="#08111a"/>
+    </linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".30"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".30"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".11"/></linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b" stop-opacity=".30"/><stop offset="1" stop-color="#64748b" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e" stop-opacity=".26"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".10"/></linearGradient>
+    <marker id="aData" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="aCtl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aIpc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+    <marker id="aSvc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444" stop-opacity=".30"/><stop offset="1" stop-color="#ef4444" stop-opacity=".11"/></linearGradient>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+    <marker id="aAmb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  </defs>
+  <rect width="1320" height="656" rx="20" fill="url(#bg)"/>
+  <rect x="40" y="72" width="250" height="160" rx="13" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="165.0" y="120" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Application</text>
+  <text x="165.0" y="142" font-size="12" fill="#9db4c8" text-anchor="middle">curl · browser · scraper · bot</text>
+  <text x="165.0" y="161" font-size="12" fill="#9db4c8" text-anchor="middle">connects to 127.0.0.1:&lt;port&gt;</text>
+  <text x="165.0" y="180" font-size="12" fill="#9db4c8" text-anchor="middle">and speaks SOCKS5 or</text>
+  <text x="165.0" y="199" font-size="12" fill="#9db4c8" text-anchor="middle">HTTP CONNECT</text>
+  <rect x="370" y="72" width="250" height="160" rx="13" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="495.0" y="120" font-size="15" font-weight="700" fill="#e8fffb" text-anchor="middle">Proxy listener</text>
+  <text x="495.0" y="142" font-size="12" fill="#99f6e4" text-anchor="middle">checks per-endpoint and global</text>
+  <text x="495.0" y="161" font-size="12" fill="#99f6e4" text-anchor="middle">connection caps, then parses</text>
+  <text x="495.0" y="180" font-size="12" fill="#99f6e4" text-anchor="middle">the request. Domain names</text>
+  <text x="495.0" y="199" font-size="12" fill="#99f6e4" text-anchor="middle">stay unresolved</text>
+  <rect x="700" y="72" width="250" height="160" rx="13" fill="url(#gAmber)" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="825.0" y="120" font-size="15" font-weight="700" fill="#fff4dc" text-anchor="middle">TorEngine</text>
+  <text x="825.0" y="142" font-size="12" fill="#fcd58a" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">engine.connect(target,</text>
+  <text x="825.0" y="161" font-size="12" fill="#fcd58a" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">StreamOptions{isolation, geo})</text>
+  <text x="825.0" y="180" font-size="12" fill="#fcd58a" text-anchor="middle">builds or reuses a circuit for</text>
+  <text x="825.0" y="199" font-size="12" fill="#fcd58a" text-anchor="middle">the key and policy, or fails</text>
+  <rect x="1030" y="72" width="250" height="160" rx="13" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="1155.0" y="120" font-size="15" font-weight="700" fill="#e8fffb" text-anchor="middle">Tor circuit and stream</text>
+  <text x="1155.0" y="142" font-size="12" fill="#99f6e4" text-anchor="middle">3 hops to an exit relay,</text>
+  <text x="1155.0" y="161" font-size="12" fill="#99f6e4" text-anchor="middle">which opens the connection</text>
+  <text x="1155.0" y="180" font-size="12" fill="#99f6e4" text-anchor="middle">to the destination site;</text>
+  <text x="1155.0" y="199" font-size="12" fill="#99f6e4" text-anchor="middle">DNS is resolved at the exit</text>
+  <circle cx="60" cy="74" r="13" fill="#0c1722" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="60" y="78.5" font-size="13" fill="#60a5fa" text-anchor="middle" font-weight="700" >1</text>
+  <circle cx="390" cy="74" r="13" fill="#0c1722" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="390" y="78.5" font-size="13" fill="#2dd4bf" text-anchor="middle" font-weight="700" >2</text>
+  <circle cx="720" cy="74" r="13" fill="#0c1722" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="720" y="78.5" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="700" >3</text>
+  <path d="M290 152 H368" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M620 152 H698" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M950 152 H1028" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M825.0 72 V46 H495.0 V70" stroke="#f87171" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aRed)" fill="none"/>
+  <text x="660.0" y="36" font-size="12" fill="#fca5a5" text-anchor="middle" font-weight="400" >on failure: protocol-appropriate error to the client · no direct fallback</text>
+  <path d="M495.0 234 C495.0 310 1155.0 310 1155.0 234" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" marker-start="url(#aData)" fill="none"/>
+  <text x="825" y="258" font-size="12.5" fill="#7ee8d8" text-anchor="middle" font-weight="700" >bytes copied both ways</text>
+  <text x="825" y="274" font-size="11.5" fill="#6fd0c2" text-anchor="middle" font-weight="400" >byte and connection counters</text>
+  <circle cx="555.0" cy="282" r="13" fill="#0c1722" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="555.0" y="286.5" font-size="13" fill="#2dd4bf" text-anchor="middle" font-weight="700" >4</text>
+  <path d="M825 292 V352" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+  <path d="M230 352 H1090" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+  <text x="845" y="344" font-size="11.5" fill="#94a3b8" text-anchor="start" font-weight="400" >counters · errors · probe results</text>
+  <path d="M230 352 V398" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aSvc)" fill="none"/>
+  <path d="M660 352 V398" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aSvc)" fill="none"/>
+  <path d="M1090 352 V398" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aSvc)" fill="none"/>
+  <rect x="40" y="400" width="380" height="150" rx="13" fill="url(#gPurple)" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="230.0" y="443" font-size="15" font-weight="700" fill="#efe9ff" text-anchor="middle">Health state machine</text>
+  <text x="230.0" y="465" font-size="12" fill="#c4b5fd" text-anchor="middle">passive error counts and low-rate</text>
+  <text x="230.0" y="484" font-size="12" fill="#c4b5fd" text-anchor="middle">active probes (probe_exit) drive</text>
+  <text x="230.0" y="503" font-size="12" fill="#c4b5fd" text-anchor="middle">the endpoint state:</text>
+  <text x="230.0" y="522" font-size="12" fill="#c4b5fd" text-anchor="middle">Ready, Healthy, Degraded, ...</text>
+  <rect x="470" y="400" width="380" height="150" rx="13" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="660.0" y="443" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="middle">Metrics aggregator</text>
+  <text x="660.0" y="465" font-size="12" fill="#a9b8c8" text-anchor="middle">publishes bounded-rate snapshots</text>
+  <text x="660.0" y="484" font-size="12" fill="#a9b8c8" text-anchor="middle">to the UI, CLI and API:</text>
+  <text x="660.0" y="503" font-size="12" fill="#a9b8c8" text-anchor="middle">aggregates and state changes only,</text>
+  <text x="660.0" y="522" font-size="12" fill="#a9b8c8" text-anchor="middle">never per-connection events</text>
+  <rect x="900" y="400" width="380" height="150" rx="13" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="1090.0" y="452" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="middle">Storage (SQLite)</text>
+  <text x="1090.0" y="474" font-size="12" fill="#a9b8c8" text-anchor="middle">receives config changes,</text>
+  <text x="1090.0" y="494" font-size="12" fill="#a9b8c8" text-anchor="middle">bounded activity-log entries</text>
+  <text x="1090.0" y="512" font-size="12" fill="#a9b8c8" text-anchor="middle">and aggregated stats</text>
+  <circle cx="60" cy="402" r="13" fill="#0c1722" stroke="#8b5cf6" stroke-width="1.8"/>
+  <text x="60" y="406.5" font-size="13" fill="#8b5cf6" text-anchor="middle" font-weight="700" >5</text>
+  <circle cx="490" cy="402" r="13" fill="#0c1722" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="490" y="406.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700" >6</text>
+  <circle cx="920" cy="402" r="13" fill="#0c1722" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="920" y="406.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700" >7</text>
+  <g font-size="12" fill="#9db4c8">
+    <path d="M40 596 H76" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)"/><text x="88" y="600">traffic</text>
+    <path d="M170 596 H206" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aSvc)"/><text x="218" y="600">counters and events</text>
+    <path d="M400 596 H436" stroke="#f87171" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aRed)"/><text x="448" y="600">failure reply</text>
+  </g>
+  <text x="40" y="630" font-size="12.5" fill="#6fd0c2" text-anchor="start" font-weight="400" >There is no direct-connection fallback: if the engine cannot build a stream, the connection fails.</text>
+
+</svg>

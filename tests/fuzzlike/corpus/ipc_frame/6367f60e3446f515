@@ -1,0 +1,5 @@
+{"id":18446744073709551615,"method":"engine_status","params":[],"protocol_version":0}
+{"id":1,"method":"ping"}
+{"id":18446744073709551615,"method":"geoip_status","params":{},"protocol_version":-1}
+{"id":1,"method":"ping"}
+{"../../etc/passwd":{},"id":null,"method":"upsert_geo_profile","params":[false,null],"protocol_version":18446744073709551615}

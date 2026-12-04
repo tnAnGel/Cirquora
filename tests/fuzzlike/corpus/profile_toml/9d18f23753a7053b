@@ -1,0 +1,50 @@
+geo_profiles = ["../../etc/passwd", [], { xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx = 0.0 }]
+groups = -9223372036854775808
+schema_version = 1
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "17cf1922-46bd-4ebe-80a7-b17b9aabbe14"
+listen_ip = "127.0.0.1"
+listen_port = 59036
+name = """
+line
+break\r
+"""
+protocol = "socks5"
+rotation = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "791060a9-a9f6-4f8f-972c-a37d4c60988e"
+listen_ip = "bad"
+listen_port = 40823
+name = "tfnh7zmvw5"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.auth]
+secret_ref = """
+line
+break\r
+"""
+username = "‮evil​"
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "768bfc2e-1c38-4916-a902-8efb704f9bc8"
+listen_ip = "127.0.0.1"
+listen_port = 0
+name = "‮evil​"
+protocol = "socks5"
+unique_exit = true
+
+[proxies.overrides]

@@ -1,0 +1,4 @@
+CONNECT 157.64.70.242:65448 HTTP/1.1
+Host: 157.64.70.242
+Proxy-Connection: keep-alive
+

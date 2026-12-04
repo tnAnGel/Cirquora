@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-set-protection"
+description = "Enables the system_set_protection command without any pre-configured scope."
+commands.allow = ["system_set_protection"]
+
+[[permission]]
+identifier = "deny-system-set-protection"
+description = "Denies the system_set_protection command without any pre-configured scope."
+commands.deny = ["system_set_protection"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-settings-get"
+description = "Enables the system_settings_get command without any pre-configured scope."
+commands.allow = ["system_settings_get"]
+
+[[permission]]
+identifier = "deny-system-settings-get"
+description = "Denies the system_settings_get command without any pre-configured scope."
+commands.deny = ["system_settings_get"]

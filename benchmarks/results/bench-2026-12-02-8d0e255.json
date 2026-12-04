@@ -1,0 +1,2104 @@
+{
+  "environment": {
+    "backend": "MockEngine (in-process, no Tor)",
+    "commit": "8d0e255",
+    "cores": 16,
+    "cpu": "Apple M3 Max",
+    "date_utc": "2026-12-02",
+    "fd_soft_limit": "1048576",
+    "idle_secs": 10,
+    "kernel": "24.6.0",
+    "load_secs": 3,
+    "os": "Darwin 15.7.7",
+    "profile": "release",
+    "ram_gib": 48.0,
+    "repeats": 5,
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+    "tree_dirty": true
+  },
+  "limits": {
+    "after_release": {
+      "active_total": 0,
+      "fds": 18,
+      "new_connection_ok": true,
+      "rss_kib": 15776
+    },
+    "endpoint_cap": {
+      "codes": [
+        "limit_exceeded"
+      ],
+      "created": 50,
+      "rejected": 10
+    },
+    "flood_on_saturated_endpoint": {
+      "established_rtt_p99_ms_before": 0.705,
+      "established_rtt_p99_ms_during": 3.168,
+      "fds_after": 146,
+      "fds_before": 18,
+      "refused": 3000,
+      "rss_kib_after": 13856,
+      "rss_kib_before": 11008,
+      "unexpectedly_accepted": 0
+    },
+    "global_cap": {
+      "active_total_reported": 64,
+      "ep1_established": 32,
+      "ep1_refused": 8,
+      "ep2_established": 0,
+      "ep2_refused": 5
+    },
+    "limits": {
+      "max_endpoints": 50,
+      "per_endpoint": 32,
+      "total": 64
+    },
+    "per_endpoint_cap": {
+      "active_reported": 32,
+      "attempts": 100,
+      "established": 32,
+      "refused": 68
+    }
+  },
+  "scale": [
+    {
+      "n": 10,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4640,
+            "tasks": 1
+          },
+          "create_ms": 7.099458,
+          "idle": {
+            "cpu_pct_of_one_core": 0.09842175834399154,
+            "fds": 25,
+            "rss_kib": 9392,
+            "secs": 10,
+            "tasks": 28,
+            "threads": 19
+          },
+          "n": 10,
+          "open_rate": {
+            "connect_p50_ms": 1.837,
+            "connect_p95_ms": 10.767,
+            "connect_p99_ms": 18.448,
+            "conns_per_s": 9285.00434101808,
+            "cpu_pct_of_one_core": 129.00444600506123,
+            "errors": 0,
+            "fds_after": 25
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 185,
+            "fds_end": 10,
+            "live_streams": 40,
+            "ms": 1111.194459,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 108,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 6.605334,
+            "errors": 0,
+            "peak_rss_kib": 9008,
+            "rss_after_kib": 9232,
+            "serving": 10
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 294.9415852434727,
+            "errors": 0,
+            "exchanges_per_s": 48086.57601845134,
+            "mib_per_s": 751.3527502883022,
+            "payload_bytes": 16384,
+            "rss_kib": 21488,
+            "rtt_p50_ms": 1.222,
+            "rtt_p95_ms": 2.315,
+            "rtt_p99_ms": 3.221,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 29,
+            "batches_per_s_mean": 3.625,
+            "changed_rows_total": 65,
+            "churn_conns": 1978,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.536,
+            "start_stop_cycles": 363,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4544,
+            "tasks": 1
+          },
+          "create_ms": 1.518333,
+          "idle": {
+            "cpu_pct_of_one_core": 0.08588259517067487,
+            "fds": 25,
+            "rss_kib": 9456,
+            "secs": 10,
+            "tasks": 28,
+            "threads": 19
+          },
+          "n": 10,
+          "open_rate": {
+            "connect_p50_ms": 0.721,
+            "connect_p95_ms": 10.169,
+            "connect_p99_ms": 36.432,
+            "conns_per_s": 11358.87389759857,
+            "cpu_pct_of_one_core": 149.83703552284908,
+            "errors": 0,
+            "fds_after": 28
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 185,
+            "fds_end": 10,
+            "live_streams": 40,
+            "ms": 1275.89925,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 108,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.175916,
+            "errors": 0,
+            "peak_rss_kib": 9248,
+            "rss_after_kib": 9280,
+            "serving": 10
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 379.6922110521906,
+            "errors": 0,
+            "exchanges_per_s": 74679.04791206332,
+            "mib_per_s": 1166.8601236259894,
+            "payload_bytes": 16384,
+            "rss_kib": 22400,
+            "rtt_p50_ms": 0.787,
+            "rtt_p95_ms": 1.389,
+            "rtt_p99_ms": 2.791,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 29,
+            "batches_per_s_mean": 3.625,
+            "changed_rows_total": 86,
+            "churn_conns": 1982,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 245.106459,
+            "start_stop_cycles": 356,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4448,
+            "tasks": 1
+          },
+          "create_ms": 1.874458,
+          "idle": {
+            "cpu_pct_of_one_core": 0.1324255583237868,
+            "fds": 25,
+            "rss_kib": 9296,
+            "secs": 10,
+            "tasks": 28,
+            "threads": 19
+          },
+          "n": 10,
+          "open_rate": {
+            "connect_p50_ms": 1.608,
+            "connect_p95_ms": 3.41,
+            "connect_p99_ms": 31.33,
+            "conns_per_s": 15684.9879717317,
+            "cpu_pct_of_one_core": 373.051956622702,
+            "errors": 0,
+            "fds_after": 27
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 185,
+            "fds_end": 10,
+            "live_streams": 40,
+            "ms": 1111.841,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 108,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.309709,
+            "errors": 0,
+            "peak_rss_kib": 8928,
+            "rss_after_kib": 9168,
+            "serving": 10
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 398.61550753283075,
+            "errors": 0,
+            "exchanges_per_s": 73020.24110755556,
+            "mib_per_s": 1140.9412673055556,
+            "payload_bytes": 16384,
+            "rss_kib": 22128,
+            "rtt_p50_ms": 0.82,
+            "rtt_p95_ms": 1.535,
+            "rtt_p99_ms": 2.574,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 30,
+            "batches_per_s_mean": 3.75,
+            "changed_rows_total": 78,
+            "churn_conns": 1984,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 247.558333,
+            "start_stop_cycles": 361,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4480,
+            "tasks": 1
+          },
+          "create_ms": 1.438708,
+          "idle": {
+            "cpu_pct_of_one_core": 0.10860262946554802,
+            "fds": 25,
+            "rss_kib": 9328,
+            "secs": 10,
+            "tasks": 28,
+            "threads": 19
+          },
+          "n": 10,
+          "open_rate": {
+            "connect_p50_ms": 1.093,
+            "connect_p95_ms": 10.372,
+            "connect_p99_ms": 33.799,
+            "conns_per_s": 11254.86594984763,
+            "cpu_pct_of_one_core": 184.946299767572,
+            "errors": 0,
+            "fds_after": 39
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 185,
+            "fds_end": 10,
+            "live_streams": 40,
+            "ms": 1109.1091669999998,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 108,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.209625,
+            "errors": 0,
+            "peak_rss_kib": 8944,
+            "rss_after_kib": 8976,
+            "serving": 10
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 421.7769517790191,
+            "errors": 0,
+            "exchanges_per_s": 70737.84283915997,
+            "mib_per_s": 1105.2787943618746,
+            "payload_bytes": 16384,
+            "rss_kib": 22080,
+            "rtt_p50_ms": 0.871,
+            "rtt_p95_ms": 1.419,
+            "rtt_p99_ms": 2.185,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 29,
+            "batches_per_s_mean": 3.625,
+            "changed_rows_total": 77,
+            "churn_conns": 1984,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 249.092958,
+            "start_stop_cycles": 366,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4640,
+            "tasks": 1
+          },
+          "create_ms": 1.275,
+          "idle": {
+            "cpu_pct_of_one_core": 0.09852223931710052,
+            "fds": 25,
+            "rss_kib": 9280,
+            "secs": 10,
+            "tasks": 28,
+            "threads": 19
+          },
+          "n": 10,
+          "open_rate": {
+            "connect_p50_ms": 0.292,
+            "connect_p95_ms": 6.654,
+            "connect_p99_ms": 82.724,
+            "conns_per_s": 11829.227359228498,
+            "cpu_pct_of_one_core": 148.46656272400782,
+            "errors": 0,
+            "fds_after": 29
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 185,
+            "fds_end": 10,
+            "live_streams": 40,
+            "ms": 1212.430459,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 108,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 6.773208,
+            "errors": 0,
+            "peak_rss_kib": 9040,
+            "rss_after_kib": 9200,
+            "serving": 10
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 405.7639831345308,
+            "errors": 0,
+            "exchanges_per_s": 78459.68732905888,
+            "mib_per_s": 1225.932614516545,
+            "payload_bytes": 16384,
+            "rss_kib": 22272,
+            "rtt_p50_ms": 0.776,
+            "rtt_p95_ms": 1.273,
+            "rtt_p99_ms": 1.759,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 30,
+            "batches_per_s_mean": 3.75,
+            "changed_rows_total": 80,
+            "churn_conns": 1980,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 245.170959,
+            "start_stop_cycles": 361,
+            "window_secs": 8
+          }
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4384,
+            "tasks": 1
+          },
+          "create_ms": 69.89883400000001,
+          "idle": {
+            "cpu_pct_of_one_core": 0.3324026295968746,
+            "fds": 65,
+            "rss_kib": 10624,
+            "secs": 10,
+            "tasks": 108,
+            "threads": 19
+          },
+          "n": 50,
+          "open_rate": {
+            "connect_p50_ms": 1.435,
+            "connect_p95_ms": 6.274,
+            "connect_p99_ms": 13.906,
+            "conns_per_s": 11388.24351080233,
+            "cpu_pct_of_one_core": 144.2196985623567,
+            "errors": 0,
+            "fds_after": 66
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 865,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1120.367959,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 508,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.929375,
+            "errors": 0,
+            "peak_rss_kib": 10432,
+            "rss_after_kib": 10512,
+            "serving": 50
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 420.4445758214801,
+            "errors": 0,
+            "exchanges_per_s": 82116.47487978582,
+            "mib_per_s": 1283.0699199966534,
+            "payload_bytes": 16384,
+            "rss_kib": 23440,
+            "rtt_p50_ms": 0.733,
+            "rtt_p95_ms": 1.202,
+            "rtt_p99_ms": 2.02,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 436,
+            "churn_conns": 1998,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.481125,
+            "start_stop_cycles": 365,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4480,
+            "tasks": 1
+          },
+          "create_ms": 10.701667,
+          "idle": {
+            "cpu_pct_of_one_core": 0.28906384852844613,
+            "fds": 65,
+            "rss_kib": 10704,
+            "secs": 10,
+            "tasks": 108,
+            "threads": 19
+          },
+          "n": 50,
+          "open_rate": {
+            "connect_p50_ms": 1.738,
+            "connect_p95_ms": 2.13,
+            "connect_p99_ms": 2.193,
+            "conns_per_s": 17763.915291988316,
+            "cpu_pct_of_one_core": 601.9908084093843,
+            "errors": 0,
+            "fds_after": 65
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 865,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1108.893834,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 508,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.632334,
+            "errors": 0,
+            "peak_rss_kib": 10432,
+            "rss_after_kib": 10608,
+            "serving": 50
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 531.2021108587452,
+            "errors": 0,
+            "exchanges_per_s": 70589.74358439502,
+            "mib_per_s": 1102.9647435061722,
+            "payload_bytes": 16384,
+            "rss_kib": 23104,
+            "rtt_p50_ms": 0.889,
+            "rtt_p95_ms": 1.072,
+            "rtt_p99_ms": 1.187,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 415,
+            "churn_conns": 1998,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.322584,
+            "start_stop_cycles": 361,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4608,
+            "tasks": 1
+          },
+          "create_ms": 17.792458,
+          "idle": {
+            "cpu_pct_of_one_core": 0.2738915926178742,
+            "fds": 65,
+            "rss_kib": 8128,
+            "secs": 10,
+            "tasks": 108,
+            "threads": 19
+          },
+          "n": 50,
+          "open_rate": {
+            "connect_p50_ms": 1.678,
+            "connect_p95_ms": 2.077,
+            "connect_p99_ms": 2.233,
+            "conns_per_s": 18480.274616880808,
+            "cpu_pct_of_one_core": 564.955386222064,
+            "errors": 0,
+            "fds_after": 65
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 865,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1281.408042,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 508,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 9.603667,
+            "errors": 0,
+            "peak_rss_kib": 10336,
+            "rss_after_kib": 10544,
+            "serving": 50
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 528.7293605472311,
+            "errors": 0,
+            "exchanges_per_s": 70788.5767620058,
+            "mib_per_s": 1106.071511906341,
+            "payload_bytes": 16384,
+            "rss_kib": 21728,
+            "rtt_p50_ms": 0.874,
+            "rtt_p95_ms": 1.155,
+            "rtt_p99_ms": 1.439,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 416,
+            "churn_conns": 1996,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.806084,
+            "start_stop_cycles": 366,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4544,
+            "tasks": 1
+          },
+          "create_ms": 39.116958,
+          "idle": {
+            "cpu_pct_of_one_core": 0.24178181196319504,
+            "fds": 65,
+            "rss_kib": 10624,
+            "secs": 10,
+            "tasks": 108,
+            "threads": 19
+          },
+          "n": 50,
+          "open_rate": {
+            "connect_p50_ms": 1.766,
+            "connect_p95_ms": 2.853,
+            "connect_p99_ms": 4.696,
+            "conns_per_s": 16611.462347562425,
+            "cpu_pct_of_one_core": 381.98939250064694,
+            "errors": 0,
+            "fds_after": 65
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 865,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1107.236709,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 508,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.063459,
+            "errors": 0,
+            "peak_rss_kib": 9984,
+            "rss_after_kib": 10384,
+            "serving": 50
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 532.4402542400687,
+            "errors": 0,
+            "exchanges_per_s": 69010.96099807366,
+            "mib_per_s": 1078.296265594901,
+            "payload_bytes": 16384,
+            "rss_kib": 23120,
+            "rtt_p50_ms": 0.907,
+            "rtt_p95_ms": 1.096,
+            "rtt_p99_ms": 1.268,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 430,
+            "churn_conns": 1996,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 241.651125,
+            "start_stop_cycles": 366,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4464,
+            "tasks": 1
+          },
+          "create_ms": 10.866625,
+          "idle": {
+            "cpu_pct_of_one_core": 0.3799122252462318,
+            "fds": 65,
+            "rss_kib": 10640,
+            "secs": 10,
+            "tasks": 108,
+            "threads": 19
+          },
+          "n": 50,
+          "open_rate": {
+            "connect_p50_ms": 1.235,
+            "connect_p95_ms": 5.618,
+            "connect_p99_ms": 89.865,
+            "conns_per_s": 10976.456395612608,
+            "cpu_pct_of_one_core": 171.85504558725165,
+            "errors": 0,
+            "fds_after": 67
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 865,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1229.171083,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 508,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 7.853083000000001,
+            "errors": 0,
+            "peak_rss_kib": 10336,
+            "rss_after_kib": 10416,
+            "serving": 50
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 406.3757191924536,
+            "errors": 0,
+            "exchanges_per_s": 77514.19237032255,
+            "mib_per_s": 1211.1592557862898,
+            "payload_bytes": 16384,
+            "rss_kib": 23392,
+            "rtt_p50_ms": 0.774,
+            "rtt_p95_ms": 1.316,
+            "rtt_p99_ms": 2.054,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 430,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 247.104875,
+            "start_stop_cycles": 358,
+            "window_secs": 8
+          }
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4480,
+            "tasks": 1
+          },
+          "create_ms": 30.1705,
+          "idle": {
+            "cpu_pct_of_one_core": 0.774160059829321,
+            "fds": 115,
+            "rss_kib": 12288,
+            "secs": 10,
+            "tasks": 208,
+            "threads": 19
+          },
+          "n": 100,
+          "open_rate": {
+            "connect_p50_ms": 1.072,
+            "connect_p95_ms": 8.814,
+            "connect_p99_ms": 31.701,
+            "conns_per_s": 12753.387165720653,
+            "cpu_pct_of_one_core": 178.69181203867532,
+            "errors": 0,
+            "fds_after": 133
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 915,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1127.5018750000002,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 608,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 8.873416,
+            "errors": 0,
+            "peak_rss_kib": 11488,
+            "rss_after_kib": 11712,
+            "serving": 100
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 387.3678564746644,
+            "errors": 0,
+            "exchanges_per_s": 75085.43185921031,
+            "mib_per_s": 1173.209872800161,
+            "payload_bytes": 16384,
+            "rss_kib": 24720,
+            "rtt_p50_ms": 0.776,
+            "rtt_p95_ms": 1.603,
+            "rtt_p99_ms": 2.756,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 885,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.373458,
+            "start_stop_cycles": 360,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4448,
+            "tasks": 1
+          },
+          "create_ms": 30.981542,
+          "idle": {
+            "cpu_pct_of_one_core": 0.5923991176559961,
+            "fds": 115,
+            "rss_kib": 12224,
+            "secs": 10,
+            "tasks": 208,
+            "threads": 19
+          },
+          "n": 100,
+          "open_rate": {
+            "connect_p50_ms": 1.482,
+            "connect_p95_ms": 3.0,
+            "connect_p99_ms": 43.345,
+            "conns_per_s": 15821.282789608582,
+            "cpu_pct_of_one_core": 469.0862371083434,
+            "errors": 0,
+            "fds_after": 119
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 915,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1215.293667,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 608,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 9.09475,
+            "errors": 0,
+            "peak_rss_kib": 11376,
+            "rss_after_kib": 11712,
+            "serving": 100
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 510.1535430396087,
+            "errors": 0,
+            "exchanges_per_s": 65853.27367708435,
+            "mib_per_s": 1028.957401204443,
+            "payload_bytes": 16384,
+            "rss_kib": 24160,
+            "rtt_p50_ms": 0.958,
+            "rtt_p95_ms": 1.248,
+            "rtt_p99_ms": 1.444,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 866,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.534417,
+            "start_stop_cycles": 368,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4416,
+            "tasks": 1
+          },
+          "create_ms": 32.050375,
+          "idle": {
+            "cpu_pct_of_one_core": 0.4674397678903357,
+            "fds": 115,
+            "rss_kib": 12368,
+            "secs": 10,
+            "tasks": 208,
+            "threads": 19
+          },
+          "n": 100,
+          "open_rate": {
+            "connect_p50_ms": 0.604,
+            "connect_p95_ms": 3.877,
+            "connect_p99_ms": 86.452,
+            "conns_per_s": 13123.345199483934,
+            "cpu_pct_of_one_core": 201.31065555994215,
+            "errors": 0,
+            "fds_after": 115
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 915,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1250.225292,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 608,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 11.030167,
+            "errors": 0,
+            "peak_rss_kib": 11536,
+            "rss_after_kib": 11760,
+            "serving": 100
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 382.7619013484694,
+            "errors": 0,
+            "exchanges_per_s": 76307.61413395629,
+            "mib_per_s": 1192.306470843067,
+            "payload_bytes": 16384,
+            "rss_kib": 24752,
+            "rtt_p50_ms": 0.798,
+            "rtt_p95_ms": 1.351,
+            "rtt_p99_ms": 1.781,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 863,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 246.82716699999995,
+            "start_stop_cycles": 359,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4608,
+            "tasks": 1
+          },
+          "create_ms": 24.375417,
+          "idle": {
+            "cpu_pct_of_one_core": 0.3803785674772627,
+            "fds": 115,
+            "rss_kib": 12496,
+            "secs": 10,
+            "tasks": 208,
+            "threads": 19
+          },
+          "n": 100,
+          "open_rate": {
+            "connect_p50_ms": 1.704,
+            "connect_p95_ms": 7.463,
+            "connect_p99_ms": 32.303,
+            "conns_per_s": 9843.359373973368,
+            "cpu_pct_of_one_core": 108.39494152084464,
+            "errors": 0,
+            "fds_after": 115
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 915,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1169.085333,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 608,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 9.1945,
+            "errors": 0,
+            "peak_rss_kib": 11840,
+            "rss_after_kib": 12032,
+            "serving": 100
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 238.38197109634623,
+            "errors": 0,
+            "exchanges_per_s": 53753.85246001049,
+            "mib_per_s": 839.9039446876639,
+            "payload_bytes": 16384,
+            "rss_kib": 24064,
+            "rtt_p50_ms": 0.957,
+            "rtt_p95_ms": 2.745,
+            "rtt_p99_ms": 4.862,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 883,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 247.448709,
+            "start_stop_cycles": 353,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4480,
+            "tasks": 1
+          },
+          "create_ms": 21.546709,
+          "idle": {
+            "cpu_pct_of_one_core": 0.31152337951640974,
+            "fds": 115,
+            "rss_kib": 12224,
+            "secs": 10,
+            "tasks": 208,
+            "threads": 19
+          },
+          "n": 100,
+          "open_rate": {
+            "connect_p50_ms": 1.731,
+            "connect_p95_ms": 3.93,
+            "connect_p99_ms": 32.161,
+            "conns_per_s": 12570.69049231538,
+            "cpu_pct_of_one_core": 201.43322256018163,
+            "errors": 0,
+            "fds_after": 115
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 915,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1245.660041,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 608,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 8.330459,
+            "errors": 0,
+            "peak_rss_kib": 11456,
+            "rss_after_kib": 11600,
+            "serving": 100
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 329.4432049000602,
+            "errors": 0,
+            "exchanges_per_s": 56115.94962815875,
+            "mib_per_s": 876.8117129399806,
+            "payload_bytes": 16384,
+            "rss_kib": 22672,
+            "rtt_p50_ms": 1.057,
+            "rtt_p95_ms": 1.91,
+            "rtt_p99_ms": 2.666,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 833,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 246.828833,
+            "start_stop_cycles": 359,
+            "window_secs": 8
+          }
+        }
+      ]
+    },
+    {
+      "n": 250,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4432,
+            "tasks": 1
+          },
+          "create_ms": 118.982541,
+          "idle": {
+            "cpu_pct_of_one_core": 1.3677425348807644,
+            "fds": 265,
+            "rss_kib": 18560,
+            "secs": 10,
+            "tasks": 508,
+            "threads": 19
+          },
+          "n": 250,
+          "open_rate": {
+            "connect_p50_ms": 1.82,
+            "connect_p95_ms": 3.705,
+            "connect_p99_ms": 32.916,
+            "conns_per_s": 11729.984576008685,
+            "cpu_pct_of_one_core": 181.78148634837407,
+            "errors": 0,
+            "fds_after": 267
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1065,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1334.161709,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 908,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 10.946834,
+            "errors": 0,
+            "peak_rss_kib": 16032,
+            "rss_after_kib": 16544,
+            "serving": 250
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 380.8145784905987,
+            "errors": 0,
+            "exchanges_per_s": 61304.57235335155,
+            "mib_per_s": 957.883943021118,
+            "payload_bytes": 16384,
+            "rss_kib": 29440,
+            "rtt_p50_ms": 0.989,
+            "rtt_p95_ms": 1.627,
+            "rtt_p99_ms": 2.283,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 1918,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.794875,
+            "start_stop_cycles": 358,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4400,
+            "tasks": 1
+          },
+          "create_ms": 125.670708,
+          "idle": {
+            "cpu_pct_of_one_core": 1.221791794588054,
+            "fds": 265,
+            "rss_kib": 18320,
+            "secs": 10,
+            "tasks": 508,
+            "threads": 19
+          },
+          "n": 250,
+          "open_rate": {
+            "connect_p50_ms": 1.718,
+            "connect_p95_ms": 2.425,
+            "connect_p99_ms": 31.59,
+            "conns_per_s": 15432.436230897209,
+            "cpu_pct_of_one_core": 306.6694212489365,
+            "errors": 0,
+            "fds_after": 273
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1065,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1114.416541,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 908,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 12.468625,
+            "errors": 0,
+            "peak_rss_kib": 16272,
+            "rss_after_kib": 16720,
+            "serving": 250
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 423.6223016992268,
+            "errors": 0,
+            "exchanges_per_s": 60491.97091262948,
+            "mib_per_s": 945.1870455098356,
+            "payload_bytes": 16384,
+            "rss_kib": 28976,
+            "rtt_p50_ms": 1.018,
+            "rtt_p95_ms": 1.506,
+            "rtt_p99_ms": 1.909,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 1798,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.372667,
+            "start_stop_cycles": 363,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4480,
+            "tasks": 1
+          },
+          "create_ms": 174.311709,
+          "idle": {
+            "cpu_pct_of_one_core": 0.9168099828020636,
+            "fds": 265,
+            "rss_kib": 20000,
+            "secs": 10,
+            "tasks": 508,
+            "threads": 19
+          },
+          "n": 250,
+          "open_rate": {
+            "connect_p50_ms": 1.83,
+            "connect_p95_ms": 2.464,
+            "connect_p99_ms": 3.266,
+            "conns_per_s": 16647.192919116493,
+            "cpu_pct_of_one_core": 541.1151528764821,
+            "errors": 0,
+            "fds_after": 265
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1065,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1226.168084,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 908,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 11.4915,
+            "errors": 0,
+            "peak_rss_kib": 19136,
+            "rss_after_kib": 19456,
+            "serving": 250
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 451.685299342587,
+            "errors": 0,
+            "exchanges_per_s": 63453.05058851127,
+            "mib_per_s": 991.4539154454886,
+            "payload_bytes": 16384,
+            "rss_kib": 31216,
+            "rtt_p50_ms": 0.978,
+            "rtt_p95_ms": 1.41,
+            "rtt_p99_ms": 1.791,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 1876,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.757667,
+            "start_stop_cycles": 363,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4608,
+            "tasks": 1
+          },
+          "create_ms": 193.021167,
+          "idle": {
+            "cpu_pct_of_one_core": 0.9679887105150308,
+            "fds": 265,
+            "rss_kib": 20544,
+            "secs": 10,
+            "tasks": 508,
+            "threads": 19
+          },
+          "n": 250,
+          "open_rate": {
+            "connect_p50_ms": 1.77,
+            "connect_p95_ms": 2.469,
+            "connect_p99_ms": 3.73,
+            "conns_per_s": 16791.495201712707,
+            "cpu_pct_of_one_core": 738.2481198984971,
+            "errors": 0,
+            "fds_after": 265
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1065,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1326.7072500000002,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 908,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 11.304625,
+            "errors": 0,
+            "peak_rss_kib": 19632,
+            "rss_after_kib": 20032,
+            "serving": 250
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 444.7051891686721,
+            "errors": 0,
+            "exchanges_per_s": 62538.98338088865,
+            "mib_per_s": 977.1716153263852,
+            "payload_bytes": 16384,
+            "rss_kib": 30656,
+            "rtt_p50_ms": 0.99,
+            "rtt_p95_ms": 1.435,
+            "rtt_p99_ms": 1.813,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 1909,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.698375,
+            "start_stop_cycles": 358,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4624,
+            "tasks": 1
+          },
+          "create_ms": 157.949917,
+          "idle": {
+            "cpu_pct_of_one_core": 0.9183865642633616,
+            "fds": 265,
+            "rss_kib": 19440,
+            "secs": 10,
+            "tasks": 508,
+            "threads": 19
+          },
+          "n": 250,
+          "open_rate": {
+            "connect_p50_ms": 1.594,
+            "connect_p95_ms": 2.134,
+            "connect_p99_ms": 3.28,
+            "conns_per_s": 18744.23766988582,
+            "cpu_pct_of_one_core": 605.2878428274662,
+            "errors": 0,
+            "fds_after": 265
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1065,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1116.09525,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 908,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 11.545625,
+            "errors": 0,
+            "peak_rss_kib": 18688,
+            "rss_after_kib": 19024,
+            "serving": 250
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 412.8405300818659,
+            "errors": 0,
+            "exchanges_per_s": 60319.40529005379,
+            "mib_per_s": 942.4907076570904,
+            "payload_bytes": 16384,
+            "rss_kib": 29824,
+            "rtt_p50_ms": 0.994,
+            "rtt_p95_ms": 1.614,
+            "rtt_p99_ms": 2.38,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 1904,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.562458,
+            "start_stop_cycles": 355,
+            "window_secs": 8
+          }
+        }
+      ]
+    },
+    {
+      "n": 500,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4640,
+            "tasks": 1
+          },
+          "create_ms": 598.652125,
+          "idle": {
+            "cpu_pct_of_one_core": 1.7287696949339386,
+            "fds": 515,
+            "rss_kib": 31152,
+            "secs": 10,
+            "tasks": 1008,
+            "threads": 19
+          },
+          "n": 500,
+          "open_rate": {
+            "connect_p50_ms": 1.736,
+            "connect_p95_ms": 2.094,
+            "connect_p99_ms": 2.211,
+            "conns_per_s": 17923.42223228284,
+            "cpu_pct_of_one_core": 590.4955624991704,
+            "errors": 0,
+            "fds_after": 515
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1315,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1318.639542,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 1408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 14.658083,
+            "errors": 0,
+            "peak_rss_kib": 29824,
+            "rss_after_kib": 30240,
+            "serving": 500
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 547.8290737787798,
+            "errors": 0,
+            "exchanges_per_s": 71376.68455421536,
+            "mib_per_s": 1115.260696159615,
+            "payload_bytes": 16384,
+            "rss_kib": 39696,
+            "rtt_p50_ms": 0.874,
+            "rtt_p95_ms": 1.058,
+            "rtt_p99_ms": 1.167,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2536,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.134958,
+            "start_stop_cycles": 344,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4736,
+            "tasks": 1
+          },
+          "create_ms": 508.782583,
+          "idle": {
+            "cpu_pct_of_one_core": 2.177184895856509,
+            "fds": 515,
+            "rss_kib": 31184,
+            "secs": 10,
+            "tasks": 1008,
+            "threads": 19
+          },
+          "n": 500,
+          "open_rate": {
+            "connect_p50_ms": 1.788,
+            "connect_p95_ms": 2.189,
+            "connect_p99_ms": 2.557,
+            "conns_per_s": 17210.673391863507,
+            "cpu_pct_of_one_core": 551.3518542498553,
+            "errors": 0,
+            "fds_after": 515
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1315,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1119.527208,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 1408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 15.447,
+            "errors": 0,
+            "peak_rss_kib": 29136,
+            "rss_after_kib": 29680,
+            "serving": 500
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 532.6384966885352,
+            "errors": 0,
+            "exchanges_per_s": 70478.85507418131,
+            "mib_per_s": 1101.232110534083,
+            "payload_bytes": 16384,
+            "rss_kib": 40400,
+            "rtt_p50_ms": 0.874,
+            "rtt_p95_ms": 1.078,
+            "rtt_p99_ms": 1.455,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2619,
+            "churn_conns": 1997,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.611875,
+            "start_stop_cycles": 357,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4448,
+            "tasks": 1
+          },
+          "create_ms": 402.2755,
+          "idle": {
+            "cpu_pct_of_one_core": 3.0073302808985143,
+            "fds": 515,
+            "rss_kib": 28192,
+            "secs": 10,
+            "tasks": 1008,
+            "threads": 19
+          },
+          "n": 500,
+          "open_rate": {
+            "connect_p50_ms": 1.837,
+            "connect_p95_ms": 2.267,
+            "connect_p99_ms": 3.043,
+            "conns_per_s": 16828.671944065263,
+            "cpu_pct_of_one_core": 535.8462879084909,
+            "errors": 0,
+            "fds_after": 515
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1315,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1314.762417,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 1408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 16.690792,
+            "errors": 0,
+            "peak_rss_kib": 25408,
+            "rss_after_kib": 26512,
+            "serving": 500
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 430.8180427895846,
+            "errors": 0,
+            "exchanges_per_s": 61682.509143202005,
+            "mib_per_s": 963.7892053625312,
+            "payload_bytes": 16384,
+            "rss_kib": 38208,
+            "rtt_p50_ms": 1.009,
+            "rtt_p95_ms": 1.431,
+            "rtt_p99_ms": 1.71,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2583,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.813041,
+            "start_stop_cycles": 358,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4416,
+            "tasks": 1
+          },
+          "create_ms": 401.94275,
+          "idle": {
+            "cpu_pct_of_one_core": 2.134803819108904,
+            "fds": 515,
+            "rss_kib": 21184,
+            "secs": 10,
+            "tasks": 1008,
+            "threads": 19
+          },
+          "n": 500,
+          "open_rate": {
+            "connect_p50_ms": 1.953,
+            "connect_p95_ms": 2.382,
+            "connect_p99_ms": 2.883,
+            "conns_per_s": 15891.150829118014,
+            "cpu_pct_of_one_core": 551.3598605637601,
+            "errors": 0,
+            "fds_after": 519
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1315,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1110.436375,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 1408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 17.269541999999998,
+            "errors": 0,
+            "peak_rss_kib": 25472,
+            "rss_after_kib": 25616,
+            "serving": 500
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 469.0565902632475,
+            "errors": 0,
+            "exchanges_per_s": 62845.444321117706,
+            "mib_per_s": 981.9600675174642,
+            "payload_bytes": 16384,
+            "rss_kib": 33360,
+            "rtt_p50_ms": 0.993,
+            "rtt_p95_ms": 1.383,
+            "rtt_p99_ms": 1.717,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2536,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.100375,
+            "start_stop_cycles": 356,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4720,
+            "tasks": 1
+          },
+          "create_ms": 539.458625,
+          "idle": {
+            "cpu_pct_of_one_core": 1.5483572204820943,
+            "fds": 515,
+            "rss_kib": 30880,
+            "secs": 10,
+            "tasks": 1008,
+            "threads": 19
+          },
+          "n": 500,
+          "open_rate": {
+            "connect_p50_ms": 1.816,
+            "connect_p95_ms": 3.069,
+            "connect_p99_ms": 31.083,
+            "conns_per_s": 13961.439119455385,
+            "cpu_pct_of_one_core": 293.4572515221706,
+            "errors": 0,
+            "fds_after": 515
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1315,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1141.178917,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 1408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 15.230959,
+            "errors": 0,
+            "peak_rss_kib": 30096,
+            "rss_after_kib": 30432,
+            "serving": 500
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 439.3103753187879,
+            "errors": 0,
+            "exchanges_per_s": 61731.92369234439,
+            "mib_per_s": 964.5613076928812,
+            "payload_bytes": 16384,
+            "rss_kib": 39200,
+            "rtt_p50_ms": 1.013,
+            "rtt_p95_ms": 1.411,
+            "rtt_p99_ms": 1.66,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2561,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.877042,
+            "start_stop_cycles": 358,
+            "window_secs": 8
+          }
+        }
+      ]
+    },
+    {
+      "n": 1000,
+      "runs": [
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4720,
+            "tasks": 1
+          },
+          "create_ms": 2025.418459,
+          "idle": {
+            "cpu_pct_of_one_core": 2.6843158278066857,
+            "fds": 1015,
+            "rss_kib": 53408,
+            "secs": 10,
+            "tasks": 2008,
+            "threads": 19
+          },
+          "n": 1000,
+          "open_rate": {
+            "connect_p50_ms": 2.1,
+            "connect_p95_ms": 3.227,
+            "connect_p99_ms": 4.022,
+            "conns_per_s": 14213.601376081291,
+            "cpu_pct_of_one_core": 309.70197487381563,
+            "errors": 0,
+            "fds_after": 1018
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1815,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1108.636583,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 2408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 28.761625,
+            "errors": 0,
+            "peak_rss_kib": 50304,
+            "rss_after_kib": 52160,
+            "serving": 1000
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 424.0139545258911,
+            "errors": 0,
+            "exchanges_per_s": 59538.48710932467,
+            "mib_per_s": 930.288861083198,
+            "payload_bytes": 16384,
+            "rss_kib": 45808,
+            "rtt_p50_ms": 1.038,
+            "rtt_p95_ms": 1.504,
+            "rtt_p99_ms": 1.885,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2540,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.425959,
+            "start_stop_cycles": 338,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4640,
+            "tasks": 1
+          },
+          "create_ms": 1936.16475,
+          "idle": {
+            "cpu_pct_of_one_core": 2.8376022968909624,
+            "fds": 1015,
+            "rss_kib": 48784,
+            "secs": 10,
+            "tasks": 2008,
+            "threads": 19
+          },
+          "n": 1000,
+          "open_rate": {
+            "connect_p50_ms": 1.802,
+            "connect_p95_ms": 2.203,
+            "connect_p99_ms": 2.275,
+            "conns_per_s": 17056.314620779493,
+            "cpu_pct_of_one_core": 604.1303062740649,
+            "errors": 0,
+            "fds_after": 1015
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1815,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1214.162917,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 2408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 28.385707999999997,
+            "errors": 0,
+            "peak_rss_kib": 50832,
+            "rss_after_kib": 52128,
+            "serving": 1000
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 538.905003415873,
+            "errors": 0,
+            "exchanges_per_s": 70562.45884469528,
+            "mib_per_s": 1102.5384194483638,
+            "payload_bytes": 16384,
+            "rss_kib": 51584,
+            "rtt_p50_ms": 0.885,
+            "rtt_p95_ms": 1.071,
+            "rtt_p99_ms": 1.172,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2536,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 247.793542,
+            "start_stop_cycles": 336,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4768,
+            "tasks": 1
+          },
+          "create_ms": 1987.413041,
+          "idle": {
+            "cpu_pct_of_one_core": 3.2360639366708113,
+            "fds": 1015,
+            "rss_kib": 52944,
+            "secs": 10,
+            "tasks": 2008,
+            "threads": 19
+          },
+          "n": 1000,
+          "open_rate": {
+            "connect_p50_ms": 1.734,
+            "connect_p95_ms": 1.97,
+            "connect_p99_ms": 2.094,
+            "conns_per_s": 17968.83311287222,
+            "cpu_pct_of_one_core": 564.209288020223,
+            "errors": 0,
+            "fds_after": 1015
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1815,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1109.183625,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 2408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 27.376708,
+            "errors": 0,
+            "peak_rss_kib": 49696,
+            "rss_after_kib": 51520,
+            "serving": 1000
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 520.3776755358399,
+            "errors": 0,
+            "exchanges_per_s": 68489.8546458815,
+            "mib_per_s": 1070.1539788418984,
+            "payload_bytes": 16384,
+            "rss_kib": 57856,
+            "rtt_p50_ms": 0.9,
+            "rtt_p95_ms": 1.103,
+            "rtt_p99_ms": 1.601,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2629,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.022834,
+            "start_stop_cycles": 347,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4416,
+            "tasks": 1
+          },
+          "create_ms": 1549.1448750000002,
+          "idle": {
+            "cpu_pct_of_one_core": 3.143740061210845,
+            "fds": 1015,
+            "rss_kib": 46800,
+            "secs": 10,
+            "tasks": 2008,
+            "threads": 19
+          },
+          "n": 1000,
+          "open_rate": {
+            "connect_p50_ms": 2.078,
+            "connect_p95_ms": 2.449,
+            "connect_p99_ms": 2.628,
+            "conns_per_s": 15001.106331591953,
+            "cpu_pct_of_one_core": 453.71037332639605,
+            "errors": 0,
+            "fds_after": 1015
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1815,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1214.428833,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 2408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 26.805417,
+            "errors": 0,
+            "peak_rss_kib": 45680,
+            "rss_after_kib": 46352,
+            "serving": 1000
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 458.1191333249661,
+            "errors": 0,
+            "exchanges_per_s": 62615.45119471175,
+            "mib_per_s": 978.3664249173712,
+            "payload_bytes": 16384,
+            "rss_kib": 53584,
+            "rtt_p50_ms": 0.994,
+            "rtt_p95_ms": 1.383,
+            "rtt_p99_ms": 1.661,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2586,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.849417,
+            "start_stop_cycles": 346,
+            "window_secs": 8
+          }
+        },
+        {
+          "baseline": {
+            "fds": 10,
+            "rss_kib": 4448,
+            "tasks": 1
+          },
+          "create_ms": 1722.872709,
+          "idle": {
+            "cpu_pct_of_one_core": 2.756473504067453,
+            "fds": 1015,
+            "rss_kib": 40448,
+            "secs": 10,
+            "tasks": 2008,
+            "threads": 19
+          },
+          "n": 1000,
+          "open_rate": {
+            "connect_p50_ms": 2.192,
+            "connect_p95_ms": 2.582,
+            "connect_p99_ms": 4.904,
+            "conns_per_s": 14196.987373724718,
+            "cpu_pct_of_one_core": 324.08970485078805,
+            "errors": 0,
+            "fds_after": 1015
+          },
+          "shutdown": {
+            "fd_leak_vs_baseline": 0,
+            "fds_before": 1815,
+            "fds_end": 10,
+            "live_streams": 200,
+            "ms": 1109.34975,
+            "ports_released": true,
+            "task_leak_vs_baseline": 0,
+            "tasks_before": 2408,
+            "tasks_end": 1
+          },
+          "start": {
+            "all_ms": 26.304459,
+            "errors": 0,
+            "peak_rss_kib": 50592,
+            "rss_after_kib": 52032,
+            "serving": 1000
+          },
+          "steady": {
+            "cpu_pct_of_one_core": 449.06254470208575,
+            "errors": 0,
+            "exchanges_per_s": 61043.16443817065,
+            "mib_per_s": 953.7994443464164,
+            "payload_bytes": 16384,
+            "rss_kib": 49504,
+            "rtt_p50_ms": 1.026,
+            "rtt_p95_ms": 1.405,
+            "rtt_p99_ms": 1.656,
+            "streams": 64
+          },
+          "ui": {
+            "batches": 32,
+            "batches_per_s_mean": 4.0,
+            "changed_rows_total": 2548,
+            "churn_conns": 1999,
+            "lagged_events": 0,
+            "max_batches_in_any_1s": 5,
+            "min_gap_ms": 248.3375,
+            "start_stop_cycles": 346,
+            "window_secs": 8
+          }
+        }
+      ]
+    }
+  ]
+}

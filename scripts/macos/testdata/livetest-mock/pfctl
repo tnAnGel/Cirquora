@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# MOCK pfctl for scripts/macos/test-live-test-mock.sh: stateful fake, logs every call, touches nothing real.
+S="${MOCK_STATE:?}"; mkdir -p "$S"
+echo "pfctl $*" >>"$S/calls.log"
+[ -f "$S/enabled" ] || echo "${MOCK_PF_INITIAL_ENABLED:-0}" >"$S/enabled"
+[ -f "$S/refs" ] || echo "${MOCK_PF_INITIAL_REFS:-0}" >"$S/refs"
+[ -f "$S/main.rules" ] || printf 'scrub-anchor "com.apple/*" all fragment reassemble\nanchor "com.apple/*" all\n' >"$S/main.rules"
+touch "$S/tokens"
+A=""; ARGS=("$@"); i=0
+while [ $i -lt ${#ARGS[@]} ]; do [ "${ARGS[$i]}" = "-a" ] && { A="${ARGS[$((i+1))]}"; }; i=$((i+1)); done
+af() { echo "$S/anchor.$(printf '%s' "$1" | tr '/' '_')"; }
+has() { for x in "${ARGS[@]}"; do [ "$x" = "$1" ] && return 0; done; return 1; }
+en=$(cat "$S/enabled")
+if has -si; then
+  if [ "$en" = 1 ]; then echo "Status: Enabled for 0 days 00:00:12           Debug: Urgent"; else echo "Status: Disabled                              Debug: Urgent"; fi
+  echo "State Table                          Total             Rate"; exit 0
+fi
+if has -E; then
+  n=$(( $(cat "$S/refs") + 1 )); echo $n >"$S/refs"; echo 1 >"$S/enabled"
+  tok=$((8000000000 + n * 7 + $(wc -l <"$S/tokens"))); echo "$tok" >>"$S/tokens"
+  echo "pf enabled"; echo "Token : $tok"; exit 0
+fi
+if has -X; then
+  tok=""; for ((j=0;j<${#ARGS[@]};j++)); do [ "${ARGS[$j]}" = "-X" ] && tok="${ARGS[$((j+1))]}"; done
+  if grep -qx "$tok" "$S/tokens"; then
+    grep -vx "$tok" "$S/tokens" >"$S/tokens.n"; mv "$S/tokens.n" "$S/tokens"
+    n=$(( $(cat "$S/refs") - 1 )); echo $n >"$S/refs"; [ $n -le 0 ] && echo 0 >"$S/enabled"; exit 0
+  fi
+  echo "pfctl: Invalid token" >&2; exit 1
+fi
+if has -d; then echo 0 >"$S/enabled"; echo 0 >"$S/refs"; : >"$S/tokens"; exit 0; fi
+if has -e; then echo 1 >"$S/enabled"; exit 0; fi
+if [ -n "$A" ]; then
+  if has -F; then rm -f "$(af "$A")"; exit 0; fi
+  if has -f; then
+    c=$(cat); if has -n; then echo "$c" | grep -q 'block drop out quick all' || exit 1; exit 0; fi
+    printf '%s\n' "$c" >"$(af "$A")"; exit 0
+  fi
+  if has -sr; then [ -f "$(af "$A")" ] && cat "$(af "$A")"; exit 0; fi
+  exit 0
+fi
+if has -sr; then cat "$S/main.rules"; exit 0; fi
+if has -sn || has -sa || has -sA; then exit 0; fi
+echo "mock pfctl: unhandled: $*" >&2; exit 2

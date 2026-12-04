@@ -1,0 +1,28 @@
+# Boot persistence of the Linux kill switch (V14). Installed by the packaging step (deploy/netd) as
+# /etc/systemd/system/cirquora-netd-reapply.service and enabled. The helper re-arms the persisted plan in
+# posture Blocking before the network comes up; it exits after re-arming (the long-running helper is a
+# separate unit that is ordered after this one).
+[Unit]
+Description=Cirquora kill switch: re-arm persisted firewall rules (blocking posture)
+Documentation=https://github.com/tnAnGel/Cirquora
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+# re-arm AFTER the firewall managers have loaded (and flushed) their rulesets: Debian's stock
+# /etc/nftables.conf starts with `flush ruleset`, firewalld/ufw reload ruleset too. Without this ordering their
+# flush could land after our re-arm. (They are all `Before=network-pre.target` as well, so this is no cycle.)
+# The long-running helper unit re-arms again at its own start (`cirquora-netd` runs the same boot re-arm before it
+# serves) and its fast check (1 s) heals a later foreign flush.
+After=local-fs.target systemd-modules-load.service nftables.service firewalld.service ufw.service iptables.service
+ConditionPathExists=/var/lib/cirquora-netd/protection.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/cirquora-netd --reapply-only
+# Fail closed: if re-arming fails the helper installs the emergency default-deny, exits non-zero (3/4/5) and the unit FAILS loudly
+# instead of silently leaving the network open (LT-L-BOOTFAIL).
+# (There is deliberately no ExecStop: stopping this unit must never remove the rules.)
+
+[Install]
+WantedBy=sysinit.target

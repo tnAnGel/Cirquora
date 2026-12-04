@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "resources": {
+      "helper-bin/cirquora-netd.exe": "system/bin/cirquora-netd.exe",
+      "helper-bin/cirquora-restore.exe": "system/bin/cirquora-restore.exe",
+      "helper-bin/wintun.dll": "system/bin/wintun.dll",
+      "helper-bin/wintun.dll.sha256": "system/bin/wintun.dll.sha256",
+      "helper-bin/cirquora-gateway.exe": "system/bin/cirquora-gateway.exe",
+      "helper-bin/cirquora-daemon.exe": "system/bin/cirquora-daemon.exe",
+      "helper-bin/cirquora-svc-check.exe": "system/bin/cirquora-svc-check.exe"
+    }
+  }
+}

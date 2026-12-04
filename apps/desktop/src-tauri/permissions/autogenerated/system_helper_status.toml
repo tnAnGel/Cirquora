@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-helper-status"
+description = "Enables the system_helper_status command without any pre-configured scope."
+commands.allow = ["system_helper_status"]
+
+[[permission]]
+identifier = "deny-system-helper-status"
+description = "Denies the system_helper_status command without any pre-configured scope."
+commands.deny = ["system_helper_status"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stats-export"
+description = "Enables the stats_export command without any pre-configured scope."
+commands.allow = ["stats_export"]
+
+[[permission]]
+identifier = "deny-stats-export"
+description = "Denies the stats_export command without any pre-configured scope."
+commands.deny = ["stats_export"]

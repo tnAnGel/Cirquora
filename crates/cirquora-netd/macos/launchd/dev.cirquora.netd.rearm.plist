@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- OPTIONAL early re-arm job (template; UNVERIFIED on a real macOS boot).
+
+     The main helper daemon (deploy/netd/dev.cirquora.netd.plist) already re-arms the persisted plan when it
+     starts. This extra one-shot job exists for ONE reason: pf rules are not persistent across reboot, and the
+     system's own pf job (com.apple.pfctl) may load /etc/pf.conf AFTER our anchor was loaded, replacing the main
+     ruleset and thereby dropping the `anchor "com.cirquora"` reference (the anchor itself stays loaded but is no
+     longer evaluated). Re-running the idempotent re-arm when /etc/pf.conf changes, and once more shortly after
+     load, closes that race. `--reapply-only` arms in posture Blocking (the safe side); the running helper
+     unblocks again when the orchestrator reconnects.
+
+     Install to /Library/LaunchDaemons/dev.cirquora.netd.rearm.plist (root:wheel, 0644). Placeholders @BIN@ and
+     @CONFIG@ as in the main plist. Do NOT add StartInterval: a periodic re-arm would put an active session back
+     into Blocking every period. A watchdog that only re-arms when `verify` says rules_active == false belongs in
+     the helper (see docs/system-mode-macos.md, "Sleep, wake, network change"). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.cirquora.netd.rearm</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--config</string>
+    <string>@CONFIG@</string>
+    <string>--reapply-only</string>
+  </array>
+  <key>UserName</key>
+  <string>root</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>WatchPaths</key>
+  <array>
+    <string>/etc/pf.conf</string>
+  </array>
+  <!-- FAIL CLOSED: `--reapply-only` exits non-zero (3 refused, 4 fail-closed, 5 emergency failed) when the persisted plan cannot be
+       re-armed, after installing the minimal emergency pf anchor. launchd shows that as a failed job (last exit status != 0)
+       and, with SuccessfulExit=false, retries until a re-arm succeeds (ThrottleInterval spaces the retries). -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>/var/log/cirquora-netd-rearm.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/cirquora-netd-rearm.log</string>
+</dict>
+</plist>

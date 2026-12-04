@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-delete-geo-profile"
+description = "Enables the delete_geo_profile command without any pre-configured scope."
+commands.allow = ["delete_geo_profile"]
+
+[[permission]]
+identifier = "deny-delete-geo-profile"
+description = "Denies the delete_geo_profile command without any pre-configured scope."
+commands.deny = ["delete_geo_profile"]

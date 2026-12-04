@@ -1,0 +1,44 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Cirquora",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "visible": false,
+        "resizable": true,
+        "decorations": false
+      }
+    ]
+  },
+  "bundle": {
+    "targets": [
+      "appimage",
+      "deb",
+      "rpm"
+    ],
+    "resources": {
+      "../../../scripts/system/install-linux.sh": "system/scripts/system/install-linux.sh",
+      "../../../scripts/system/uninstall-linux.sh": "system/scripts/system/uninstall-linux.sh",
+      "../../../scripts/system/restore-linux.sh": "system/scripts/system/restore-linux.sh",
+      "../../../scripts/system/update-linux.sh": "system/scripts/system/update-linux.sh",
+      "../../../scripts/system/verify-clean.sh": "system/scripts/system/verify-clean.sh",
+      "../../../scripts/system/lib.sh": "system/scripts/system/lib.sh",
+      "../../../deploy/netd/cirquora-netd.service": "system/deploy/netd/cirquora-netd.service",
+      "../../../deploy/netd/cirquora-netd-reapply.service": "system/deploy/netd/cirquora-netd-reapply.service",
+      "../../../deploy/netd/cirquora-gateway.service": "system/deploy/netd/cirquora-gateway.service",
+      "../../../deploy/netd/cirquora-engine.service": "system/deploy/netd/cirquora-engine.service",
+      "../../../deploy/netd/cirquora-tmpfiles.conf": "system/deploy/netd/cirquora-tmpfiles.conf",
+      "../../../deploy/netd/cirquora-sysusers.conf": "system/deploy/netd/cirquora-sysusers.conf",
+      "../../../deploy/netd/cirquora-restore.sudoers": "system/deploy/netd/cirquora-restore.sudoers",
+      "../../../deploy/netd/dev.cirquora.netd.policy": "system/deploy/netd/dev.cirquora.netd.policy",
+      "../../../deploy/netd/netd.json.example": "system/deploy/netd/netd.json.example",
+      "../../../deploy/netd/service.json.example": "system/deploy/netd/service.json.example",
+      "../../../deploy/netd/RESTORE.txt": "system/deploy/netd/RESTORE.txt"
+    }
+  }
+}

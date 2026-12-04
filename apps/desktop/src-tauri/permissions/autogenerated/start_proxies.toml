@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-proxies"
+description = "Enables the start_proxies command without any pre-configured scope."
+commands.allow = ["start_proxies"]
+
+[[permission]]
+identifier = "deny-start-proxies"
+description = "Denies the start_proxies command without any pre-configured scope."
+commands.deny = ["start_proxies"]

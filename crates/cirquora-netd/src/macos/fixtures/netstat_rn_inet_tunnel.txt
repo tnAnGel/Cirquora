@@ -1,0 +1,19 @@
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+0/1                10.250.0.2         UGSc                utun9       
+default            192.0.2.1          UGScg                 en0       
+10.250.0/24        link#40            UC                  utun9       
+10.250.0.1         10.250.0.1         UH                  utun9       
+10.250.0.2         link#40            UHW                 utun9       
+10.0.0.0/8         192.0.2.1          UGSc                  en0       
+127                127.0.0.1          UCS                   lo0       
+127.0.0.1          127.0.0.1          UH                    lo0       
+128.0/1            10.250.0.2         UGSc                utun9       
+169.254            link#14            UCS                   en0      !
+192.0.2.0/24       link#14            UCS                   en0      !
+192.0.2.1          aa:bb:cc:00:00:01  UHLWIir               en0   1200
+198.51.100.9       192.0.2.1          UGHS                  en0       
+203.0.113.7        192.0.2.1          UGHS                  en0       
+224.0.0/4          link#14            UmCS                  en0      !

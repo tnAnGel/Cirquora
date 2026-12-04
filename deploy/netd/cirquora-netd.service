@@ -1,0 +1,69 @@
+# Cirquora privileged network helper (system-wide mode). Runs as root, but only with CAP_NET_ADMIN (+CAP_CHOWN to
+# hand the 0600 control socket to the installing user). Every request is authenticated by SO_PEERCRED against
+# /etc/cirquora/netd.json. Stopping or crashing this service leaves the kernel rules in place:
+# there is deliberately no ExecStop/ExecStopPost that touches rules.
+[Unit]
+Description=Cirquora network helper (privileged, kill switch owner)
+Documentation=file:///usr/share/doc/cirquora/system-mode-install.md
+After=cirquora-netd-reapply.service local-fs.target
+Wants=cirquora-netd-reapply.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/cirquora/cirquora-netd --config /etc/cirquora/netd.json
+Restart=on-failure
+RestartSec=2s
+# Exit code 3 = the helper refuses to run over newer/rolled-back state (downgrade): restarting cannot help and would only
+# flap; the kill switch stays in the kernel and `cirquora-restore` still works.
+RestartPreventExitStatus=3
+# Never kill the helper's children on stop in a way that could abort a half-applied rule change.
+KillMode=mixed
+TimeoutStopSec=20
+
+User=root
+# /run/cirquora-netd (root:root 0755): the transport requires a root-owned, non-group/other-writable socket dir.
+# (This is the default of the code: crates/cirquora-netd/src/config.rs; /run/cirquora belongs to the daemon.)
+RuntimeDirectory=cirquora-netd
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=no
+StateDirectory=cirquora-netd
+StateDirectoryMode=0700
+Environment=RUST_LOG=info
+
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_CHOWN
+AmbientCapabilities=
+NoNewPrivileges=yes
+# PrivateNetwork must stay off (we configure the host network). /dev/net/tun for the TUN device only.
+PrivateTmp=yes
+PrivateDevices=no
+DeviceAllow=/dev/net/tun rw
+DevicePolicy=closed
+ProtectSystem=strict
+ProtectHome=yes
+# /etc/resolv.conf: resolver override and restore (leading '-' = ignore if absent).
+ReadWritePaths=/var/lib/cirquora-netd /run/cirquora-netd -/etc/resolv.conf
+# sysctl writes (accept_ra, disable_ipv6) need /proc/sys/net writable; if the Linux backend uses `ip`/netlink
+# only, set this to yes in a drop-in.
+ProtectKernelTunables=no
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @network-io
+UMask=0077
+LimitNOFILE=4096
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

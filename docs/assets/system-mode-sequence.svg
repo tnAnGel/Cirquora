@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1420" width="1280" height="1420" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Cirquora whole-system mode sequences</title>
+<desc id="d">Four sequences (the fourth is the relay allow-list handshake) between the app, the SystemController, the netd order-enforcing engine, the kernel rules and the stack with lanes. Connect: arm_protection, prepare, verify, TUN acquired, stack and lanes start, first lane up, unblock with verification, Connected. Tor down and recovery: lanes die, the flow gate closes, block, state Blocked; recovery needs a live lane that stays stable and a fresh probe, then unblock. Disconnect: gate closed, stack and lanes stopped, block, teardown, disarm, Disconnected.</desc>
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1722"/>
+      <stop offset="1" stop-color="#08111a"/>
+    </linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".30"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".30"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".11"/></linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b" stop-opacity=".30"/><stop offset="1" stop-color="#64748b" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e" stop-opacity=".26"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".10"/></linearGradient>
+    <marker id="aData" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="aCtl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aIpc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+    <marker id="aSvc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444" stop-opacity=".30"/><stop offset="1" stop-color="#ef4444" stop-opacity=".11"/></linearGradient>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+    <marker id="aAmb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+  </defs>
+<rect width="1280" height="1146" rx="20" fill="url(#bg)"/>
+<text x="40" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#60a5fa">SEQUENCES · green = permits traffic · red = blocks · amber = failure path</text>
+<rect x="30" y="64" width="1220" height="396" rx="16" fill="#0f1c2b" stroke="#243447" stroke-width="1.2"/>
+<text x="52" y="90" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2dd4bf">1  CONNECT  (rules, then TUN and routes, then traffic)</text>
+<rect x="50" y="102" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="130" y="120" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">App / UI</text>
+<path d="M130 128 V448" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="300" y="102" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="380" y="120" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">SystemController</text>
+<path d="M380 128 V448" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="560" y="102" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="640" y="120" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">netd Engine</text>
+<path d="M640 128 V448" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="820" y="102" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="900" y="120" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Kernel rules</text>
+<path d="M900 128 V448" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="1070" y="102" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="1150" y="120" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Stack · Lanes · Tor</text>
+<path d="M1150 128 V448" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M130 156 H378" stroke="#60a5fa" stroke-width="2" marker-end="url(#aIpc)" fill="none"/>
+<rect x="136" y="135" width="187" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="140" y="147" font-size="11.5" fill="#93c5fd" text-anchor="start">1. connect()   state Preparing</text>
+<path d="M380 190 H638" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="169" width="394" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="181" font-size="11.5" fill="#99f6e4" text-anchor="start">2. connect(plan): arm_protection (default deny, posture Blocking)</text>
+<path d="M640 224 H898" stroke="#f87171" stroke-width="2" marker-end="url(#aRed)" fill="none"/>
+<rect x="646" y="203" width="447" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="650" y="215" font-size="11.5" fill="#fca5a5" text-anchor="start">3. install deny set atomically  ->  direct traffic impossible from here on</text>
+<path d="M380 258 H638" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="237" width="441" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="249" font-size="11.5" fill="#99f6e4" text-anchor="start">4. prepare: TUN, addresses, routes, DNS   then   verify (read back rules)</text>
+<path d="M640 292 H382" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+<rect x="386" y="271" width="517" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="283" font-size="11.5" fill="#cbd5e1" text-anchor="start">5. measured: Blocking, rules present, default deny, tun up   (else Failed, rules stay)</text>
+<path d="M380 326 H1148" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="305" width="576" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="317" font-size="11.5" fill="#99f6e4" text-anchor="start">6. acquire TUN, start stack and supervisor; lanes start in the background   state Connecting n/N</text>
+<path d="M1150 360 H382" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+<rect x="386" y="339" width="305" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="351" font-size="11.5" fill="#cbd5e1" text-anchor="start">7. first lane serving  (engine Ready, exit probed)</text>
+<path d="M380 394 H638" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="373" width="512" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="385" font-size="11.5" fill="#99f6e4" text-anchor="start">8. tor_usable(): unblock, then verify posture Armed   (else block again, fail closed)</text>
+<path d="M380 428 H1148" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="407" width="553" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="419" font-size="11.5" fill="#99f6e4" text-anchor="start">9. open the flow gate: flows now reach lanes   state Degraded or Connected, protection Armed</text>
+<rect x="30" y="478" width="1220" height="362" rx="16" fill="#0f1c2b" stroke="#243447" stroke-width="1.2"/>
+<text x="52" y="504" font-size="12" font-weight="700" letter-spacing="1.5" fill="#fbbf24">2  TOR DOWN AND RECOVERY  (block at once, re-open only with hysteresis)</text>
+<rect x="50" y="516" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="130" y="534" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">App / UI</text>
+<path d="M130 542 V828" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="300" y="516" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="380" y="534" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">SystemController</text>
+<path d="M380 542 V828" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="560" y="516" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="640" y="534" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">netd Engine</text>
+<path d="M640 542 V828" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="820" y="516" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="900" y="534" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Kernel rules</text>
+<path d="M900 542 V828" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="1070" y="516" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="1150" y="534" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Stack · Lanes · Tor</text>
+<path d="M1150 542 V828" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M1150 570 H382" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+<rect x="386" y="549" width="411" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="561" font-size="11.5" fill="#fcd58a" text-anchor="start">1. all lanes dead, or engine Failed/Stopped, or liveness probe fails</text>
+<path d="M380 604 H1148" stroke="#f87171" stroke-width="2" marker-end="url(#aRed)" fill="none"/>
+<rect x="386" y="583" width="435" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="595" font-size="11.5" fill="#fca5a5" text-anchor="start">2. close the flow gate FIRST (new flows are reset, nothing is forwarded)</text>
+<path d="M380 638 H638" stroke="#f87171" stroke-width="2" marker-end="url(#aRed)" fill="none"/>
+<rect x="386" y="617" width="512" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="629" font-size="11.5" fill="#fca5a5" text-anchor="start">3. block(): stop permitting the TUN   events: Blocked, state Blocked, Blocking{since}</text>
+<path d="M640 672 H898" stroke="#f87171" stroke-width="2" marker-end="url(#aRed)" fill="none"/>
+<rect x="646" y="651" width="376" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="650" y="663" font-size="11.5" fill="#fca5a5" text-anchor="start">4. TUN permit removed; deny stays; no direct path ever existed</text>
+<path d="M380 706 H1148" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+<rect x="386" y="685" width="423" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="697" font-size="11.5" fill="#cbd5e1" text-anchor="start">5. restart engine with backoff; lanes re-establish with new identities</text>
+<path d="M1150 740 H382" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+<rect x="386" y="719" width="523" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="731" font-size="11.5" fill="#cbd5e1" text-anchor="start">6. >= 1 lane serving, stable for recovery_stable, and a probe that succeeded AFTER that</text>
+<path d="M380 774 H638" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="753" width="535" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="765" font-size="11.5" fill="#99f6e4" text-anchor="start">7. tor_usable(): unblock + verify Armed (flapping Tor cannot cause a block/unblock storm)</text>
+<path d="M380 808 H132" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="136" y="787" width="252" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="140" y="799" font-size="11.5" fill="#99f6e4" text-anchor="start">8. Unblocked, state Connected or Degraded</text>
+<rect x="30" y="858" width="1220" height="260" rx="16" fill="#0f1c2b" stroke="#243447" stroke-width="1.2"/>
+<text x="52" y="884" font-size="12" font-weight="700" letter-spacing="1.5" fill="#60a5fa">3  DISCONNECT  (exact reverse; restore_network adds the stateless restore)</text>
+<rect x="50" y="896" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="130" y="914" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">App / UI</text>
+<path d="M130 922 V1106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="300" y="896" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="380" y="914" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">SystemController</text>
+<path d="M380 922 V1106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="560" y="896" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="640" y="914" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">netd Engine</text>
+<path d="M640 922 V1106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="820" y="896" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="900" y="914" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Kernel rules</text>
+<path d="M900 922 V1106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="1070" y="896" width="160" height="26" rx="8" fill="#16283a" stroke="#334155"/>
+<text x="1150" y="914" font-size="12" font-weight="700" fill="#e6eef5" text-anchor="middle">Stack · Lanes · Tor</text>
+<path d="M1150 922 V1106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M130 950 H378" stroke="#60a5fa" stroke-width="2" marker-end="url(#aIpc)" fill="none"/>
+<rect x="136" y="929" width="423" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="140" y="941" font-size="11.5" fill="#93c5fd" text-anchor="start">1. disconnect(restore_network)   state Disconnecting, flow gate closed</text>
+<path d="M380 984 H1148" stroke="#94a3b8" stroke-width="2" marker-end="url(#aSvc)" fill="none"/>
+<rect x="386" y="963" width="494" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="975" font-size="11.5" fill="#cbd5e1" text-anchor="start">2. stop supervisor, stack and lane pool (open flows are cut); rules still in force</text>
+<path d="M380 1018 H638" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="386" y="997" width="494" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="390" y="1009" font-size="11.5" fill="#99f6e4" text-anchor="start">3. block  ->  teardown (DNS, routes, TUN)  ->  disarm (remove rules)  [-> restore]</text>
+<path d="M640 1052 H898" stroke="#2dd4bf" stroke-width="2" marker-end="url(#aData)" fill="none"/>
+<rect x="646" y="1031" width="329" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="650" y="1043" font-size="11.5" fill="#99f6e4" text-anchor="start">4. kill switch removed only now: the user asked for it</text>
+<path d="M380 1086 H132" stroke="#fbbf24" stroke-width="2" marker-end="url(#aAmb)" fill="none"/>
+<rect x="136" y="1065" width="659" height="15" rx="4" fill="#0f1c2b" fill-opacity=".92"/>
+<text x="140" y="1077" font-size="11.5" fill="#fcd58a" text-anchor="start">5. state Disconnected, protection Off.  A failing step leaves the rules: state Failed, call again or restore()</text>
+<rect x="30" y="1138" width="1220" height="262" rx="16" fill="#0f1c2b" stroke="#243447" stroke-width="1.2"/>
+<text x="52" y="1164" font-size="12" font-weight="700" letter-spacing="1.5" fill="#60a5fa">4  RELAY ALLOW-LIST  (the engine is acknowledged only after the firewall permits the address)</text>
+<text x="60" y="1196" font-size="12" fill="#99f6e4" text-anchor="start" xml:space="preserve">1. Tor engine announces a relay address BEFORE dialing it: generation G, change notification; the dial waits for the ack (bounded, 3 s)</text>
+<text x="60" y="1222" font-size="12" fill="#99f6e4" text-anchor="start" xml:space="preserve">2. relay loop: latest snapshot only (stale generations ignored, bursts coalesced), unicast, at most 2048 entries</text>
+<text x="60" y="1248" font-size="12" fill="#99f6e4" text-anchor="start" xml:space="preserve">3. netd.update_relay_allowlist(snapshot): atomic replace in the kernel rules, under the helper lock, 5 s deadline</text>
+<text x="60" y="1274" font-size="12" fill="#99f6e4" text-anchor="start" xml:space="preserve">4. helper said OK  ->  engine.ack_relay_endpoints(G): the pending dial now proceeds, the firewall already permits it</text>
+<text x="60" y="1300" font-size="12" fill="#fcd58a" text-anchor="start" xml:space="preserve">5. helper error / timeout / rules vanished: NO ack, dial stays held back (firewall drops it after the 3 s: safe), state Degraded,</text>
+<text x="60" y="1326" font-size="12" fill="#fcd58a" text-anchor="start" xml:space="preserve">    error relay_allowlist_failed, event RelayAllowlistFailed, retry with backoff; the first success acks and heals</text>
+<text x="60" y="1352" font-size="12" fill="#fcd58a" text-anchor="start" xml:space="preserve">6. engine list not complete (C Tor, truncated, silent): protection on -> tunnel NOT permitted unless the caller accepted it;</text>
+<text x="60" y="1378" font-size="12" fill="#fcd58a" text-anchor="start" xml:space="preserve">    typed warning relay_list_incomplete (last_error + event); protection off: nothing to permit, ack at once</text>
+<text x="60" y="1404" font-size="12" fill="#99f6e4" text-anchor="start" xml:space="preserve">7. rules re-installed from the plan (repair, resume, enabling protection, drift, wake): the loop pushes the current list again</text>
+<text x="60" y="1436" font-size="11.5" fill="#9db4c8" text-anchor="start">Drift: wake (wall clock ahead of monotonic), network change or the periodic check -> netd.reconcile (safe side first) -> measured again -> DriftDetected.</text>
+</svg>

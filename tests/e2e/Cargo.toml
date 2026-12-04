@@ -1,0 +1,28 @@
+[package]
+name = "cirquora-e2e"
+version = "0.9.8"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+description = "Cirquora cross-crate end-to-end, failure-injection and security regression tests (spawns the real daemon and CLI binaries)"
+
+# Standalone: deliberately NOT a member of the root workspace.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+cirquora-core = { path = "../../crates/cirquora-core" }
+cirquora-engine = { path = "../../crates/cirquora-engine", features = ["mock-engine"] }
+cirquora-ipc = { path = "../../crates/cirquora-ipc" }
+cirquora-health = { path = "../../crates/cirquora-health" }
+cirquora-storage = { path = "../../crates/cirquora-storage" }
+cirquora-daemon = { path = "../../crates/cirquora-daemon", default-features = false, features = ["mock-engine"] }
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+tempfile = "3"
+async-trait = "0.1"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }

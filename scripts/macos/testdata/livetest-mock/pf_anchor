@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# MOCK of the pf_anchor example (the real one is exercised in the unit tests and the dry-run)
+echo '# mock'; echo 'pass out quick on lo0 all no state label "cirquora:loopback"'; echo 'block drop out quick all label "cirquora:deny:v1:00000000deadbeef"'

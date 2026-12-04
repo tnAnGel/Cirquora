@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Cirquora whole-system mode path</title>
+  <desc id="d">In whole-system mode, all TCP traffic and DNS of the computer enter a TUN device. A userspace TCP stack inside the Cirquora daemon turns packets into streams, spreads them over 8 to 22 lanes (Tor identities) on one shared TorEngine, and on into the Tor network and to destination sites. A privileged helper, cirquora-netd, creates the TUN device, routes and DNS settings, installs the operating system firewall kill switch and hands the TUN descriptor to the daemon. The standalone cirquora-restore tool removes every rule without the daemon. Whole-system mode is verified on Linux in a container lab only; the macOS and Windows backends have never run on a real system.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1722"/>
+      <stop offset="1" stop-color="#08111a"/>
+    </linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".30"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".30"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".11"/></linearGradient>
+    <linearGradient id="gSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b" stop-opacity=".30"/><stop offset="1" stop-color="#64748b" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e" stop-opacity=".26"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".10"/></linearGradient>
+    <marker id="aData" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="aCtl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aIpc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+    <marker id="aSvc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1280" height="700" rx="20" fill="url(#bg)"/>
+
+  <text x="420" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#60a5fa">CONTROL</text>
+  <rect x="420" y="56" width="220" height="58" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="530" y="82" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Desktop app</text>
+  <text x="530" y="101" font-size="12" fill="#9db4c8" text-anchor="middle">Home: one Connect button</text>
+  <rect x="680" y="56" width="220" height="58" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="790" y="82" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">cirquora system …</text>
+  <text x="790" y="101" font-size="12" fill="#9db4c8" text-anchor="middle">connect · status · restore</text>
+  <path d="M530 114 V212" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <path d="M790 114 V212" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <text x="920" y="150" font-size="12" fill="#7aa7e6">IPC (local socket)</text>
+
+  <!-- daemon container -->
+  <rect x="400" y="170" width="620" height="300" rx="18" fill="#14b8a6" fill-opacity=".045" stroke="#14b8a6" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="422" y="196" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2dd4bf">CIRQUORA DAEMON  ·  no administrator rights</text>
+  <rect x="420" y="212" width="580" height="70" rx="14" fill="url(#gPurple)" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="710" y="240" font-size="17" font-weight="700" fill="#efe9ff" text-anchor="middle">System controller</text>
+  <text x="710" y="264" font-size="13" fill="#c4b5fd" text-anchor="middle">order: block first, then TUN  ·  measure  ·  repair drift  ·  protection on / off</text>
+
+  <!-- data path boxes -->
+  <rect x="40" y="338" width="170" height="104" rx="14" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="125" y="368" font-size="16" font-weight="700" fill="#e6eef5" text-anchor="middle">All applications</text>
+  <text x="125" y="391" font-size="12.5" fill="#9db4c8" text-anchor="middle">every TCP connection</text>
+  <text x="125" y="410" font-size="12.5" fill="#9db4c8" text-anchor="middle">DNS (port 53)</text>
+  <text x="125" y="429" font-size="11.5" fill="#7d93a8" text-anchor="middle">no proxy setting needed</text>
+
+  <rect x="240" y="338" width="140" height="104" rx="14" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.6"/>
+  <text x="310" y="368" font-size="16" font-weight="700" fill="#eaf0f6" text-anchor="middle">TUN device</text>
+  <text x="310" y="391" font-size="12" fill="#a9b8c8" text-anchor="middle">virtual interface</text>
+  <text x="310" y="410" font-size="12" fill="#a9b8c8" text-anchor="middle">default route</text>
+  <text x="310" y="429" font-size="11.5" fill="#8a9bb0" text-anchor="middle">made by the helper</text>
+
+  <rect x="420" y="338" width="170" height="104" rx="14" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="505" y="366" font-size="16" font-weight="700" fill="#e8fffb" text-anchor="middle">TCP stack</text>
+  <text x="505" y="388" font-size="12.5" fill="#99f6e4" text-anchor="middle">userspace TCP stack</text>
+  <text x="505" y="408" font-size="12" fill="#7ee8d8" text-anchor="middle">DNS answered via Tor</text>
+  <text x="505" y="428" font-size="12" fill="#6fd0c2" text-anchor="middle">UDP and IPv6 blocked</text>
+
+  <rect x="620" y="338" width="150" height="104" rx="14" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="695" y="366" font-size="16" font-weight="700" fill="#e8fffb" text-anchor="middle">Lanes 8–22</text>
+  <text x="695" y="388" font-size="12.5" fill="#99f6e4" text-anchor="middle">Tor identities</text>
+  <text x="695" y="408" font-size="12" fill="#7ee8d8" text-anchor="middle">probed, replaced</text>
+  <text x="695" y="428" font-size="12" fill="#6fd0c2" text-anchor="middle">duplicate IPs flagged</text>
+
+  <rect x="800" y="338" width="180" height="104" rx="14" fill="url(#gAmber)" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="890" y="366" font-size="16" font-weight="700" fill="#fff4dc" text-anchor="middle">TorEngine</text>
+  <text x="890" y="388" font-size="12.5" fill="#fcd58a" text-anchor="middle">one shared Tor client</text>
+  <text x="890" y="408" font-size="12" fill="#e9bd6c" text-anchor="middle">Arti (exact relay list)</text>
+  <text x="890" y="428" font-size="12" fill="#e9bd6c" text-anchor="middle">C Tor (list partial)</text>
+
+  <path d="M210 390 H238" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M380 390 H418" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M590 390 H618" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M770 390 H798" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <path d="M980 390 H1078" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+
+  <path d="M505 282 V338" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <path d="M695 282 V338" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <path d="M890 282 V338" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <text x="515" y="316" font-size="11.5" fill="#b9a6f5">flows</text>
+  <text x="705" y="316" font-size="11.5" fill="#b9a6f5">pool · refresh</text>
+  <text x="900" y="316" font-size="11.5" fill="#b9a6f5">relay list · probe</text>
+
+  <!-- tor -->
+  <circle cx="1150" cy="390" r="70" fill="url(#gTeal)" stroke="#14b8a6" stroke-width="1.8"/>
+  <circle cx="1150" cy="390" r="70" fill="none" stroke="#14b8a6" stroke-opacity=".25" stroke-width="10"/>
+  <text x="1150" y="380" font-size="16" font-weight="700" fill="#e8fffb" text-anchor="middle">Tor network</text>
+  <text x="1150" y="402" font-size="12" fill="#99f6e4" text-anchor="middle">3 hops</text>
+  <text x="1150" y="419" font-size="12" fill="#99f6e4" text-anchor="middle">exit relays</text>
+  <rect x="1060" y="520" width="190" height="64" rx="12" fill="url(#gBlue)" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="1155" y="547" font-size="15" font-weight="700" fill="#e6eef5" text-anchor="middle">Destination sites</text>
+  <text x="1155" y="566" font-size="12" fill="#9db4c8" text-anchor="middle">see the exit relay’s IP</text>
+  <path d="M1150 460 V518" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)" fill="none"/>
+  <text x="1164" y="494" font-size="11.5" fill="#7ee8d8">exit IP</text>
+
+  <!-- privileged side -->
+  <text x="40" y="500" font-size="11" font-weight="700" letter-spacing="1.4" fill="#fb7185">PRIVILEGED  ·  separate processes</text>
+  <rect x="40" y="514" width="200" height="82" rx="12" fill="url(#gRose)" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="140" y="540" font-size="14" font-weight="700" fill="#ffe4ea" text-anchor="middle">OS firewall</text>
+  <text x="140" y="559" font-size="11.5" fill="#fda4b5" text-anchor="middle">kill switch: deny by default,</text>
+  <text x="140" y="575" font-size="11.5" fill="#fda4b5" text-anchor="middle">allow TUN, loopback, Tor relays</text>
+  <text x="140" y="590" font-size="10.5" fill="#c97a8a" text-anchor="middle">nftables · pf · WFP</text>
+
+  <rect x="290" y="514" width="400" height="82" rx="12" fill="url(#gRose)" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="490" y="540" font-size="14" font-weight="700" fill="#ffe4ea" text-anchor="middle">cirquora-netd  ·  privileged helper</text>
+  <text x="490" y="559" font-size="11.5" fill="#fda4b5" text-anchor="middle">installs rules first, then TUN, routes, DNS;</text>
+  <text x="490" y="575" font-size="11.5" fill="#fda4b5" text-anchor="middle">hands the TUN descriptor to the daemon</text>
+  <text x="490" y="590" font-size="10.5" fill="#c97a8a" text-anchor="middle">root · LaunchDaemon · Windows service</text>
+
+  <rect x="740" y="514" width="250" height="82" rx="12" fill="url(#gSlate)" stroke="#64748b" stroke-width="1.4"/>
+  <text x="865" y="540" font-size="14" font-weight="700" fill="#eaf0f6" text-anchor="middle">cirquora-restore</text>
+  <text x="865" y="559" font-size="11.5" fill="#a9b8c8" text-anchor="middle">standalone emergency tool:</text>
+  <text x="865" y="575" font-size="11.5" fill="#a9b8c8" text-anchor="middle">removes every rule, no daemon</text>
+
+  <path d="M290 555 H242" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <path d="M340 514 V444" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)" fill="none"/>
+  <path d="M520 514 V472" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)" fill="none"/>
+  <path d="M865 596 V626 H140 V598" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#aSvc)" fill="none"/>
+  <text x="352" y="484" font-size="11.5" fill="#b9a6f5">creates TUN, routes, DNS</text>
+  <text x="532" y="494" font-size="11.5" fill="#7aa7e6">socket + TUN handoff</text>
+
+  <g font-size="12" fill="#9db4c8">
+    <path d="M40 662 H76" stroke="#2dd4bf" stroke-width="3" marker-end="url(#aData)"/><text x="88" y="666">traffic</text>
+    <path d="M170 662 H206" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCtl)"/><text x="218" y="666">control</text>
+    <path d="M310 662 H346" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aIpc)"/><text x="358" y="666">IPC</text>
+    <path d="M420 662 H456" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#aSvc)"/><text x="468" y="666">emergency removal</text>
+  </g>
+  <text x="40" y="688" font-size="12.5" fill="#6fd0c2">Verified on Linux in a container lab only; the macOS and Windows backends have not run on a real system. Experimental.</text>
+</svg>

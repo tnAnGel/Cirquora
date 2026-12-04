@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import './theme/tokens.css';
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--c-app);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* allow selecting copyable data */
+  .selectable,
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  button {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: var(--c-accent-soft);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line-strong) transparent;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* macOS overlay title bar safe area (class set by lib/platform.ts). */
+.mac-overlay .cq-sidebar-head {
+  padding-left: var(--safe-traffic-w);
+}
+.mac-overlay .cq-sidebar[data-collapsed='true'] .cq-sidebar-head {
+  height: calc(var(--safe-traffic-h) + 40px);
+  padding: var(--safe-traffic-h) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  button:not(:disabled):active,
+  [role='menuitem']:active,
+  [role='option']:active,
+  [cmdk-item]:active {
+    transform: none !important;
+  }
+}
+
+@keyframes cq-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cq-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cq-pulse {
+  50% { opacity: 0.45; }
+}
+@keyframes cq-spin {
+  to { transform: rotate(360deg); }
+}
+.cq-pop { animation: cq-pop-in var(--dur-base) var(--ease-out); }
+.cq-fade { animation: cq-fade-in var(--dur-base) var(--ease-out); }
+.cq-pulse { animation: cq-pulse 1.4s ease-in-out infinite; }
+.cq-spin { animation: cq-spin 0.9s linear infinite; }
+
+/* Interaction feedback shared by every button, menu item, option and palette item:
+   visible hover/highlight (via --c-hover), a pressed colour, and a tiny press scale. */
+button,
+[role='menuitem'],
+[role='menuitemcheckbox'],
+[role='option'],
+[cmdk-item] {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+button:not(:disabled):not([aria-disabled='true']):active {
+  transform: scale(0.97);
+}
+[role='menuitem']:not([data-disabled]):active,
+[role='menuitemcheckbox']:not([data-disabled]):active,
+[role='option']:not([data-disabled]):active,
+[cmdk-item]:not([aria-disabled='true']):active {
+  transform: scale(0.985);
+  background-color: var(--c-pressed);
+}
+[role='menuitem'][data-highlighted],
+[role='menuitemcheckbox'][data-highlighted],
+[role='option'][data-highlighted] {
+  color: var(--c-fg);
+}
+
+/* Custom checkbox: tokens only, no native chrome. */
+.cq-check {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--c-control);
+  border-radius: 3px;
+  background: var(--c-surface-2);
+}
+.cq-check:hover { border-color: var(--c-fg-subtle); }
+.cq-check:checked,
+.cq-check:indeterminate {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.cq-check::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  background: var(--c-accent-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cq-check:checked::after,
+.cq-check:indeterminate::after { opacity: 1; }
+.cq-check:indeterminate::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+}
+
+/* Accessibility: focus rings stay visible on every surface; forced-colors keeps native outlines. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+/* 200% zoom / small windows: the app shell scrolls instead of clipping. */
+@media (max-width: 640px), (max-height: 480px) {
+  body {
+    overflow: auto;
+  }
+}
+
+/* Scroll lock while a modal Radix layer is open (set by lib/removeScrollShim; no inline <style>, CSP-safe). */
+body[data-scroll-locked] {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

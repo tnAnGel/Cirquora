@@ -1,0 +1,34 @@
+[package]
+name = "cirquora-lanes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cirquora system mode: pool of 8-22 monitored Tor lanes (identities), replacement, unique exits and the per-flow dispatcher"
+
+[features]
+# Fault-injecting engine wrapper (`testkit`) for tests of this and dependent crates. Test only.
+testkit = ["cirquora-engine/mock-engine"]
+# Needed only by `examples/live_lanes.rs` (real Arti engine, public Tor network).
+live = ["dep:cirquora-engine-arti", "tokio/rt-multi-thread"]
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+cirquora-health = { path = "../cirquora-health" }
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros"] }
+tokio-util.workspace = true
+async-trait.workspace = true
+rand.workspace = true
+tracing.workspace = true
+cirquora-engine-arti = { path = "../cirquora-engine-arti", optional = true }
+
+[dev-dependencies]
+cirquora-engine = { workspace = true, features = ["mock-engine"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "io-util"] }
+proptest = "1"
+
+[[example]]
+name = "live_lanes"
+path = "examples/live_lanes.rs"
+required-features = ["live"]

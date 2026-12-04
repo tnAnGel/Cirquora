@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+S="${MOCK_STATE:?}"; echo "ping $*" >>"$S/calls.log"; exit 0

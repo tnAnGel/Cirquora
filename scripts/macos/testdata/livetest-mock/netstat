@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+printf 'Routing tables\n\nInternet:\nDestination        Gateway            Flags               Netif Expire\ndefault            192.0.2.1          UGScg                 en0\n192.0.2/24         link#4             UCS                   en0      !\n127                127.0.0.1          UCS                   lo0\n'

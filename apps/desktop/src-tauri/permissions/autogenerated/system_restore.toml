@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-restore"
+description = "Enables the system_restore command without any pre-configured scope."
+commands.allow = ["system_restore"]
+
+[[permission]]
+identifier = "deny-system-restore"
+description = "Denies the system_restore command without any pre-configured scope."
+commands.deny = ["system_restore"]

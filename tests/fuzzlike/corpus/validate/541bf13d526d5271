@@ -1,0 +1,1 @@
+[null,{"allow_external":false,"auth":{"secret_ref":"名前-🦀","username":"名前-🦀"},"auto_start":false,"group":null,"id":"b2767b39-1e85-4317-acda-ba4865b4a737","listen_ip":"127.0.0.1","listen_port":39925,"name":"line\nbreak\r\n","overrides":{"geo":null,"recovery":null,"rotation":null,"unique_exit":null},"protocol":"socks5","rotation":null,"unique_exit":true}]

@@ -1,0 +1,62 @@
+# Cirquora whole-system ENGINE service (privilege separation; docs/system-mode-architecture.md s.13).
+# Runs the daemon (Tor engine, lanes, TCP/IP stack on the TUN, DNS) as the DEDICATED account `cirquora-tor`: the one
+# identity the kill switch exempts. It is NOT a peer of the helper: it reaches it only through the gateway
+# (cirquora-gateway.service), which refuses `disarm`/`restore` without a user grant (threat T10). No home, nothing
+# writable except its own state directory, no capabilities (the TUN descriptor arrives over the gateway socket).
+[Unit]
+Description=Cirquora whole-system engine (Tor and data plane, dedicated account)
+Documentation=file:///usr/share/doc/cirquora/system-mode-architecture.md
+After=network-online.target cirquora-gateway.service cirquora-netd.service
+Wants=network-online.target cirquora-gateway.service
+ConditionPathExists=/etc/cirquora/service.json
+
+[Service]
+Type=simple
+User=cirquora-tor
+# Primary group `cirquora`: the IPC socket (0660) is then group-restricted to the interactive users in it.
+Group=cirquora
+SupplementaryGroups=cirquora-gw
+# Refuses to start unless this really is the engine account named in service.json AND the helper pins exactly it.
+ExecStart=/usr/lib/cirquora/cirquora-daemon --system-service --service-config /etc/cirquora/service.json --data-dir /var/lib/cirquora-engine
+Restart=on-failure
+RestartSec=3s
+# A stop must let the daemon shut down in order; the kill switch stays in the kernel regardless.
+TimeoutStopSec=30
+RuntimeDirectory=cirquora
+RuntimeDirectoryMode=0750
+StateDirectory=cirquora-engine
+StateDirectoryMode=0700
+Environment=RUST_LOG=info
+# No HOME: the account has none (`/nonexistent`); everything the daemon writes is under --data-dir.
+Environment=HOME=/var/lib/cirquora-engine
+
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RemoveIPC=yes
+# Tor needs IP sockets; the gateway and the IPC socket are AF_UNIX.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+LimitNOFILE=65536
+TasksMax=4096
+
+[Install]
+WantedBy=multi-user.target

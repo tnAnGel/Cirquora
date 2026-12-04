@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Production variant for SMAppService (macOS 13+). Goes INSIDE the signed app bundle:
+       Cirquora.app/Contents/Library/LaunchDaemons/dev.cirquora.netd.plist
+       Cirquora.app/Contents/MacOS/cirquora-netd            (BundleProgram is relative to the bundle)
+     The app registers it with SMAppService.daemon(plistName: "dev.cirquora.netd.plist").register(); macOS then shows
+     "Background item added" and the user approves it in System Settings > General > Login Items. Config path is
+     fixed (root-owned, created by the app's first-run step; the allowed uid is added there). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.cirquora.netd</string>
+  <key>BundleProgram</key>
+  <string>Contents/MacOS/cirquora-netd</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>Contents/MacOS/cirquora-netd</string>
+    <string>--config</string>
+    <string>/Library/Application Support/Cirquora/netd.json</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>2</integer>
+  <key>AssociatedBundleIdentifiers</key>
+  <array>
+    <string>dev.cirquora.app</string>
+  </array>
+  <key>StandardOutPath</key>
+  <string>/var/log/cirquora-netd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/cirquora-netd.log</string>
+</dict>
+</plist>

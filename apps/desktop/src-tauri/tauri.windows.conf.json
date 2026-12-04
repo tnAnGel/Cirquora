@@ -1,0 +1,35 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Cirquora",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "visible": false,
+        "resizable": true,
+        "decorations": false
+      }
+    ]
+  },
+  "bundle": {
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "resources": {
+      "../../../scripts/system/windows/common.ps1": "system/scripts/system/windows/common.ps1",
+      "../../../scripts/system/windows/install.ps1": "system/scripts/system/windows/install.ps1",
+      "../../../scripts/system/windows/uninstall.ps1": "system/scripts/system/windows/uninstall.ps1",
+      "../../../scripts/system/windows/restore.ps1": "system/scripts/system/windows/restore.ps1",
+      "../../../scripts/system/windows/update.ps1": "system/scripts/system/windows/update.ps1",
+      "../../../scripts/system/windows/verify-clean.ps1": "system/scripts/system/windows/verify-clean.ps1",
+      "../../../deploy/netd/netd.json.example": "system/deploy/netd/netd.json.example",
+      "../../../deploy/netd/service.json.example": "system/deploy/netd/service.json.example",
+      "../../../deploy/netd/RESTORE.txt": "system/deploy/netd/RESTORE.txt"
+    }
+  }
+}

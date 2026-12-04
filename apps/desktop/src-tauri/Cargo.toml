@@ -1,0 +1,86 @@
+[package]
+name = "cirquora-desktop"
+version = "0.9.8"
+edition = "2021"
+rust-version = "1.94"
+license = "MIT"
+description = "Cirquora desktop shell (Tauri 2)"
+repository = "https://github.com/tnAnGel/Cirquora"
+default-run = "cirquora-desktop"
+
+# This crate is deliberately NOT a member of the root workspace (root `exclude = ["apps"]`):
+# it has its own workspace and lockfile and depends on the core crates by path.
+[workspace]
+
+[lib]
+name = "cirquora_desktop_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cirquora-desktop"
+path = "src/main.rs"
+
+[features]
+# Development only: lets `CIRQUORA_ENGINE=mock` select the in-process fake Tor engine. Never part
+# of a release build (see docs/building.md).
+mock-engine = ["cirquora-daemon/mock-engine", "cirquora-engine/mock-engine"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+# Bakes the helper-installer hashes into the executable (build.rs).
+sha2 = "0.10"
+serde_json = "1"
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-notification = "2"
+# Rust-side only: used by the `open_external` command (allow-listed https URLs). No opener
+# permission is granted to the webview.
+tauri-plugin-opener = "2"
+cirquora-core = { path = "../../../crates/cirquora-core" }
+cirquora-engine = { path = "../../../crates/cirquora-engine" }
+cirquora-ipc = { path = "../../../crates/cirquora-ipc" }
+cirquora-storage = { path = "../../../crates/cirquora-storage" }
+cirquora-daemon = { path = "../../../crates/cirquora-daemon" }
+# Helper reachability probe (hello) and the platform default socket; the shell never changes the network itself.
+cirquora-netd = { path = "../../../crates/cirquora-netd" }
+# privilege separation: service.json, the gateway control client, the service IPC policy (docs/system-mode-desktop.md)
+cirquora-system = { path = "../../../crates/cirquora-system" }
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "process"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+keyring = { version = "3", default-features = false }
+# Signed auto-update, driven from Rust only (the webview gets no updater permission); see
+# docs/updater.md.
+tauri-plugin-updater = "2"
+semver = "1"
+# Force the bundled static xz: arti (tor-dirclient) otherwise links Homebrew's liblzma.dylib on macOS,
+# which breaks the hardened-runtime (library validation) bundle and any machine without Homebrew xz.
+liblzma-sys = { version = "0.4", features = ["static"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["sync-secret-service", "crypto-rust", "vendored"] }
+
+[dev-dependencies]
+cirquora-engine = { path = "../../../crates/cirquora-engine", features = ["mock-engine"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "test-util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

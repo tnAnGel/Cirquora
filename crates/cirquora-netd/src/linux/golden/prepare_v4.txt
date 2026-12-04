@@ -1,0 +1,30 @@
++ install -d -m 0700 -o root -g root /var/lib/cirquora-netd
++ tee /var/lib/cirquora-netd/tun.name
+| cirquora0
++ chmod 0600 /var/lib/cirquora-netd/tun.name
++ ip tuntap add dev cirquora0 mode tun user 0
++ ip link set dev cirquora0 mtu 1500 up
++ ip addr add 10.250.0.1/24 dev cirquora0
++ ip rule add uidrange 1000-1000 lookup main priority 4700
++ ip rule add uidrange 1000-1000 unreachable priority 4701
++ ip rule add to 10.0.0.0/8 suppress_prefixlength 0 lookup main priority 4710
++ ip rule add to 172.16.0.0/12 suppress_prefixlength 0 lookup main priority 4711
++ ip rule add to 192.168.0.0/16 suppress_prefixlength 0 lookup main priority 4712
++ ip rule add to 169.254.0.0/16 suppress_prefixlength 0 lookup main priority 4713
++ ip rule add to 224.0.0.0/4 suppress_prefixlength 0 lookup main priority 4714
++ ip rule add lookup 47471 priority 4790
++ ip -6 rule add uidrange 1000-1000 lookup main priority 4700
++ ip -6 rule add uidrange 1000-1000 unreachable priority 4701
++ ip -6 rule add lookup 47471 priority 4790
++ ip route replace default dev cirquora0 table 47471
++ ip -6 route replace unreachable default table 47471
++ rm -f /var/lib/cirquora-netd/resolv.link
++ cp -p /etc/resolv.conf /var/lib/cirquora-netd/resolv.conf.orig
++ tee /etc/resolv.conf
+| # Managed by cirquora-netd (whole-system mode). Do not edit: the original is restored on disconnect.
+| nameserver 10.250.0.2
+| options timeout:2 attempts:2
++ chmod 0644 /etc/resolv.conf
++ tee /var/lib/cirquora-netd/dns.mode
+| file
++ chmod 0600 /var/lib/cirquora-netd/dns.mode

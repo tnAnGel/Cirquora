@@ -1,0 +1,30 @@
+[package]
+name = "cirquora-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cirquora command line client (talks to the daemon over local IPC)"
+
+[[bin]]
+name = "cirquora"
+path = "src/main.rs"
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-ipc = { path = "../cirquora-ipc" }
+cirquora-netd = { path = "../cirquora-netd" }
+# privilege separation: service.json, the gateway control client (docs/system-mode-architecture.md section 13)
+cirquora-system = { path = "../cirquora-system" }
+tokio = { workspace = true, features = ["rt", "macros", "time", "net", "io-util", "signal", "sync"] }
+serde.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[dev-dependencies]
+cirquora-daemon = { path = "../cirquora-daemon", default-features = false, features = ["mock-engine", "system"] }
+cirquora-engine = { workspace = true, features = ["mock-engine"] }
+tempfile = "3"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }

@@ -1,0 +1,40 @@
+# systemd USER unit for the headless daemon (runs as your login user, no root needed).
+# Install:
+#   install -Dm755 cirquora-daemon ~/.local/bin/cirquora-daemon
+#   install -Dm644 deploy/cirquora.user.service ~/.config/systemd/user/cirquora.service
+#   systemctl --user daemon-reload && systemctl --user enable --now cirquora.service
+#   loginctl enable-linger "$USER"     # optional: keep running without an open login session
+[Unit]
+Description=Cirquora Tor proxy orchestrator (user service)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/cirquora-daemon --data-dir %S/cirquora --socket %t/cirquora/cirquora.sock
+Restart=on-failure
+RestartSec=5s
+
+# %S = $XDG_STATE_HOME (~/.local/state), %t = $XDG_RUNTIME_DIR; both directories are created by systemd.
+StateDirectory=cirquora
+StateDirectoryMode=0700
+RuntimeDirectory=cirquora
+RuntimeDirectoryMode=0700
+
+# Hardening that works without privileges (user manager)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+LimitNOFILE=65536
+
+[Install]
+WantedBy=default.target

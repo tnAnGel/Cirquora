@@ -1,0 +1,21 @@
+[package]
+name = "cirquora-dns"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cirquora DNS service: answers A/AAAA/PTR queries by resolving through the shared Tor engine, never locally"
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "io-util", "macros"] }
+tracing.workspace = true
+
+[dev-dependencies]
+cirquora-engine = { workspace = true, features = ["mock-engine"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "io-util"] }
+# Independent third-party parser, used ONLY to cross-check that our hand-written encoder emits
+# well-formed messages (see the "Wire codec" section of the crate docs).
+async-trait.workspace = true
+simple-dns = "0.13"
+proptest = "1"

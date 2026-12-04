@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stats-reset"
+description = "Enables the stats_reset command without any pre-configured scope."
+commands.allow = ["stats_reset"]
+
+[[permission]]
+identifier = "deny-stats-reset"
+description = "Denies the stats_reset command without any pre-configured scope."
+commands.deny = ["stats_reset"]

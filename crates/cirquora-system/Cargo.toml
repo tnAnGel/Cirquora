@@ -1,0 +1,49 @@
+[package]
+name = "cirquora-system"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cirquora whole-system mode orchestrator: SystemController state machine, connect/disconnect order via the netd engine, lanes + userspace stack + DNS glue, status publisher"
+
+# Install-time invariant check of privilege separation (docs/system-mode-install.md); used by the installers.
+[[bin]]
+name = "cirquora-svc-check"
+path = "src/bin/cirquora-svc-check.rs"
+
+[features]
+# Needed only by `examples/live_system.rs` (real Arti engine on the public Tor network, MOCK helper, in-memory TUN).
+live = ["dep:cirquora-engine-arti", "tokio/rt-multi-thread"]
+
+[dependencies]
+cirquora-engine-arti = { path = "../cirquora-engine-arti", optional = true }
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+cirquora-lanes = { path = "../cirquora-lanes" }
+cirquora-tunstack = { path = "../cirquora-tunstack" }
+cirquora-dns = { path = "../cirquora-dns" }
+cirquora-health = { path = "../cirquora-health" }
+cirquora-netd = { path = "../cirquora-netd" }
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "io-util", "net"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio-util.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process", "fs"] }
+
+[dev-dependencies]
+tempfile = "3"
+cirquora-engine = { workspace = true, features = ["mock-engine"] }
+cirquora-lanes = { path = "../cirquora-lanes", features = ["testkit"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util", "io-util", "net", "time", "sync"] }
+proptest = "1"
+futures.workspace = true
+
+[[example]]
+name = "live_system"
+path = "examples/live_system.rs"
+required-features = ["live"]

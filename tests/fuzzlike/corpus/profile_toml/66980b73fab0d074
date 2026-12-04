@@ -1,0 +1,6 @@
+schema_version = 1
+[[proxies]]
+name = "a"
+listen_port = 9050
+listen_ip = "127.0.0.1"
+protocol = "socks5"

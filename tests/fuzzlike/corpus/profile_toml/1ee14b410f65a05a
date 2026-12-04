@@ -1,0 +1,43 @@
+groups = false
+schema_version = 1
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "5646e52a-828c-4743-885f-c1281956c09b"
+listen_ip = "127.0.0.1"
+listen_port = 42514
+name = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "531373ab-9a4b-4c9f-b50e-6e721e3a13ce"
+listen_ip = "127.0.0.1"
+listen_port = 40983
+name = ""
+protocol = "http_connect"
+rotation = 1
+unique_exit = true
+
+[proxies.auth]
+secret_ref = "a\u0000b"
+username = "../../etc/passwd"
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = true
+auto_start = false
+id = "44c96349-e8f6-48b2-b56d-b29e2db00920"
+listen_ip = "127.0.0.2"
+listen_port = 6697
+name = "‮evil​"
+protocol = "socks5"
+unique_exit = true
+
+[proxies.overrides]

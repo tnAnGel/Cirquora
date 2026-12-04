@@ -1,0 +1,41 @@
+groups = [{ "名前-🦀" = true }, 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, {}]
+schema_version = "1"
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "0c28d7ef-812a-480d-ae9d-93981f94094e"
+listen_ip = "::1"
+listen_port = 80
+name = ""
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = true
+auto_start = false
+id = "f7de5178-a704-40d3-adce-96c97557dc92"
+listen_ip = "127.0.0.1"
+listen_port = 1023
+name = """
+line
+break\r
+"""
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = true
+auto_start = false
+id = "098b0036-19a8-47ef-b367-b625534a0b86"
+listen_ip = "127.0.0.1"
+listen_port = 22416
+name = ""
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ENGINE service of whole-system mode (privilege separation; docs/system-mode-architecture.md s.13): the
+     daemon (Tor, lanes, TCP/IP stack on the utun, DNS) as the DEDICATED account _cirquora, the one identity the pf
+     rules exempt (`user _cirquora`, netd.json engine_uids). Not a helper peer: it reaches the helper only through the
+     gateway. Installed to /Library/LaunchDaemons/dev.cirquora.engine.plist. GroupName _cirquora_ipc: the IPC socket
+     inherits it, so only users in that group (plus the uid list of service.json) can connect.
+     Placeholders @BIN@ @SERVICE_CONFIG@ @DATA_DIR@ @LOG@ are filled in by scripts/system/install-macos.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.cirquora.engine</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--system-service</string>
+    <string>--service-config</string>
+    <string>@SERVICE_CONFIG@</string>
+    <string>--data-dir</string>
+    <string>@DATA_DIR@</string>
+  </array>
+  <key>UserName</key>
+  <string>_cirquora</string>
+  <key>GroupName</key>
+  <string>_cirquora_ipc</string>
+  <key>InitGroups</key>
+  <true/>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>3</integer>
+  <key>ExitTimeOut</key>
+  <integer>30</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>65536</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>RUST_LOG</key>
+    <string>info</string>
+    <key>HOME</key>
+    <string>@DATA_DIR@</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@LOG@</string>
+  <key>StandardErrorPath</key>
+  <string>@LOG@</string>
+</dict>
+</plist>

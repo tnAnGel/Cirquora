@@ -1,0 +1,364 @@
+name: CI
+
+# Written for GitHub Actions. NOT YET EXECUTED on any runner: actionlint is clean and the same commands were
+# run locally (macOS arm64) where possible. See docs/ci.md for the job list and runner notes.
+#
+# Runner matrix: Linux x86_64 (ubuntu-24.04), macOS arm64 (macos-14) and Windows x86_64 (windows-latest) on every
+# push and pull request. ARM Linux/Windows and macOS Intel are NOT in this per-push matrix: the GitHub-hosted ARM
+# images are free only for public repositories (on a private one the job would queue forever and keep the run
+# pending), and macos-13 was retired. Those targets are built (and smoke-tested natively where the runner can run
+# them) by release.yml, and exercised by the `rust-extra-runners` job of nightly.yml on public repositories.
+#
+# Repository layout covered here:
+#   root workspace          crates/*                      (root Cargo.lock)
+#   standalone crates       benchmarks/, tests/e2e/       (own workspace + Cargo.lock each)
+#   desktop shell           apps/desktop/src-tauri        (own workspace + Cargo.lock)
+#   UI                      apps/desktop/ui               (npm, lint/typecheck/test/build)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+
+jobs:
+  workflows:
+    name: Lint workflows and YAML
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
+      - name: YAML parse (workflows, templates, deploy examples)
+        run: SKIP_OPENAPI_LINT=1 bash scripts/validate-config-files.sh
+
+  versions:
+    name: Versions and release scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # Every declared version (Cargo manifests and lockfiles, tauri.conf.json, package.json and lock, openapi) must
+      # agree, so a release tag can never disagree with what is built. release.yml runs the same script with the tag.
+      - name: Declared versions agree
+        run: scripts/release/check-version.sh
+      - name: Release scripts
+        run: |
+          shellcheck scripts/release/*.sh scripts/system/stage-helper-bins.sh
+          v="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          scripts/release/extract-notes.sh "$v" > /dev/null || echo "::warning::CHANGELOG.md has no section for $v yet"
+          scripts/release/expected-assets.sh "$v" | sort | uniq -d | grep . && { echo "::error::duplicate asset names"; exit 1; } || true
+          scripts/release/expected-assets.sh "$v-beta.1" | grep -c msi | grep -qx 0 || { echo "::error::pre-release must not expect an MSI"; exit 1; }
+
+  msrv:
+    name: MSRV (Rust 1.94)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: "1.94"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: msrv
+      # The root manifest declares rust-version = 1.94; rust-toolchain.toml says stable, so name the toolchain.
+      - name: Check with the declared minimum version
+        run: cargo +1.94 check --workspace --all-targets --locked
+
+  rust:
+    name: Rust workspace (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, experimental: false, test_experimental: false }
+          - { os: macos-14, experimental: false, test_experimental: false } # Apple Silicon (arm64)
+          - { os: windows-latest, experimental: false, test_experimental: true }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      # Windows: the whole suite has never been run there; failures are reported but do not block until the first
+      # green run (then set test_experimental to false in the matrix). Live-network tests are #[ignore]d in the code.
+      - name: Test
+        continue-on-error: ${{ matrix.test_experimental }}
+        run: cargo test --workspace --all-features --locked
+      # Default features too (what release binaries use): all-features adds mock-engine/http-api on top.
+      - name: Clippy (default features)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Docs build (warnings denied)
+        if: runner.os == 'Linux'
+        run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  standalone:
+    name: Standalone crate (${{ matrix.dir }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [benchmarks, tests/e2e]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: ${{ matrix.dir }} -> target
+      - name: Format
+        run: cargo fmt --manifest-path ${{ matrix.dir }}/Cargo.toml -- --check
+      - name: Clippy
+        run: cargo clippy --manifest-path ${{ matrix.dir }}/Cargo.toml --all-targets --locked -- -D warnings
+      # benchmarks/ has no tests of its own; `cargo test` still compiles and unit-tests the harness.
+      - name: Test
+        run: cargo test --manifest-path ${{ matrix.dir }}/Cargo.toml --locked
+
+  desktop-shell:
+    name: Desktop shell (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, experimental: false }
+          - { os: macos-14, experimental: false } # Apple Silicon (arm64)
+          - { os: windows-latest, experimental: false }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Linux system dependencies (Tauri 2)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/ui/package-lock.json
+      # tauri::generate_context! needs frontendDist (apps/desktop/ui/dist) to exist at compile time.
+      - name: Build UI
+        working-directory: apps/desktop/ui
+        run: |
+          npm ci
+          npm run build
+      - name: Format
+        working-directory: apps/desktop/src-tauri
+        run: cargo fmt -- --check
+      - name: Clippy
+        working-directory: apps/desktop/src-tauri
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test
+        working-directory: apps/desktop/src-tauri
+        run: cargo test --locked
+
+  build-script:
+    name: Build script (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, experimental: false }
+          - { os: macos-14, experimental: false } # Apple Silicon (arm64)
+          - { os: windows-latest, experimental: false }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # Parses arguments and prints the plan for the whole matrix; builds nothing.
+      - name: Selftest (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          bash scripts/build.sh --list
+          bash scripts/build.sh all --selftest
+      - name: Selftest (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call scripts\build.bat --list
+          if errorlevel 1 exit /b 1
+          call scripts\build.bat all --selftest
+          if errorlevel 1 exit /b 1
+      - name: Build daemon and cli (Unix)
+        if: runner.os != 'Windows'
+        run: bash scripts/build.sh daemon cli --yes
+      - name: Build daemon and cli (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call scripts\build.bat daemon cli --yes
+          if errorlevel 1 exit /b 1
+      - name: Show logs on failure
+        if: failure()
+        shell: bash
+        run: tail -n 40 dist/logs/*.log || true
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/desktop/ui
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/ui/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  cargo-deny:
+    name: cargo-deny (${{ matrix.manifest }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest: [Cargo.toml, apps/desktop/src-tauri/Cargo.toml]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-deny
+      # One shared policy (deny.toml) applied to each lockfile. benchmarks/ and tests/e2e are
+      # unpublished test crates without a license field and are intentionally not checked.
+      - name: Check
+        run: cargo deny --manifest-path ${{ matrix.manifest }} --config deny.toml check
+
+  cargo-audit:
+    name: cargo-audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-audit
+      # Vulnerabilities fail the job; "unmaintained" notices are printed as warnings only.
+      # The two --ignore ids must stay in sync with the documented ignores in deny.toml.
+      - name: Audit all lockfiles
+        run: |
+          set -euo pipefail
+          for lock in Cargo.lock apps/desktop/src-tauri/Cargo.lock benchmarks/Cargo.lock tests/e2e/Cargo.lock; do
+            echo "::group::cargo audit $lock"
+            cargo audit --file "$lock" \
+              --ignore RUSTSEC-2023-0071 --ignore RUSTSEC-2026-0387
+            echo "::endgroup::"
+          done
+
+  npm-audit:
+    name: npm audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/desktop/ui
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  # Single required status check for branch protection: fails if any blocking job failed or was
+  # cancelled. Jobs marked `experimental` use continue-on-error, so their failures do not count.
+  ci-ok:
+    name: CI result
+    if: ${{ always() }}
+    needs: [workflows, versions, msrv, rust, standalone, desktop-shell, build-script, frontend, cargo-deny, cargo-audit, npm-audit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check needed jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "::error::a required job did not succeed"; exit 1 ;;
+          esac

@@ -1,0 +1,7 @@
+# OPTIONAL alternative to polkit (headless servers without polkit). Install with:
+#   visudo -cf deploy/netd/cirquora-restore.sudoers && install -m 0440 -o root -g root deploy/netd/cirquora-restore.sudoers /etc/sudoers.d/cirquora-restore
+# Members of group `cirquora-admin` may run ONLY the emergency restore (which only removes rules) without a
+# password. Installing/uninstalling the helper always needs a full sudo/polkit authentication.
+# Defaults: argument list is fixed so the command cannot be used for anything else.
+Cmnd_Alias CIRQUORA_RESTORE = /usr/sbin/cirquora-restore --yes, /usr/sbin/cirquora-restore --yes --state-dir /var/lib/cirquora-netd
+%cirquora-admin ALL=(root) NOPASSWD: CIRQUORA_RESTORE

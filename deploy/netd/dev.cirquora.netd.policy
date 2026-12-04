@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- polkit actions for pkexec of the Cirquora helper scripts. The desktop app asks:
+     pkexec /usr/lib/cirquora/system/install-linux.sh --user "$USER"
+     and shows the polkit prompt (administrator password). Nothing is passwordless by default. -->
+<policyconfig>
+  <vendor>Cirquora</vendor>
+  <vendor_url>https://github.com/tnAnGel/Cirquora</vendor_url>
+
+  <action id="dev.cirquora.netd.install">
+    <description>Install the Cirquora network helper</description>
+    <message>Authentication is required to install the Cirquora network helper (a privileged service that manages the firewall and routes for system-wide mode)</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/cirquora/system/install-linux.sh</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+  <action id="dev.cirquora.netd.uninstall">
+    <description>Uninstall the Cirquora network helper</description>
+    <message>Authentication is required to remove the Cirquora network helper and all its network rules</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/cirquora/system/uninstall-linux.sh</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+  <!-- Emergency restore: the user's OWN password is enough (auth_self), because it must work when the
+       administrator is not around and the network is blocked. It only REMOVES Cirquora rules. -->
+  <action id="dev.cirquora.netd.restore">
+    <description>Restore the network (remove Cirquora protection)</description>
+    <message>Authentication is required to remove Cirquora network protection. Your real IP address will be exposed.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/cirquora-restore</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

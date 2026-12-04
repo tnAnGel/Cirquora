@@ -1,0 +1,36 @@
+schema_version = 1
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "669c22ab-2924-48b0-83d8-09b051e54b77"
+listen_ip = "127.0.0.1"
+listen_port = 37262
+name = "../../etc/passwd"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.auth]
+secret_ref = "名前-🦀"
+username = "a\u0000b"
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "3ff1c836-203c-48f3-8be0-d4af9d6a6cd7"
+listen_ip = "127.0.0.1"
+listen_port = 1023
+name = """
+line
+break\r
+"""
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.auth]
+secret_ref = "../../etc/passwd"
+username = "‮evil​"
+
+[proxies.overrides]

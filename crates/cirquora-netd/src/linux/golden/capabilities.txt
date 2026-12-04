@@ -1,0 +1,4 @@
++ id -u
++ nft --version
++ ip -V
++ test -c /dev/net/tun

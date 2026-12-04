@@ -1,0 +1,26 @@
+schema_version = 1
+settings = [9223372036854775807, ""]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "006450dd-a28b-4882-a66f-f3406fd3fa5b"
+listen_ip = "127.0.0.1"
+listen_port = 57452
+name = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "e4353a3d-46cc-4aa6-a08a-541c56ba0b56"
+listen_ip = "127.0.0.1"
+listen_port = 53861
+name = "名前-🦀"
+protocol = "socks5"
+unique_exit = true
+
+[proxies.overrides]

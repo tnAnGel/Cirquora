@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the Cirquora desktop app (Developer ID distribution, not App Store).
+     No JIT / unsigned-memory / library-validation exceptions: the app is Rust plus the system WKWebView
+     (WebKit's JIT runs in Apple's own WebContent process, not in ours). -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+</dict>
+</plist>

@@ -1,0 +1,102 @@
+[package]
+name = "cirquora-fuzzlike-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# cargo-fuzz layout (needs a nightly toolchain: `cargo +nightly fuzz run <target>` from tests/fuzzlike).
+# The targets are the SAME functions the stable `fuzzrun` harness drives; see docs/fuzzing.md.
+# Not buildable/run in the stable-only dev environment; CI with nightly runs it.
+[package.metadata]
+cargo-fuzz = true
+
+# Standalone: deliberately NOT part of any other workspace.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+cirquora-fuzzlike = { path = ".." }
+
+[[bin]]
+name = "socks5"
+path = "fuzz_targets/socks5.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "socks5_auth"
+path = "fuzz_targets/socks5_auth.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "http_connect"
+path = "fuzz_targets/http_connect.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "http_connect_auth"
+path = "fuzz_targets/http_connect_auth.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ipc_frame"
+path = "fuzz_targets/ipc_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ipc_request"
+path = "fuzz_targets/ipc_request.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ipc_server"
+path = "fuzz_targets/ipc_server.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "profile_json"
+path = "fuzz_targets/profile_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "profile_toml"
+path = "fuzz_targets/profile_toml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "profile_import"
+path = "fuzz_targets/profile_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "validate"
+path = "fuzz_targets/validate.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "resolve_path"
+path = "fuzz_targets/resolve_path.rs"
+test = false
+doc = false
+bench = false

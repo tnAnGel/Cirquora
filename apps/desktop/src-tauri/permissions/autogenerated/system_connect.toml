@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-connect"
+description = "Enables the system_connect command without any pre-configured scope."
+commands.allow = ["system_connect"]
+
+[[permission]]
+identifier = "deny-system-connect"
+description = "Denies the system_connect command without any pre-configured scope."
+commands.deny = ["system_connect"]

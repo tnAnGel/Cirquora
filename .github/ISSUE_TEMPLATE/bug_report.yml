@@ -1,0 +1,52 @@
+name: Bug report
+description: Report something that does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, tokens, real destination addresses or private traffic. For security problems see SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Actual and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cirquora version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Desktop, CLI, Headless daemon, Docker, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Tor backend
+      options: [Mock, Arti, C Tor, Unknown]
+  - type: input
+    id: os
+    attributes:
+      label: OS and architecture
+      placeholder: e.g. Linux x86_64, macOS arm64, Windows 11 ARM64
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Redact anything sensitive.
+      render: text

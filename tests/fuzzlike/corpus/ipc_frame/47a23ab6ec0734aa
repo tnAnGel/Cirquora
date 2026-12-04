@@ -1,0 +1,4 @@
+{"id":null,"method":"delete_geo_profile","params":{"id":"00000000-0000-4000-8000-000000000000"},"protocol_version":4294967295}{"id":1,"method":"ping"}
+     
+{"id":"7","method":"create_proxy","protocol_version":0}
+{"id":1,"method":"ping"}

@@ -1,0 +1,47 @@
+{
+  "_comment": "Files of the privileged-helper installer that are bundled as Tauri resources (under <resources>/system/, same layout as the repository) and whose SHA-256 hashes build.rs bakes into the executable. Paths are relative to the repository root. tauri.<os>.conf.json must list exactly these (tests/helper_bundle.rs checks it).",
+  "linux": [
+    "scripts/system/install-linux.sh",
+    "scripts/system/uninstall-linux.sh",
+    "scripts/system/restore-linux.sh",
+    "scripts/system/update-linux.sh",
+    "scripts/system/verify-clean.sh",
+    "scripts/system/lib.sh",
+    "deploy/netd/cirquora-netd.service",
+    "deploy/netd/cirquora-netd-reapply.service",
+    "deploy/netd/cirquora-gateway.service",
+    "deploy/netd/cirquora-engine.service",
+    "deploy/netd/cirquora-tmpfiles.conf",
+    "deploy/netd/cirquora-sysusers.conf",
+    "deploy/netd/cirquora-restore.sudoers",
+    "deploy/netd/dev.cirquora.netd.policy",
+    "deploy/netd/netd.json.example",
+    "deploy/netd/service.json.example",
+    "deploy/netd/RESTORE.txt"
+  ],
+  "macos": [
+    "scripts/system/install-macos.sh",
+    "scripts/system/uninstall-macos.sh",
+    "scripts/system/restore-macos.sh",
+    "scripts/system/verify-clean.sh",
+    "scripts/system/lib.sh",
+    "deploy/netd/dev.cirquora.netd.plist",
+    "deploy/netd/dev.cirquora.netd.smappservice.plist",
+    "deploy/netd/dev.cirquora.gateway.plist",
+    "deploy/netd/dev.cirquora.engine.plist",
+    "deploy/netd/netd.json.example",
+    "deploy/netd/service.json.example",
+    "deploy/netd/RESTORE.txt"
+  ],
+  "windows": [
+    "scripts/system/windows/common.ps1",
+    "scripts/system/windows/install.ps1",
+    "scripts/system/windows/uninstall.ps1",
+    "scripts/system/windows/restore.ps1",
+    "scripts/system/windows/update.ps1",
+    "scripts/system/windows/verify-clean.ps1",
+    "deploy/netd/netd.json.example",
+    "deploy/netd/service.json.example",
+    "deploy/netd/RESTORE.txt"
+  ]
+}

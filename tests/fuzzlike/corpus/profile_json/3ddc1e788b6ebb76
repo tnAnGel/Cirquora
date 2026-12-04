@@ -1,0 +1,1 @@
+{"schema_version":1,"proxies":[{"id":"00000000-0000-4000-8000-000000000001","name":"a","listen_ip":"127.0.0.1","listen_port":9050,"protocol":"socks5"}]}

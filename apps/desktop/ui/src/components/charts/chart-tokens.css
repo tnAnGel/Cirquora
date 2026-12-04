@@ -1,0 +1,82 @@
+/*
+ * Chart palette. Colour-blind safe (Okabe-Ito derived, ordered so neighbours differ in hue AND lightness) and
+ * >= 3:1 against --c-surface / --c-surface-2 in each theme (WCAG 1.4.11, checked by src/test/charts.test.tsx).
+ * Colour is never the only carrier of meaning: every chart pairs it with labels, numbers and a table alternative.
+ * Selectors mirror theme/tokens.css (dark is the default).
+ */
+:root,
+:root[data-theme='dark'] {
+  --chart-1: #1fd1a0; /* accent teal: the primary series */
+  --chart-2: #56b4e9; /* sky blue */
+  --chart-3: #e69f00; /* amber */
+  --chart-4: #d9779f; /* reddish purple */
+  --chart-5: #f0e442; /* yellow */
+  --chart-6: #a58df5; /* violet */
+  --chart-7: #f08150; /* vermillion */
+  --chart-8: #b6cf5f; /* lime */
+  --chart-other: #8a9bab; /* neutral grey for the "Other" bucket */
+  --chart-grid: #1b2a37;
+  --chart-axis: #8497a7;
+  --chart-sep: var(--c-surface);
+  --chart-heat: #1fd1a0;
+  --chart-cell: #132130;
+}
+
+:root[data-theme='light'] {
+  --chart-1: #0a8561;
+  --chart-2: #0b6fb0;
+  --chart-3: #a86400;
+  --chart-4: #b04a7c;
+  --chart-5: #7d6c00;
+  --chart-6: #6a4bd0;
+  --chart-7: #bf4b12;
+  --chart-8: #4d7a0f;
+  --chart-other: #5f7080;
+  --chart-grid: #e3e8ed;
+  --chart-axis: #566877;
+  --chart-sep: var(--c-surface);
+  --chart-heat: #0a8561;
+  --chart-cell: #eef2f5;
+}
+
+@keyframes cq-donut-sweep {
+  from {
+    stroke-dashoffset: var(--cq-len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cq-chart-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.cq-donut-sweep {
+  animation: cq-donut-sweep 700ms var(--ease-out) both;
+}
+.cq-bar-rise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cq-chart-rise 420ms var(--ease-out) both;
+}
+.cq-chart-fade {
+  animation: cq-fade-in 240ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cq-donut-sweep,
+  .cq-bar-rise,
+  .cq-chart-fade {
+    animation: none !important;
+  }
+}
+
+/* The slider that carries keyboard navigation over a plot: invisible, focus shown by the plot itself. */
+.cq-plot-nav:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}

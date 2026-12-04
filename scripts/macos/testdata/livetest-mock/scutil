@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+printf 'resolver #1\n  nameserver[0] : 192.0.2.1\n'

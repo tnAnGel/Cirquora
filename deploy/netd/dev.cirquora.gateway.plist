@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- CONTROLLER of whole-system mode (privilege separation; docs/system-mode-architecture.md s.13), a
+     launchd system DAEMON running as the unprivileged account _cirquora_gw: the ONLY peer of the helper
+     (netd.json allowed_uids). It forwards the engine service's safe requests and executes disarm/restore only under a
+     user grant. It makes no network connections. Installed to /Library/LaunchDaemons/dev.cirquora.gateway.plist.
+     Placeholders @BIN@ @SERVICE_CONFIG@ @LOG@ are filled in by scripts/system/install-macos.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.cirquora.gateway</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--service-config</string>
+    <string>@SERVICE_CONFIG@</string>
+  </array>
+  <key>UserName</key>
+  <string>_cirquora_gw</string>
+  <key>GroupName</key>
+  <string>_cirquora_gw</string>
+  <key>InitGroups</key>
+  <true/>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>2</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>256</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>RUST_LOG</key>
+    <string>info</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@LOG@</string>
+  <key>StandardErrorPath</key>
+  <string>@LOG@</string>
+</dict>
+</plist>

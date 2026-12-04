@@ -1,0 +1,49 @@
+CIRQUORA - EMERGENCY NETWORK RESTORE
+====================================
+
+Use this if your internet is blocked and the Cirquora app does not start, does not respond,
+or was removed. Cirquora's "kill switch" deliberately keeps the network blocked when the
+app or Tor is not running. This tool removes it.
+
+If the file EMERGENCY-BLOCK.txt exists in the Cirquora state folder (Linux /var/lib/cirquora-netd, macOS /Library/Application
+Support/Cirquora, Windows C:\ProgramData\Cirquora\netd), Cirquora could not re-arm its saved protection at boot and blocked
+the network on purpose (only the local network handshake DHCP/ND still works). The same tool removes it.
+
+WARNING: afterwards your real IP address is visible to every program and website until you
+connect again. Nothing here needs the app, the helper service or Tor.
+
+The tool is the single file "cirquora-restore" (Windows: cirquora-restore.exe), shipped
+next to this file. It is safe to run twice. It removes: firewall rules, routes, the virtual
+network adapter (TUN) and DNS overrides made by Cirquora - nothing else.
+
+LINUX
+  1. Open a terminal (Ctrl+Alt+T; if there is no desktop, use a text console: Ctrl+Alt+F3).
+  2. Run:    sudo cirquora-restore --yes
+     (if "command not found":  sudo /usr/lib/cirquora/cirquora-restore --yes)
+  3. Check:  sudo /usr/lib/cirquora/system/verify-clean.sh --runtime-only
+  No sudo/terminal? Boot to GRUB, press "e" on the entry, append to the line starting with
+  "linux":   systemd.mask=cirquora-netd-reapply.service systemd.mask=cirquora-netd.service
+  press Ctrl+X. The rules are not loaded at this boot. Then run step 2 once.
+
+macOS
+  1. Open Terminal (Spotlight: Cmd+Space, type Terminal).
+  2. Run:    sudo /usr/local/sbin/cirquora-restore --yes
+     (or the copy next to this file:  sudo ./cirquora-restore --yes)
+  3. Still blocked? Restart, hold Shift until the login window appears (Safe Mode normally does not start third-party
+     daemons), log in, repeat step 2.
+
+WINDOWS
+  1. Press the Windows key, type  cmd , right-click "Command Prompt" -> Run as administrator.
+  2. Run:    "C:\Program Files\Cirquora\cirquora-restore.exe" --yes
+     (or double-click restore.bat next to this file and accept the UAC prompt)
+  3. Safe Mode with Networking (hold Shift while clicking Restart -> Troubleshoot -> Startup
+     Settings -> Restart -> 5) also works: the filters are enforced there too, so run step 2 there.
+
+AFTER RESTORING
+  - To stop Cirquora from re-arming at the next boot it is enough that this tool reported
+    "removed" or "already clean": it also forgets the saved protection plan.
+  - If the tool prints ERROR lines, send them to support together with the output of:
+      Linux/macOS:  sudo cirquora-restore --dry-run
+      Windows:      cirquora-restore.exe --dry-run
+    (--dry-run only prints what would be done; it changes nothing.)
+  - Last resort (Linux): sudo nft delete table inet cirquora

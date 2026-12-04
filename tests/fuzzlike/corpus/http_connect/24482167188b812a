@@ -1,0 +1,4 @@
+CONNECT example.com:443 HTTP/1.1
+Content-Length: 4
+
+abcd

@@ -1,0 +1,86 @@
+# cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/)
+#
+# The license allow-list reflects the MIT licensing decision in
+# docs/design-notes.md. License: MIT.
+# Only permissive licenses (and file-level copyleft MPL-2.0) are allowed for dependencies.
+# Run: cargo deny check
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# Every ignore needs a written reason. Re-check them whenever arti / tauri are upgraded; remove the entry as
+# soon as the upstream dependency chain no longer contains the crate.
+ignore = [
+    { id = "RUSTSEC-2023-0071", reason = "rsa (Marvin timing side channel, no fixed release exists). Only reachable via arti's ssh-key-fork-arti (tor-key-forge); Cirquora performs no RSA decryption or signing with attacker-observable timing. Upstream arti must move off rsa." },
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.x timing variability, pulled only by rsa (see RUSTSEC-2023-0071); same exposure analysis." },
+    { id = "RUSTSEC-2024-0436", reason = "paste is unmaintained (not a vulnerability); build-time proc-macro pulled by arti (pwd-grp) and tauri/GTK stacks. No replacement available without upstream changes." },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained (not a vulnerability); pulled by arti-client config parsing. Tracked upstream." },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained (not a vulnerability); transitive via dependencies that have no alternative yet." },
+    { id = "RUSTSEC-2025-0141", reason = "bincode unmaintained (not a vulnerability); transitive dependency of a dependency, no direct use." },
+    { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained (not a vulnerability); D-Bus stack of keyring (Linux Secret Service) and tauri plugins (notification, single-instance)." },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained (not a vulnerability); same D-Bus stack as RUSTSEC-2026-0370." },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained (not a vulnerability); same D-Bus stack as RUSTSEC-2026-0370." },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "BSL-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    # Public-domain dedication; used by async_executors (arti runtime layer).
+    "Unlicense",
+    # File-level copyleft; compatible with GPL-family licenses through its
+    # secondary-license provision. Modified MPL files must stay MPL.
+    "MPL-2.0",
+    # Permissive data license of the Mozilla root-certificate bundle (webpki-roots, used by
+    # cirquora-geo for the HTTPS download of the GeoIP database).
+    "CDLA-Permissive-2.0",
+]
+# Workspace crates carry the project's own (provisional) license.
+exceptions = [
+    { allow = ["MIT"], crate = "cirquora-core" },
+    { allow = ["MIT"], crate = "cirquora-engine" },
+    { allow = ["MIT"], crate = "cirquora-engine-arti" },
+    { allow = ["MIT"], crate = "cirquora-engine-ctor" },
+    { allow = ["MIT"], crate = "cirquora-proxy" },
+    { allow = ["MIT"], crate = "cirquora-health" },
+    { allow = ["MIT"], crate = "cirquora-metrics" },
+    { allow = ["MIT"], crate = "cirquora-storage" },
+    { allow = ["MIT"], crate = "cirquora-ipc" },
+    { allow = ["MIT"], crate = "cirquora-geo" },
+    { allow = ["MIT"], crate = "cirquora-api" },
+    { allow = ["MIT"], crate = "cirquora-daemon" },
+    { allow = ["MIT"], crate = "cirquora-cli" },
+    { allow = ["MIT"], crate = "cirquora-desktop" },
+]
+# Not allowed (by omission): GPL-2.0-only, proprietary, "no license", SSPL, BUSL, CC-BY-NC.
+# Crates with unusual licenses (e.g. `ring`, OpenSSL-licensed code) need a reviewed
+# [[licenses.clarify]] entry or an exception added here with a note.
+
+[bans]
+multiple-versions = "warn"
+# TODO: switch to "deny" once workspace crates set `publish = false` (path deps then no longer count as wildcards).
+wildcards = "warn"
+allow-wildcard-paths = true # workspace path dependencies carry no version requirement
+highlight = "all"
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

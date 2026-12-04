@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/tnAnGel/Cirquora
+    about: Do not file public issues for vulnerabilities. See SECURITY.md (reporting channel to be set by the owner).

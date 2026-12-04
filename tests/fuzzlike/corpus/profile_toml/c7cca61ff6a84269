@@ -1,0 +1,42 @@
+schema_version = 4294967297
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "38dc2be8-23a7-4306-a8a1-9f2a0f479333"
+listen_ip = "0.0.0.0"
+listen_port = 80
+name = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.auth]
+secret_ref = "名前-🦀"
+username = "‮evil​"
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "88d612c4-097f-4b64-b083-a9c2cc85b060"
+listen_ip = "::1"
+listen_port = 1367
+name = "ufsgxruqerr"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "15881cc4-84a1-4da0-ac79-67f1b886a367"
+is9_z = ["../../etc/passwd"]
+listen_ip = "127.0.0.1"
+listen_port = 39324
+name = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+protocol = "http_connect"
+unique_exit = true
+
+[proxies.overrides]

@@ -1,0 +1,27 @@
+target/
+node_modules/
+dist/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+# Runtime-downloaded GeoLite2 databases (never committed; fetched by the app into its data dir)
+geoip/
+*.mmdb
+*.mmdb.prev
+*.mmdb.part
+
+# Secrets, keys and local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+
+# Editor state
+.idea/
+.vscode/
+
+# Helper binaries staged by scripts/system/stage-helper-bins.sh
+apps/desktop/src-tauri/helper-bin/

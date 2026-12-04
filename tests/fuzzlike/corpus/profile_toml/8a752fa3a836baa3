@@ -1,0 +1,37 @@
+schema_version = 1
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "1ee6c5a0-ada6-42fd-9e6d-7ea9441fb1e5"
+listen_ip = "127.0.0.1"
+listen_port = 34659
+name = """
+line
+break\r
+"""
+protocol = "socks5"
+unique_exit = true
+
+[proxies.auth]
+secret_ref = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+username = ""
+
+[proxies.overrides]
+
+[proxies.rotation]
+
+[[proxies]]
+allow_external = false
+auto_start = false
+id = "87098dc2-f3c1-4337-b363-6bc2869ebcc2"
+listen_ip = "127.0.0.1"
+listen_port = 28531
+name = """
+line
+break\r
+"""
+protocol = "socks5"
+unique_exit = true
+
+[proxies.overrides]

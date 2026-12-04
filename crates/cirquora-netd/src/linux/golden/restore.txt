@@ -1,0 +1,26 @@
++ cp -f /var/lib/cirquora-netd/resolv.conf.orig /etc/resolv.conf
++ rm -f /var/lib/cirquora-netd/resolv.conf.orig /var/lib/cirquora-netd/resolv.link /var/lib/cirquora-netd/dns.mode
++ ip rule del priority 4790
++ ip rule del priority 4714
++ ip rule del priority 4713
++ ip rule del priority 4712
++ ip rule del priority 4711
++ ip rule del priority 4710
++ ip rule del priority 4703
++ ip rule del priority 4702
++ ip rule del priority 4701
++ ip rule del priority 4700
++ ip route flush table 47471
++ ip -6 rule del priority 4790
++ ip -6 rule del priority 4712
++ ip -6 rule del priority 4711
++ ip -6 rule del priority 4710
++ ip -6 rule del priority 4703
++ ip -6 rule del priority 4702
++ ip -6 rule del priority 4701
++ ip -6 rule del priority 4700
++ ip -6 route flush table 47471
++ ip link del dev cirquora0
++ rm -f /var/lib/cirquora-netd/tun.name
++ nft delete table inet cirquora
++ rm -f /var/lib/cirquora-netd/protection.json /var/lib/cirquora-netd/protection.json.tmp

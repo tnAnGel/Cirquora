@@ -1,0 +1,4 @@
+endpoints,added,start_cmd_secs,start_rc,start_msg,to_all_healthy_secs,unique_converge_secs,healthy,states,distinct_exit_ips,unique_true,dup,traffic_distinct_ips,rss_mib,fds,threads,cpu_pct,requests,ok,success_pct,p50_ms,p95_ms,max_ms
+10,10,4.5,0,,12.0,16.5,10,"{""healthy"": 10}",10,10,0,10,61.2,46,20,1.6,30,30,100.0,1072.0,2067.9,2939
+25,15,0.0,0,,14.0,18.1,25,"{""healthy"": 25}",25,25,0,25,77.0,54,19,0.1,75,74,98.7,944.0,2109.3,3308
+50,25,0.0,0,,,601.8,49,"{""healthy"": 49, ""failed"": 1}",49,49,0,47,41.4,75,19,0.0,150,144,96.0,1408.0,4189.3,25529

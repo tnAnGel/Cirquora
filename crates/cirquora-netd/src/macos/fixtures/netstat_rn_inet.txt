@@ -1,0 +1,21 @@
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            192.0.2.1          UGScg                 en0       
+default            link#23            UCSIg           bridge100      !
+10.37.129/24       link#35            UC              bridge103      !
+10.37.129.255      ff.ff.ff.ff.ff.ff  UHLWbI          bridge103      !
+127                127.0.0.1          UCS                   lo0       
+127.0.0.1          127.0.0.1          UH                    lo0       
+169.254            link#14            UCS                   en0      !
+192.0.2.0/24       link#14            UCS                   en0      !
+192.0.2.1/32       link#14            UCS                   en0      !
+192.0.2.1          aa:bb:cc:00:00:01  UHLWIir               en0   1200
+192.0.2.102        aa:bb:cc:00:00:66  UHLWI                 en0   1114
+192.0.2.107/32     link#14            UCS                   en0      !
+192.0.2.107        aa:bb:cc:00:00:07  UHLWI                 lo0       
+192.0.2.255        ff:ff:ff:ff:ff:ff  UHLWbI                en0      !
+224.0.0/4          link#14            UmCS                  en0      !
+224.0.0.251        1:0:5e:0:0:fb      UHmLWI                en0       
+255.255.255.255/32 link#14            UCS                   en0      !

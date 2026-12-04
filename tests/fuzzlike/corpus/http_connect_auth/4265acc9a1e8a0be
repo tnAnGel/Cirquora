@@ -1,0 +1,6 @@
+CONNECT bkb4ss18m_h.org:32291 HTTP/1.1
+Host: bkb4ss18m_h.org
+User-Agent: curl/8.0
+Proxy-Authorization: basic dXNlcjpwdw==
+Proxy-Connection: keep-alive
+

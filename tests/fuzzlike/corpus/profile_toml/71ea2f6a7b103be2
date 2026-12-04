@@ -1,0 +1,11 @@
+[[proxies]]
+allow_external = true
+auto_start = false
+id = "1ae22736-66d8-4175-bd36-f9af913b2858"
+listen_ip = "127.0.0.1"
+listen_port = 65536
+name = "2wzp5lc"
+protocol = "socks5"
+unique_exit = true
+
+[proxies.overrides]

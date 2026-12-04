@@ -1,0 +1,5 @@
+{
+  "allowed_uids": [4713],
+  "engine_uids": [4711],
+  "audit_log": "/var/log/cirquora-netd-audit.log"
+}

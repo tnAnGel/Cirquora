@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-countries"
+description = "Enables the list_countries command without any pre-configured scope."
+commands.allow = ["list_countries"]
+
+[[permission]]
+identifier = "deny-list-countries"
+description = "Denies the list_countries command without any pre-configured scope."
+commands.deny = ["list_countries"]

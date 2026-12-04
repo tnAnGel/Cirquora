@@ -1,0 +1,1 @@
+{"groups":0.0,"proxies":[{"allow_external":true,"auth":null,"auto_start":false,"group":null,"id":"9adbf6f5-a85a-4e25-83ba-457682b8637e","listen_ip":"127.0.0.1","listen_port":17834,"name":"line\nbreak\r\n","overrides":{"geo":null,"recovery":null,"rotation":null,"unique_exit":null},"protocol":"socks5","rotation":[true,{}],"unique_exit":true}],"schema_version":1.0,"settings":0.0}

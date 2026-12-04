@@ -1,0 +1,60 @@
+# Cirquora controller of whole-system mode (privilege separation; docs/system-mode-architecture.md s.13).
+# The ONLY peer of the privileged helper. It forwards the engine service's safe requests and executes `disarm` /
+# `restore` only under a short-lived grant that an interactive user creates on the control socket. No Tor, no packet
+# parsing, no network access at all (AF_UNIX only). Stopping it never touches the kernel rules.
+[Unit]
+Description=Cirquora controller (gateway to the network helper)
+Documentation=file:///usr/share/doc/cirquora/system-mode-architecture.md
+After=cirquora-netd.service local-fs.target systemd-tmpfiles-setup.service
+Wants=cirquora-netd.service
+ConditionPathExists=/etc/cirquora/service.json
+
+[Service]
+Type=simple
+User=cirquora-ctl
+Group=cirquora-gw
+# Verified identity and roles first; the daemon itself re-checks everything at start (fail closed).
+ExecStartPre=/usr/lib/cirquora/cirquora-svc-check config
+# The control socket's directory /run/cirquora-control comes from cirquora-tmpfiles.conf (controller:cirquora 2750).
+ExecStart=/usr/lib/cirquora/cirquora-gateway --service-config /etc/cirquora/service.json
+Restart=on-failure
+RestartSec=2s
+# Directory of the gateway socket: cirquora-ctl:cirquora-gw 0750; the engine unit has cirquora-gw as a supplementary
+# group.
+RuntimeDirectory=cirquora-gateway
+RuntimeDirectoryMode=0750
+Environment=RUST_LOG=info
+
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=no
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/cirquora-control
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+# Unix sockets only: the gateway never opens an IP socket.
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+LimitNOFILE=256
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

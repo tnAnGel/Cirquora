@@ -1,0 +1,9 @@
+{
+  "socket": "/run/cirquora-netd/netd.sock",
+  "allowed_uids": [997],
+  "state_dir": "/var/lib/cirquora-netd",
+  "audit_log": "/var/lib/cirquora-netd/audit.log",
+  "engine_uids": [998],
+  "require_off_confirmation": false,
+  "reconcile_secs": 10
+}

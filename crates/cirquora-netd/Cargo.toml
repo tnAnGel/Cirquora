@@ -1,0 +1,62 @@
+[package]
+name = "cirquora-netd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cirquora privileged network helper: protocol, client, OS backends (linux/macos/windows/mock), dry-run and daemonless restore"
+
+[[bin]]
+name = "cirquora-netd"
+path = "src/bin/cirquora-netd.rs"
+
+[[bin]]
+name = "cirquora-restore"
+path = "src/bin/cirquora-restore.rs"
+
+[dependencies]
+cirquora-core.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "net", "io-util", "sync", "time", "macros", "fs", "process", "signal"] }
+tokio-util = { workspace = true, features = ["rt"] }
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# Data-channel session tokens (src/datapipe.rs).
+getrandom = "0.3"
+
+# TUN hand-off (src/tunfd.rs, narrow documented `unsafe` for TUNSETIFF) and SCM_RIGHTS (rustix: safe API).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+rustix = { version = "1", features = ["net", "fs", "process"] }
+
+[target.'cfg(windows)'.dependencies]
+# SCM service mode of the helper (`cirquora-netd service run`).
+windows-service = "0.8"
+# Narrow, documented `unsafe` (src/transport.rs `windows` module): pipe security descriptor (SDDL).
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_Security_Cryptography",
+    "Win32_Security_WinTrust",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Rpc",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
+    "Win32_Networking_WinSock",
+] }
+# Windows backend (src/windows/ffi): SHA-256 pin of wintun.dll before it is loaded.
+sha2 = "0.10"
+
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util"] }
+tempfile = "3"
+rand.workspace = true

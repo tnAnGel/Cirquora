@@ -1,0 +1,1 @@
+{"schema_version":1,"proxies":[{"name":"../../etc/passwd","listen_port":80}]}

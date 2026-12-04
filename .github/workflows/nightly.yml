@@ -1,0 +1,132 @@
+name: Nightly
+
+# Scheduled, non-blocking checks that must not gate merges:
+#   - live-tor-smoke: scripts/smoke-live-tor.sh talks to the PUBLIC Tor network (one bootstrap, two small
+#     HTTPS requests). It can fail for reasons outside the repository (network, Tor consensus), so the job is
+#     continue-on-error and only reports. A failure means "look at it", not "the release is broken".
+#   - fuzz-quick: short property/fuzz-like run from tests/fuzzlike (a standalone crate that another change
+#     adds). Skipped cleanly while the directory does not exist.
+#   - audit: re-runs the advisory checks on a schedule, because new advisories appear without code changes.
+# GitHub Actions syntax; see docs/ci.md. Never executed on a runner so far.
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # nightly, 03:17 UTC (off the hour to avoid the scheduler rush)
+    - cron: "41 4 * * 1" # weekly, Monday 04:41 UTC (advisory re-check)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  live-tor-smoke:
+    name: Live Tor smoke (non-blocking)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Live smoke (Arti, public Tor network)
+        run: bash scripts/smoke-live-tor.sh
+
+  fuzz-quick:
+    name: Fuzz / property run (short)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Detect tests/fuzzlike
+        id: detect
+        run: |
+          if [ -f tests/fuzzlike/Cargo.toml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::tests/fuzzlike does not exist yet; skipping"
+          fi
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+        if: steps.detect.outputs.present == 'true'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: steps.detect.outputs.present == 'true'
+        with:
+          workspaces: tests/fuzzlike -> target
+      # Case count / duration knobs are read by the crate itself when it supports them; unknown env
+      # variables are harmless. Runs the crate's tests in release mode for more iterations per second.
+      - name: Run fuzz-like tests
+        if: steps.detect.outputs.present == 'true'
+        env:
+          PROPTEST_CASES: "2000"
+          FUZZLIKE_SECONDS: "120"
+        run: cargo test --manifest-path tests/fuzzlike/Cargo.toml --release --locked
+
+  # ARM Linux/Windows and macOS Intel are not in the per-push matrix (ci.yml): the hosted ARM images are free only for
+  # public repositories, and a job that never gets a runner would keep a private repository's run pending.
+  rust-extra-runners:
+    name: Rust tests (${{ matrix.os }})
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15-intel, windows-11-arm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Test
+        run: cargo test --workspace --all-features --locked
+
+  audit:
+    name: Advisories (weekly and nightly)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-deny,cargo-audit
+      - name: cargo deny advisories
+        run: |
+          cargo deny --manifest-path Cargo.toml --config deny.toml check advisories
+          cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml --config deny.toml check advisories
+      - name: cargo audit
+        run: |
+          for lock in Cargo.lock apps/desktop/src-tauri/Cargo.lock benchmarks/Cargo.lock tests/e2e/Cargo.lock; do
+            cargo audit --file "$lock" --ignore RUSTSEC-2023-0071 --ignore RUSTSEC-2026-0387
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: npm audit
+        working-directory: apps/desktop/ui
+        run: npm audit --omit=dev --audit-level=high

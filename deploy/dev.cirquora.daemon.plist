@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- launchd LaunchAgent template for the headless Cirquora daemon (per-user, runs while logged in).
+     Placeholders @LABEL@ @BIN@ @DATA_DIR@ @SOCKET@ @LOG_DIR@ are filled in by scripts/macos/install-service.sh.
+     Do not load this file directly. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>@LABEL@</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--data-dir</string>
+    <string>@DATA_DIR@</string>
+    <string>--socket</string>
+    <string>@SOCKET@</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <!-- restart after crashes and kills, but not after a clean exit (e.g. shutdown over IPC) -->
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>ExitTimeOut</key>
+  <integer>15</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>65536</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@LOG_DIR@/@LABEL@.log</string>
+  <key>StandardErrorPath</key>
+  <string>@LOG_DIR@/@LABEL@.log</string>
+</dict>
+</plist>

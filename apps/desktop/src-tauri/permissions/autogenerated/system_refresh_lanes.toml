@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-refresh-lanes"
+description = "Enables the system_refresh_lanes command without any pre-configured scope."
+commands.allow = ["system_refresh_lanes"]
+
+[[permission]]
+identifier = "deny-system-refresh-lanes"
+description = "Denies the system_refresh_lanes command without any pre-configured scope."
+commands.deny = ["system_refresh_lanes"]

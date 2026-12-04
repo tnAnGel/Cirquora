@@ -1,0 +1,1 @@
+{"proxies":[{"allow_external":true,"auth":null,"auto_start":false,"group":null,"id":"b117bc5e-baee-47a0-b24f-cfa9579b22db","listen_ip":"bad","listen_port":1024,"name":"../../etc/passwd","overrides":{"geo":null,"recovery":null,"rotation":null,"unique_exit":null},"protocol":"http_connect","rotation":null,"unique_exit":true}],"schema_version":1}

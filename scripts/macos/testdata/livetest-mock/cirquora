@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# MOCK cirquora CLI
+S="${MOCK_STATE:?}"; echo "cirquora $*" >>"$S/calls.log"
+args=(); while [ $# -gt 0 ]; do case "$1" in --timeout) shift ;; --json) ;; *) args+=("$1") ;; esac; shift; done
+case "${args[0]}" in
+  list) echo '[{"config":{"id":"p1","listen_ip":"127.0.0.1","listen_port":10801,"protocol":"socks5"},"status":{"state":"healthy"}}]' ;;
+  rotate) echo "185.220.101.$((RANDOM % 200 + 2))" >"$S/exitip"; echo "ok p1" ;;
+  stop) touch "$S/engine-down" ;;
+  start) rm -f "$S/engine-down" ;;
+esac

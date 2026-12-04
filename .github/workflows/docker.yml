@@ -1,0 +1,121 @@
+name: Docker
+
+# Builds the headless daemon image, smoke-tests it (mock engine, non-root, healthcheck) and pushes a
+# multi-arch image to the container registry only for version tags (0.9.8, 0.9.8-beta.1; no leading v).
+# Tag builds are started by release.yml (workflow_call); a plain tag push does not trigger this file.
+# GitHub-specific: the registry is ghcr.io. On another host (e.g. a self-hosted Gitea/Forgejo registry),
+# change `registry`, the metadata `images` value and the login credentials.
+# Status: the Dockerfile and smoke commands were run locally (linux/arm64 under OrbStack); this workflow
+# itself has not run on a CI runner yet, and the linux/amd64 and multi-arch push paths are untested.
+
+on:
+  # Called by release.yml for tag pushes (the tag build lives there); also runnable on its own.
+  workflow_call:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - .github/workflows/docker.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_LOCAL: cirquora-daemon:ci
+  # Push only for version tags on a non-fork repository; everything else builds and smoke-tests only.
+  IS_TAG: ${{ startsWith(github.ref, 'refs/tags/') && !github.event.repository.fork }}
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+        if: env.IS_TAG == 'true'
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Build (linux/amd64, loaded for the smoke test)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: ${{ env.IMAGE_LOCAL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test (mock engine, non-root, read-only root, healthcheck)
+        run: |
+          set -euo pipefail
+          docker volume create cq-smoke-data
+          docker run -d --name cq-smoke --read-only --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --tmpfs /tmp --tmpfs /run/cirquora:uid=10001,gid=10001,mode=0700 \
+            -v cq-smoke-data:/var/lib/cirquora \
+            "$IMAGE_LOCAL" --engine mock \
+            --data-dir /var/lib/cirquora --socket /run/cirquora/cirquora.sock
+          uid=$(docker exec cq-smoke id -u 2>/dev/null || docker inspect -f '{{.Config.User}}' cq-smoke)
+          echo "container user: $uid"
+          [ "${uid%%:*}" = "10001" ] || { echo "::error::container does not run as uid 10001"; exit 1; }
+          for _ in $(seq 1 30); do
+            if docker exec cq-smoke /usr/local/bin/cirquora --socket /run/cirquora/cirquora.sock status; then ok=1; break; fi
+            sleep 1
+          done
+          [ "${ok:-0}" = 1 ] || { docker logs cq-smoke; echo "::error::daemon did not answer on IPC"; exit 1; }
+      - name: Smoke test cleanup
+        if: always()
+        run: |
+          docker logs cq-smoke || true
+          docker rm -f cq-smoke || true
+          docker volume rm cq-smoke-data || true
+
+      - name: Log in to GHCR
+        if: env.IS_TAG == 'true'
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name (ghcr.io requires lower case)
+        id: name
+        if: env.IS_TAG == 'true'
+        run: echo "image=${GITHUB_REPOSITORY,,}-daemon" >> "$GITHUB_OUTPUT"
+      - name: Image metadata
+        id: meta
+        if: env.IS_TAG == 'true'
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        with:
+          images: ghcr.io/${{ steps.name.outputs.image }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha
+      - name: Build and push (multi-arch, tags only)
+        if: env.IS_TAG == 'true'
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          # arm64 is built under QEMU emulation and is untested; see docs/installing.md.
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

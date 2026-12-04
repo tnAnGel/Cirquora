@@ -1,0 +1,167 @@
+/*
+ * Cirquora design tokens — the single source of truth for colour, type, radius,
+ * spacing and motion. Components must only use the Tailwind names mapped below
+ * (bg-surface, text-fg-muted, border-line, ...) and never raw hex values.
+ *
+ * Palette is lifted from the reference mockups: graphite/navy surfaces and one
+ * emerald accent (hue ~162). Status colours carry meaning only.
+ */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --c-app: #0b141c;
+  --c-sidebar: #09111a;
+  --c-surface: #0f1a24;
+  --c-surface-2: #132130;
+  --c-hover: #1e3347; /* must stay clearly visible on --c-surface-2 (popovers, buttons) */
+  --c-pressed: #28425a;
+  --c-selected: #0f2c2c;
+  --c-overlay: rgb(3 8 12 / 0.62);
+
+  /* lines */
+  --c-line: #1b2a37;
+  --c-line-strong: #28394a;
+  --c-control: #5e7587; /* borders of inputs/checkboxes: >=3:1 (WCAG 1.4.11) */
+  --c-close: #c42b1c; /* window close hover, white text 5.4:1 */
+
+  /* text */
+  --c-fg: #e5edf3;
+  --c-fg-muted: #9db0bf;
+  --c-fg-subtle: #8497a7; /* >=5.4:1 on surface-2 (AA) */
+
+  /* accent (single) */
+  --c-accent: #1fd1a0;
+  --c-accent-hover: #3be0b3;
+  --c-accent-fg: #03231a;
+  --c-accent-soft: rgb(31 209 160 / 0.12);
+  --c-accent-line: rgb(31 209 160 / 0.38);
+  --c-accent-text: #3fe0b2;
+
+  /* status (meaning only) */
+  --c-ok: #22d3a0;
+  --c-ok-soft: rgb(34 211 160 / 0.12);
+  --c-warn: #e8b73a;
+  --c-warn-soft: rgb(232 183 58 / 0.13);
+  --c-danger: #f98a8c;
+  --c-danger-soft: rgb(244 103 106 / 0.13);
+  --c-info: #76b7ff;
+  --c-info-soft: rgb(107 176 255 / 0.13);
+  --c-idle: #8a9bab;
+  --c-idle-soft: rgb(91 109 124 / 0.16);
+
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px var(--c-line-strong);
+  --focus-ring: #4fe3b8;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-app: #f6f8fa;
+  --c-sidebar: #edf1f4;
+  --c-surface: #ffffff;
+  --c-surface-2: #f0f3f6;
+  --c-hover: #d8e0e8;
+  --c-pressed: #c6d2dd;
+  --c-selected: #e1f4ee;
+  --c-overlay: rgb(15 25 35 / 0.38);
+
+  --c-line: #dde3e9;
+  --c-line-strong: #c3ccd5;
+  --c-control: #7a8c9b;
+  --c-close: #c42b1c;
+
+  --c-fg: #15202a;
+  --c-fg-muted: #46586a;
+  --c-fg-subtle: #566877;
+
+  --c-accent: #0a8561;
+  --c-accent-hover: #087253;
+  --c-accent-fg: #ffffff;
+  --c-accent-soft: rgb(10 133 97 / 0.1);
+  --c-accent-line: rgb(10 133 97 / 0.4);
+  --c-accent-text: #066549;
+
+  --c-ok: #066548;
+  --c-ok-soft: rgb(10 133 97 / 0.11);
+  --c-warn: #734a00;
+  --c-warn-soft: rgb(190 125 0 / 0.13);
+  --c-danger: #a01c25;
+  --c-danger-soft: rgb(201 47 58 / 0.1);
+  --c-info: #1458ab;
+  --c-info-soft: rgb(26 111 208 / 0.1);
+  --c-idle: #5c6d7c;
+  --c-idle-soft: rgb(125 142 157 / 0.16);
+
+  --shadow-pop: 0 8px 24px rgb(15 25 35 / 0.14), 0 0 0 1px var(--c-line-strong);
+  --focus-ring: #0a8561;
+}
+
+:root {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --row-h: 36px;
+  /* macOS overlay title bar: native traffic lights float over the sidebar head */
+  --safe-traffic-w: 76px;
+  --safe-traffic-h: 28px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur-base: 160ms;
+}
+
+/* Tailwind v4 theme mapping: utility names -> the variables above. */
+@theme inline {
+  --color-app: var(--c-app);
+  --color-sidebar: var(--c-sidebar);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-hover: var(--c-hover);
+  --color-pressed: var(--c-pressed);
+  --color-selected: var(--c-selected);
+  --color-overlay: var(--c-overlay);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-control: var(--c-control);
+  --color-close: var(--c-close);
+  --color-fg: var(--c-fg);
+  --color-fg-muted: var(--c-fg-muted);
+  --color-fg-subtle: var(--c-fg-subtle);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+  --color-accent-text: var(--c-accent-text);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-info: var(--c-info);
+  --color-info-soft: var(--c-info-soft);
+  --color-idle: var(--c-idle);
+  --color-idle-soft: var(--c-idle-soft);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-pop: var(--shadow-pop);
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+}

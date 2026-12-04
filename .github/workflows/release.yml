@@ -1,0 +1,476 @@
+name: Release
+
+# Builds every desktop installer and the standalone CLI + daemon archives for every supported OS and
+# architecture, checksums them, and publishes ONE GitHub Release for the tag.
+#
+#   trigger   push of a tag MAJOR.MINOR.PATCH[-suffix] WITHOUT a leading "v" (0.9.8, 0.9.8-beta.1),
+#             or a manual run (workflow_dispatch) that is a DRY RUN by default: it builds everything and
+#             uploads the files as workflow artifacts but publishes nothing.
+#   gate      scripts/release/check-version.sh: the tag must equal every declared version (Cargo, Tauri, npm,
+#             lockfiles) and CHANGELOG.md must have a "## [VERSION]" section, otherwise nothing is built.
+#   assets    stable names, see scripts/release/expected-assets.sh and docs/installing.md. The "assemble" job
+#             fails when a REQUIRED file is missing; the "publish" job creates a DRAFT release, uploads all
+#             files, re-reads the asset list from the API, and only then flips the draft to published (a pre-release
+#             while the version is below 1.0.0 or has a suffix). A failure at any point leaves a draft, never a
+#             half-published release.
+#   signing   none is required. macOS bundles are ad-hoc signed, Windows bundles are unsigned. If the secrets
+#             APPLE_* / WINDOWS_CERTIFICATE exist they are used (optional hooks, docs/release-process.md).
+#   status    NOT YET RUN on GitHub Actions (validated with actionlint and by running the helper scripts locally).
+
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version / tag to build, no leading v (e.g. 0.9.8). Must equal the declared versions."
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: build and upload workflow artifacts, do not create a release"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  NODE_VERSION: "22"
+  TAURI_CLI_VERSION: "2.13.0"
+
+jobs:
+  meta:
+    name: Check tag and versions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      has_suffix: ${{ steps.v.outputs.has_suffix }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Validate tag, declared versions and changelog
+        id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then tag="$INPUT_TAG"; else
+            [ "$REF_TYPE" = tag ] || { echo "::error::not a tag push"; exit 1; }
+            tag="$REF_NAME"
+          fi
+          scripts/release/check-version.sh "$tag"
+          scripts/release/extract-notes.sh "$tag" > /dev/null
+          has_suffix=false; case "$tag" in *-*) has_suffix=true ;; esac
+          # pre-release while < 1.0.0 or when the version has a suffix
+          prerelease=false
+          { [ "$has_suffix" = true ] || [ "${tag%%.*}" = 0 ]; } && prerelease=true
+          publish=true
+          [ "$EVENT" = "workflow_dispatch" ] && [ "$INPUT_DRY_RUN" = "true" ] && publish=false
+          {
+            echo "tag=$tag"
+            echo "has_suffix=$has_suffix"
+            echo "prerelease=$prerelease"
+            echo "publish=$publish"
+          } >> "$GITHUB_OUTPUT"
+          echo "::notice::release $tag (pre-release: $prerelease, publish: $publish)"
+
+  # ---------------------------------------------------------------- CLI + daemon archives (all targets)
+  cli:
+    name: CLI + daemon (${{ matrix.platform }})
+    needs: meta
+    runs-on: ${{ matrix.runner }}
+    # Optional platforms must not fail the release: their files are "optional" in expected-assets.sh.
+    continue-on-error: ${{ !matrix.required }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ubuntu-22.04 keeps the glibc baseline at 2.35 (Debian 12, Ubuntu 22.04, Fedora 36+).
+          - { platform: linux-x86_64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, native: true, required: true }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, native: true, required: true }
+          - { platform: macos-arm64, runner: macos-14, target: aarch64-apple-darwin, native: true, required: true }
+          # macos-13 (Intel) was retired by GitHub: x86_64 is cross-compiled on the arm64 runner (not run there).
+          - { platform: macos-x86_64, runner: macos-14, target: x86_64-apple-darwin, native: false, required: true }
+          - { platform: windows-x86_64, runner: windows-latest, target: x86_64-pc-windows-msvc, native: true, required: true }
+          # Native ARM64 Windows runner (free for public repositories only); best effort.
+          - { platform: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc, native: true, required: false }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: cli-${{ matrix.target }}
+      - name: Build
+        run: cargo build --release --locked --target "${{ matrix.target }}" -p cirquora-daemon -p cirquora-cli
+      - name: Package
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          smoke=""; [ "${{ matrix.native }}" = true ] && smoke="--smoke"
+          scripts/release/package-cli.sh "$TAG" "${{ matrix.platform }}" "target/${{ matrix.target }}/release" out $smoke
+          ls -l out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: asset-cli-${{ matrix.platform }}
+          path: out/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------- desktop installers (all targets)
+  desktop:
+    name: Desktop (${{ matrix.platform }})
+    needs: meta
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ !matrix.required }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x86_64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, bundles: "deb,rpm,appimage", required: true }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, bundles: "deb,rpm,appimage", required: true }
+          - { platform: macos-arm64, runner: macos-14, target: aarch64-apple-darwin, bundles: "dmg,app", required: true }
+          - { platform: macos-x86_64, runner: macos-14, target: x86_64-apple-darwin, bundles: "dmg,app", required: true }
+          - { platform: windows-x86_64, runner: windows-latest, target: x86_64-pc-windows-msvc, bundles: "nsis,msi", required: true }
+          - { platform: windows-arm64, runner: windows-11-arm, target: aarch64-pc-windows-msvc, bundles: "nsis,msi", required: false }
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Only booleans here: every step can read job-level env. The secrets themselves are attached to the
+      # individual steps that need them (empty when a secret is not configured).
+      HAS_WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
+      APPIMAGE_EXTRACT_AND_RUN: "1" # linuxdeploy is an AppImage; runners have no FUSE
+      NO_STRIP: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Linux build dependencies (Tauri 2)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf rpm file xdg-utils
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # the desktop shell has its own workspace; the helper binaries build in the root one
+          workspaces: |
+            . -> target
+            apps/desktop/src-tauri -> target
+          key: desktop-${{ matrix.target }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/desktop/ui/package-lock.json
+      - name: Install UI dependencies
+        working-directory: apps/desktop/ui
+        run: npm ci --ignore-scripts
+      - name: Install Tauri CLI
+        run: npm install --global "@tauri-apps/cli@${TAURI_CLI_VERSION}" && tauri --version
+
+      # Optional Windows Authenticode: imports the PFX only when the secret exists.
+      - name: Import Windows code-signing certificate
+        id: winsign
+        if: runner.os == 'Windows' && env.HAS_WINDOWS_CERT == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'codesign.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+          $pwd = ConvertTo-SecureString -String $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $pwd
+          Remove-Item $pfx
+          "thumbprint=$($cert.Thumbprint)" >> $env:GITHUB_OUTPUT
+
+      - name: Compose build arguments
+        id: args
+        env:
+          WIN_THUMBPRINT: ${{ steps.winsign.outputs.thumbprint }}
+          HAS_SUFFIX: ${{ needs.meta.outputs.has_suffix }}
+        run: |
+          set -euo pipefail
+          bundles="${{ matrix.bundles }}"
+          # An MSI needs a numeric version: no MSI for a pre-release suffix such as 0.9.8-beta.1.
+          if [ "$HAS_SUFFIX" = true ]; then bundles="${bundles/,msi/}"; fi
+          echo "bundles=$bundles" >> "$GITHUB_OUTPUT"
+          cfgfile=""
+          if [ -n "$WIN_THUMBPRINT" ]; then
+            cfgfile="$RUNNER_TEMP/ci-tauri.conf.json"
+            jq -nc --arg t "$WIN_THUMBPRINT" \
+              '{bundle:{windows:{certificateThumbprint:$t,digestAlgorithm:"sha256",timestampUrl:"http://timestamp.digicert.com"}}}' > "$cfgfile"
+            if command -v cygpath >/dev/null 2>&1; then cfgfile=$(cygpath -m "$cfgfile"); fi
+          fi
+          echo "config=$cfgfile" >> "$GITHUB_OUTPUT"
+
+      # Unsigned unless the optional Apple secrets exist (macOS bundles are ad-hoc signed either way).
+      # The script unsets every signing variable that is an empty string.
+      - name: Build installers
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: >-
+          scripts/release/build-desktop.sh "${{ matrix.target }}" "${{ steps.args.outputs.bundles }}"
+          "${{ steps.args.outputs.config }}"
+
+      - name: Collect installers under their release names
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          scripts/release/collect-desktop.sh "$TAG" "${{ matrix.platform }}" \
+            "apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle" out "${{ steps.args.outputs.bundles }}"
+          ls -l out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: asset-desktop-${{ matrix.platform }}
+          path: out/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------- SBOMs (best effort)
+  sbom:
+    name: SBOM
+    needs: meta
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+        with:
+          toolchain: stable
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-cyclonedx
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Rust and npm SBOMs (CycloneDX)
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          cargo cyclonedx --format json
+          cargo cyclonedx --format json --manifest-path apps/desktop/src-tauri/Cargo.toml
+          mkdir -p sbom out
+          find . -name '*.cdx.json' -not -path '*/target/*' -not -path '*/node_modules/*' \
+            -exec sh -c 'for f; do cp "$f" "sbom/rust-$(basename "$f")"; done' sh {} +
+          (cd apps/desktop/ui && npm ci --ignore-scripts \
+            && npx --yes @cyclonedx/cyclonedx-npm@1 --omit dev --output-format JSON \
+                 --output-file "$GITHUB_WORKSPACE/sbom/npm-cirquora-ui.cdx.json")
+          ls sbom
+          tar -czf "out/cirquora-$TAG-sbom.tar.gz" -C sbom .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: asset-sbom
+          path: out/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------- gather, verify the list, checksum
+  assemble:
+    name: Assemble and verify assets
+    needs: [meta, cli, desktop, sbom]
+    # Runs even when an optional job failed; the asset check below decides.
+    if: ${{ !cancelled() && needs.meta.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: asset-*
+          path: assets
+          merge-multiple: true
+      - name: Verify the asset list and write SHA256SUMS
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          cd assets
+          ls -l
+          expected="$(../scripts/release/expected-assets.sh "$TAG")"
+          missing=0
+          while read -r kind name; do
+            if [ "$name" = SHA256SUMS ]; then continue; fi
+            if [ ! -s "$name" ]; then
+              if [ "$kind" = required ]; then echo "::error::required asset missing or empty: $name"; missing=1
+              else echo "::warning::optional asset not built: $name"; fi
+            fi
+          done <<< "$expected"
+          # no stray files either: the published names are an interface
+          for f in *; do
+            printf '%s\n' "$expected" | awk '{print $2}' | grep -Fxq -- "$f" || { echo "::error::unexpected file: $f"; missing=1; }
+          done
+          [ "$missing" = 0 ] || { echo "::error::the asset list is incomplete; nothing will be published"; exit 1; }
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-assets
+          path: assets/*
+          if-no-files-found: error
+
+  # Build provenance (Sigstore). Needs a repository with attestations enabled (public, or a plan that supports it for
+  # private ones); best effort and never blocks the release. Verify: gh attestation verify <file> -R <owner>/<repo>
+  attest:
+    name: Attest provenance
+    needs: [meta, assemble]
+    if: ${{ !cancelled() && needs.assemble.result == 'success' && needs.meta.outputs.publish == 'true' }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-assets
+          path: assets
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: assets/*
+
+  # ---------------------------------------------------------------- publish (never half-published)
+  publish:
+    name: Publish GitHub Release
+    needs: [meta, assemble]
+    if: ${{ needs.assemble.result == 'success' && needs.meta.outputs.publish == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-assets
+          path: assets
+      - name: Compose release notes
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+          HAS_SUFFIX: ${{ needs.meta.outputs.has_suffix }}
+        run: |
+          set -euo pipefail
+          scripts/release/extract-notes.sh "$TAG" > changelog-section.md
+          msi_note=""
+          [ "$HAS_SUFFIX" = true ] && msi_note="The Windows MSI is not built for a pre-release version (an MSI needs a numeric version); use the NSIS setup."
+          awk -v tag="$TAG" -v repo="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" -v msi="$msi_note" '
+            FNR == NR { c = c $0 "\n"; next }
+            { gsub(/__VERSION__/, tag); gsub(/__TAG__/, tag); gsub(/__REPO_URL__/, repo); gsub(/__MSI_NOTE__/, msi) }
+            /__CHANGELOG__/ { printf "%s", c; next }
+            { print }
+          ' changelog-section.md .github/RELEASE_TEMPLATE.md > release-notes.md
+          wc -l release-notes.md
+      - name: Create draft, upload, verify, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.meta.outputs.tag }}
+          PRERELEASE: ${{ needs.meta.outputs.prerelease }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          api() { gh api "$@"; }
+          repo="$GITHUB_REPOSITORY"
+
+          # 1. find or create the DRAFT release for the tag (a published one is never touched)
+          existing="$(api "repos/$repo/releases" --paginate \
+            --jq ".[] | select(.tag_name==\"$TAG\") | \"\(.id) \(.draft)\"" | head -n1 || true)"
+          if [ -n "$existing" ] && [ "${existing#* }" != true ]; then
+            echo "::error::a published release for $TAG already exists; delete it or use a new tag"; exit 1
+          fi
+          pre=false; [ "$PRERELEASE" = true ] && pre=true
+          if [ -n "$existing" ]; then
+            id="${existing% *}"
+            echo "reusing draft release $id"
+            api -X PATCH "repos/$repo/releases/$id" -f name="Cirquora $TAG" -F prerelease=$pre -F body=@release-notes.md > /dev/null
+          else
+            id="$(api -X POST "repos/$repo/releases" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="Cirquora $TAG" -F draft=true -F prerelease=$pre -F body=@release-notes.md --jq .id)"
+            echo "created draft release $id"
+          fi
+
+          # 2. upload every file (replacing a same-named asset of an earlier attempt)
+          old="$(api "repos/$repo/releases/$id/assets" --paginate --jq '.[] | "\(.id) \(.name)"')"
+          for f in assets/*; do
+            n="$(basename "$f")"
+            oid="$(printf '%s\n' "$old" | awk -v n="$n" '$2 == n {print $1}')"
+            [ -z "$oid" ] || api -X DELETE "repos/$repo/releases/assets/$oid" > /dev/null
+            api --method POST "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$n" \
+              -H "Content-Type: application/octet-stream" --input "$f" > /dev/null
+            echo "uploaded $n"
+          done
+
+          # 3. re-read the asset list from the API and compare it with the expected one (names, state, size)
+          api "repos/$repo/releases/$id/assets" --paginate --jq '.[] | "\(.name) \(.state) \(.size)"' > uploaded.txt
+          fail=0
+          while read -r kind name; do
+            [ "$kind" = required ] || continue
+            line="$(awk -v n="$name" '$1 == n' uploaded.txt)"
+            [ -n "$line" ] || { echo "::error::required asset not on the release: $name"; fail=1; continue; }
+            state="$(echo "$line" | awk '{print $2}')"; size="$(echo "$line" | awk '{print $3}')"
+            local_size="$(wc -c < "assets/$name" | tr -d ' ')"
+            [ "$state" = uploaded ] && [ "$size" = "$local_size" ] || { echo "::error::$name state=$state size=$size (local $local_size)"; fail=1; }
+          done < <(scripts/release/expected-assets.sh "$TAG")
+          [ "$fail" = 0 ] || { echo "::error::asset verification failed; the release stays a DRAFT (id $id)"; exit 1; }
+
+          # 4. publish
+          if [ "$pre" = true ]; then
+            api -X PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true > /dev/null
+          else
+            api -X PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=false -f make_latest=true > /dev/null
+          fi
+          api "repos/$repo/releases/$id" --jq '"published: \(.html_url) draft=\(.draft) prerelease=\(.prerelease)"'
+
+  # Optional: the headless daemon as a multi-arch image on ghcr.io (only for tag pushes). Runs in parallel with the
+  # release and does not gate it; a failed image build turns the run red but leaves the GitHub Release published.
+  docker:
+    name: Docker image (ghcr.io)
+    needs: meta
+    if: ${{ github.event_name == 'push' }}
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+      packages: write

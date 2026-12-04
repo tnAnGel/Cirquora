@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stop-proxies"
+description = "Enables the stop_proxies command without any pre-configured scope."
+commands.allow = ["stop_proxies"]
+
+[[permission]]
+identifier = "deny-stop-proxies"
+description = "Denies the stop_proxies command without any pre-configured scope."
+commands.deny = ["stop_proxies"]

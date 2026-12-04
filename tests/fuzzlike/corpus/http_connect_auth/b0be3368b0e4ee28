@@ -1,0 +1,5 @@
+CONNECT a-wqtc._zxe9_e9.com:21088 HTTP/1.0
+User-Agent: curl/8.0
+Host: a-wqtc._zxe9_e9.com
+Proxy-Authorization: Basic dXNlcjpwdw==
+

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# MOCK curl: direct internet fails while the mock anchor holds rules; proxied requests answer with a Tor exit.
+S="${MOCK_STATE:?}"; echo "curl $*" >>"$S/calls.log"
+armed=0; ls "$S"/anchor.* >/dev/null 2>&1 && armed=1
+proxy=0; for a in "$@"; do case "$a" in --socks5-hostname|--proxy) proxy=1 ;; esac; done
+if [ $proxy = 1 ]; then
+  [ -f "$S/engine-down" ] && exit 7
+  echo "{\"IsTor\":true,\"IP\":\"$(cat "$S/exitip" 2>/dev/null || echo 185.220.101.1)\"}"; exit 0
+fi
+[ $armed = 1 ] && exit 7
+for a in "$@"; do case "$a" in *check.torproject.org*) echo '{"IsTor":false,"IP":"203.0.113.50"}' ;; esac; done
+exit 0

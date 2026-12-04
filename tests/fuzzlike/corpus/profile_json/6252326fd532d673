@@ -1,0 +1,1 @@
+{"geo_profiles":false,"groups":true,"proxies":[{"allow_external":false,"auth":null,"auto_start":false,"group":null,"id":"6225abff-32b4-4741-82e6-fc1a1cc7bcdb","listen_ip":"10.0.0.1","listen_port":48728,"name":"a\u0000b","overrides":{"geo":null,"recovery":null,"rotation":null,"unique_exit":null},"protocol":"http_connect","rotation":null,"unique_exit":true}],"schema_version":null}

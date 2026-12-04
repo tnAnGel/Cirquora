@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+echo "lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384"

@@ -1,0 +1,731 @@
+openapi: 3.1.0
+info:
+  title: Cirquora local API
+  version: 0.9.8
+  summary: Optional loopback-only control API (partially implemented; see x-status on each operation).
+  description: |
+    Disabled by default and only present in daemons built with the `http-api` cargo feature.
+    Binds to 127.0.0.1 only. All requests require a bearer token and a loopback `Host` header.
+    Exit country and exit IP are observations from the Tor backend, never guarantees.
+
+    Every operation carries `x-status: implemented` (served by the daemon today, verified against
+    the real daemon with the mock engine) or `x-status: planned` (part of the intended contract,
+    not served: the daemon answers 404 or 405). For implemented operations the schemas below are
+    what the daemon actually returns; some fields of the planned full contract (for example
+    `exit.observed_at`, `exit.city`, the `group`/`state`/`country` list filters) are not produced yet.
+
+    Besides the JSON errors described by `Error`, the server answers 403 (`Host` header not a
+    loopback authority, `code: unauthorized`), 413 (body over 64 KiB), 405 (method not allowed) and
+    422 with a plain-text body (JSON body with an unknown field or of the wrong shape).
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://127.0.0.1:17650
+    description: Default loopback address; port is configurable.
+security:
+  - bearerAuth: []
+tags:
+  - name: status
+  - name: proxies
+  - name: groups
+  - name: locations
+  - name: activity
+  - name: config
+  - name: system
+  - name: stats
+paths:
+  /v1/status:
+    get:
+      x-status: implemented
+      tags: [status]
+      operationId: getStatus
+      summary: Engine and endpoint summary
+      responses:
+        "200":
+          description: Current status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/version:
+    get:
+      x-status: planned
+      tags: [status]
+      operationId: getVersion
+      summary: Version information
+      responses:
+        "200":
+          description: Versions
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Version" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/proxies:
+    get:
+      x-status: implemented
+      tags: [proxies]
+      operationId: listProxies
+      summary: List proxy endpoints
+      description: The query filters are planned; the implemented route ignores them and returns every endpoint.
+      parameters:
+        - { name: group, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { $ref: "#/components/schemas/HealthState" } }
+        - { name: country, in: query, schema: { type: string, pattern: "^[A-Za-z]{2}$" } }
+      responses:
+        "200":
+          description: Endpoints
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ProxyView" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      x-status: planned
+      tags: [proxies]
+      operationId: createProxy
+      summary: Create a proxy endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProxyInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /v1/proxies/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    get:
+      x-status: planned
+      tags: [proxies]
+      operationId: getProxy
+      summary: Get one endpoint
+      responses:
+        "200":
+          description: Endpoint
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      x-status: planned
+      tags: [proxies]
+      operationId: updateProxy
+      summary: Update an endpoint (partial)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProxyInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+    delete:
+      x-status: planned
+      tags: [proxies]
+      operationId: deleteProxy
+      summary: Delete an endpoint (stops it first)
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/proxies/{id}/start:
+    post:
+      x-status: implemented
+      tags: [proxies]
+      operationId: startProxy
+      summary: Start an endpoint
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "200":
+          description: Endpoint started (answers when it is serving or failed)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /v1/proxies/{id}/stop:
+    post:
+      x-status: implemented
+      tags: [proxies]
+      operationId: stopProxy
+      summary: Stop an endpoint
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "200":
+          description: Endpoint stopped
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/proxies/{id}/rotate:
+    post:
+      x-status: implemented
+      tags: [proxies]
+      operationId: rotateProxyIp
+      summary: New exit IP for this endpoint only
+      description: >
+        Gives the endpoint a fresh isolation identity (new circuits, typically a new exit IP) without
+        touching any other endpoint. The new exit IP is guaranteed to differ from the previous one
+        only best-effort (the call retries a bounded number of times), and when the endpoint has
+        `unique_exit` it is also made different from every other serving endpoint, best-effort:
+        Tor itself does not guarantee distinct exits. Waits for the result (bounded, about 50 s).
+        Existing connections keep their old circuit; new connections use the new one.
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "200":
+          description: Rotation finished (inspect `rotation.ok` / `rotation.error`) or is still running (`rotation.pending`)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [proxy, rotation]
+                properties:
+                  proxy: { $ref: "#/components/schemas/ProxyView" }
+                  rotation: { $ref: "#/components/schemas/RotationResult" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/proxies/{id}/restart:
+    post:
+      x-status: planned
+      tags: [proxies]
+      operationId: restartProxy
+      summary: Restart an endpoint
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "202":
+          description: Restart accepted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProxyView" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/geoip:
+    get:
+      x-status: implemented
+      tags: [system]
+      operationId: getGeoipStatus
+      summary: Status of the local GeoIP database (read-only; implemented)
+      responses:
+        "200":
+          description: State, build date, last check and update, source, editions, last error.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state, waiting_for_tor, editions]
+                properties:
+                  state: { type: string, enum: [missing, downloading, ready, updating, error] }
+                  version: { type: [string, "null"], description: "Build date YYYY-MM-DD" }
+                  build_epoch: { type: [integer, "null"] }
+                  source: { type: [string, "null"], enum: [tor, direct, null] }
+                  last_checked: { type: [integer, "null"] }
+                  last_updated: { type: [integer, "null"] }
+                  error: { type: [string, "null"] }
+                  waiting_for_tor: { type: boolean }
+                  editions: { type: array, items: { type: object } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/system/status:
+    get:
+      x-status: implemented
+      tags: [system]
+      operationId: getSystemStatus
+      summary: Whole-system mode status (read-only; implemented)
+      description: >
+        Measured status of whole-system mode (docs/system-mode.md): state, kill-switch protection, lanes.
+        A daemon without whole-system mode answers a `disconnected` status. Connecting, disconnecting,
+        the protection switch and the emergency restore are local IPC/CLI only.
+      responses:
+        "200":
+          description: The current status.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SystemStatus" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/stats/overview:
+    get:
+      x-status: implemented
+      tags: [stats]
+      operationId: getStatsOverview
+      summary: Lifetime usage statistics overview (read-only; implemented)
+      description: >
+        Measured, locally aggregated counters since collection started (see docs/statistics.md).
+        Destinations and clients are never recorded. Resetting or exporting statistics is not
+        available over HTTP (CLI, IPC and the desktop app only).
+      responses:
+        "200":
+          description: Totals, network facts from the engine (or nulls) and the number of live exit IPs.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatsOverview" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/stats/report:
+    get:
+      x-status: implemented
+      tags: [stats]
+      operationId: getStatsReport
+      summary: Statistics report for a time range (read-only; implemented)
+      parameters:
+        - name: range
+          in: query
+          schema: { type: string, enum: [day, week, month, year, all], default: week }
+        - name: exit_sort
+          in: query
+          description: Order of `top_exits`.
+          schema: { type: string, enum: [traffic, times_used, seconds_used, last_seen], default: traffic }
+        - name: limit
+          in: query
+          description: Number of top exit IPs (1-1000).
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 20 }
+      responses:
+        "200":
+          description: Overview scoped to the range, traffic series, top exit IPs, countries, networks, latency histogram, activity heatmap (UTC) and top endpoints.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatsReport" }
+        "400":
+          description: Unknown or invalid query parameter (`invalid_config`).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/groups:
+    get:
+      x-status: implemented
+      tags: [groups]
+      operationId: listGroups
+      summary: List groups
+      responses:
+        "200":
+          description: Groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Group" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      x-status: implemented
+      tags: [groups]
+      operationId: createGroup
+      summary: Create a group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GroupInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Group" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/groups/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    get:
+      x-status: planned
+      tags: [groups]
+      operationId: getGroup
+      summary: Get a group
+      responses:
+        "200":
+          description: Group
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Group" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      x-status: planned
+      tags: [groups]
+      operationId: updateGroup
+      summary: Update a group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GroupInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Group" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      x-status: planned
+      tags: [groups]
+      operationId: deleteGroup
+      summary: Delete a group (endpoints are kept, ungrouped)
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/locations:
+    get:
+      x-status: planned
+      tags: [locations]
+      operationId: listLocations
+      summary: Countries the active backend can currently select exits in
+      description: May be empty when the backend cannot report this.
+      responses:
+        "200":
+          description: Country codes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: string, pattern: "^[A-Z]{2}$" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/activity:
+    get:
+      x-status: planned
+      tags: [activity]
+      operationId: listActivity
+      summary: Bounded activity log
+      parameters:
+        - { name: level, in: query, schema: { type: string, enum: [error, warn, info, debug] } }
+        - { name: component, in: query, schema: { type: string } }
+        - { name: since, in: query, schema: { type: string, format: date-time } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 100 } }
+      responses:
+        "200":
+          description: Events, newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ActivityEvent" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/config/export:
+    get:
+      x-status: planned
+      tags: [config]
+      operationId: exportConfig
+      summary: Versioned profile export (secrets excluded)
+      responses:
+        "200":
+          description: Profile document
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token generated when the API is first enabled.
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Unauthorized:
+      description: Missing or invalid token
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Error:
+      description: Error (see code)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [invalid_config, not_found, port_in_use, engine, no_exit_for_policy, limit_exceeded, storage, ipc, cancelled, timeout, io, unauthorized]
+        message: { type: string }
+    HealthState:
+      type: string
+      enum: [stopped, starting, bootstrapping, ready, healthy, degraded, recovering, failed, stopping]
+    Protocol:
+      type: string
+      enum: [socks5, http_connect]
+    Status:
+      type: object
+      required: [engine, endpoints]
+      properties:
+        engine:
+          type: object
+          required: [kind, state]
+          properties:
+            kind: { type: string, enum: [mock, arti, c_tor] }
+            state: { type: string, enum: [stopped, bootstrapping, ready, failed, stopping] }
+            percent: { type: [integer, "null"], minimum: 0, maximum: 100 }
+            reason: { type: [string, "null"] }
+        endpoints:
+          type: object
+          description: Count of endpoints per health state.
+          additionalProperties: { type: integer, minimum: 0 }
+        active_connections: { type: integer, minimum: 0 }
+    Version:
+      type: object
+      required: [version]
+      properties:
+        version: { type: string }
+        engine: { type: [string, "null"] }
+    ExitInfo:
+      type: object
+      description: >
+        Observed facts about the most recent probe; not a guarantee. The implemented endpoints
+        return only `country` and `ip`.
+      properties:
+        country: { type: [string, "null"], pattern: "^[A-Z]{2}$" }
+        ip: { type: [string, "null"] }
+        observed_at: { type: [string, "null"], format: date-time }
+        city: { type: [string, "null"], description: "From the local GeoLite2 City database, when installed." }
+        asn: { type: [integer, "null"], description: "From the local GeoLite2 ASN database, when installed." }
+        asn_org: { type: [string, "null"] }
+    SystemStatus:
+      type: object
+      description: Whole-system mode status (docs/system-mode.md). Every field is measured.
+      required: [mode, state, protection, ip_protection_enabled, lanes_total, lanes_alive, lanes]
+      properties:
+        mode: { type: string, enum: [proxy_pool, whole_system] }
+        state:
+          type: object
+          required: [state]
+          properties:
+            state: { type: string, enum: [disconnected, preparing, connecting, connected, degraded, blocked, disconnecting, failed] }
+            lanes_up: { type: integer, description: "connecting / degraded only" }
+            lanes_total: { type: integer, description: "connecting / degraded only" }
+            reason: { type: string, description: "failed only" }
+        protection:
+          type: object
+          required: [state]
+          properties:
+            state: { type: string, enum: [off, armed, blocking, unavailable] }
+            since_ms: { type: integer, description: "blocking only (unix ms)" }
+            reason: { type: string, description: "unavailable only" }
+        ip_protection_enabled: { type: boolean }
+        lanes_total: { type: integer, minimum: 8, maximum: 22 }
+        lanes_alive: { type: integer, minimum: 0 }
+        lanes:
+          type: array
+          items:
+            type: object
+            required: [id, state, active_flows, bytes_in, bytes_out, duplicate_exit]
+            properties:
+              id: { type: integer }
+              state: { $ref: "#/components/schemas/HealthState" }
+              exit: { oneOf: [{ $ref: "#/components/schemas/ExitInfo" }, { type: "null" }] }
+              latency_ms: { type: [integer, "null"] }
+              active_flows: { type: integer }
+              bytes_in: { type: integer }
+              bytes_out: { type: integer }
+              last_error: { type: [string, "null"] }
+              ip_changed_at: { type: [integer, "null"], description: "unix seconds" }
+              last_ok: { type: [integer, "null"], description: "unix seconds of the last successful probe" }
+              duplicate_exit: { type: boolean }
+        exit_countries: { type: array, items: { type: string } }
+        median_latency_ms: { type: [integer, "null"] }
+        active_flows: { type: integer }
+        blocked_udp_packets: { type: integer }
+        bytes_in: { type: integer }
+        bytes_out: { type: integer }
+        last_error: { type: [string, "null"] }
+    ProxyView:
+      type: object
+      required: [id, name, listen_ip, listen_port, protocol, state]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        group: { type: [string, "null"] }
+        listen_ip: { type: string }
+        listen_port: { type: integer, minimum: 1, maximum: 65535 }
+        protocol: { $ref: "#/components/schemas/Protocol" }
+        state: { $ref: "#/components/schemas/HealthState" }
+        exit: { $ref: "#/components/schemas/ExitInfo" }
+        latency_ms: { type: [integer, "null"], minimum: 0 }
+        uptime_secs: { type: [integer, "null"], minimum: 0 }
+        active_connections: { type: integer, minimum: 0 }
+        bytes_in: { type: integer, minimum: 0 }
+        bytes_out: { type: integer, minimum: 0 }
+        last_error: { type: [string, "null"] }
+        last_check: { type: [integer, "null"], description: Unix seconds of the last exit probe. }
+        ip_changed_at:
+          type: [integer, "null"]
+          description: Unix seconds when the observed exit IP last changed (first observation included).
+        exit_unique:
+          type: [boolean, "null"]
+          description: >
+            Measured, not promised. true: no other serving endpoint currently has this exit IP;
+            false: at least one does (a duplicate); null: unknown (not serving / IP not observed).
+        unique_exit:
+          type: boolean
+          description: >
+            The endpoint asks Cirquora to keep its exit IP unique inside the pool (best effort,
+            enforced by Cirquora, not guaranteed by Tor).
+    RotationResult:
+      type: object
+      required: [ok, attempts, pending]
+      properties:
+        ok: { type: boolean, description: "The exit IP changed and, with unique_exit, no other serving endpoint shares it." }
+        old_ip: { type: [string, "null"] }
+        new_ip: { type: [string, "null"] }
+        attempts: { type: integer, minimum: 0, description: Circuit rotations used (each followed by an exit probe). }
+        unique: { type: [boolean, "null"] }
+        pending: { type: boolean, description: Still converging in the background. }
+        error:
+          type: [string, "null"]
+          description: >
+            For example "could not obtain a unique exit IP (pool larger than available exits for policy?)".
+            The endpoint is then held `degraded` (it keeps forwarding traffic).
+    ProxyInput:
+      type: object
+      description: Required fields for creation; any subset for PATCH.
+      properties:
+        name: { type: string, minLength: 1 }
+        group: { type: [string, "null"] }
+        listen_ip:
+          type: string
+          description: Loopback by default. Non-loopback requires allow_external and auth.
+        listen_port: { type: integer, minimum: 1, maximum: 65535 }
+        protocol: { $ref: "#/components/schemas/Protocol" }
+        allow_external: { type: boolean, default: false }
+        auto_start: { type: boolean, default: false }
+        unique_exit: { type: boolean, default: true, description: "Best-effort unique exit IP inside the pool (see RotationResult)." }
+        rotation:
+          type: [object, "null"]
+          description: Automatic / sticky rotation; null inherits the group default, else on demand.
+          properties:
+            interval_secs: { type: [integer, "null"], minimum: 30, description: "New IP every N seconds." }
+            sticky: { type: boolean, description: "Keep the current exit IP; never rotated automatically (cannot be combined with interval_secs)." }
+        allowed_countries:
+          type: array
+          items: { type: string, pattern: "^[A-Z]{2}$" }
+        excluded_countries:
+          type: array
+          items: { type: string, pattern: "^[A-Z]{2}$" }
+    Group:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        proxy_count: { type: integer, minimum: 0 }
+        state_summary:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+    GroupInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+    ActivityEvent:
+      type: object
+      required: [time, level, component, message]
+      properties:
+        time: { type: string, format: date-time }
+        level: { type: string, enum: [error, warn, info, debug] }
+        component: { type: string }
+        proxy_id: { type: [string, "null"] }
+        message: { type: string }
+    Profile:
+      type: object
+      required: [schema_version]
+      properties:
+        schema_version: { type: integer }
+        settings: { type: [object, "null"] }
+        groups: { type: array, items: { type: object } }
+        proxies: { type: array, items: { type: object } }
+        geo_profiles: { type: array, items: { type: object } }
+    StatsTotals:
+      type: object
+      properties:
+        bytes_in: { type: integer, minimum: 0 }
+        bytes_out: { type: integer, minimum: 0 }
+        connections: { type: integer, minimum: 0, description: Client connections (the daemon's own liveness checks are not counted). }
+        sessions: { type: integer, minimum: 0, description: "Times the Tor client became ready (lifetime)." }
+        engine_uptime_secs: { type: integer, minimum: 0, description: "Seconds the Tor client was ready (lifetime)." }
+        identity_changes: { type: integer, minimum: 0 }
+        probes_ok: { type: integer, minimum: 0 }
+        probes_failed: { type: integer, minimum: 0 }
+        exit_ips_seen: { type: integer, minimum: 0, description: Distinct exit IPs observed by probes. }
+        countries_seen: { type: integer, minimum: 0 }
+        asns_seen: { type: integer, minimum: 0 }
+        duplicate_unresolved: { type: integer, minimum: 0 }
+    StatsOverview:
+      type: object
+      required: [collecting, totals, network, live_exit_ips]
+      properties:
+        collecting: { type: boolean }
+        since: { type: [integer, "null"], description: Unix seconds when collection started. }
+        totals: { $ref: "#/components/schemas/StatsTotals" }
+        network:
+          type: object
+          description: Facts about the Tor consensus as seen by the engine; nulls when the engine cannot tell.
+          properties:
+            relays_known: { type: [integer, "null"] }
+            exit_relays_known: { type: [integer, "null"] }
+            exit_countries_known: { type: [integer, "null"] }
+            taken_at: { type: [integer, "null"] }
+        live_exit_ips: { type: integer, minimum: 0, description: Distinct exit IPs held right now by serving endpoints. }
+    StatsExitIp:
+      type: object
+      properties:
+        ip: { type: string }
+        country: { type: [string, "null"] }
+        asn: { type: [integer, "null"] }
+        asn_org: { type: [string, "null"] }
+        city: { type: [string, "null"] }
+        first_seen: { type: integer }
+        last_seen: { type: integer }
+        times_used: { type: integer, minimum: 0 }
+        seconds_used: { type: integer, minimum: 0 }
+        bytes_in: { type: integer, minimum: 0, description: Approximately attributed to the exit the endpoint had at its last successful probe. }
+        bytes_out: { type: integer, minimum: 0 }
+        connections: { type: integer, minimum: 0 }
+    StatsReport:
+      type: object
+      required: [range, overview, series, top_exits, countries, asns, latency, heatmap, top_endpoints]
+      properties:
+        range: { type: string, enum: [day, week, month, year, all] }
+        overview: { $ref: "#/components/schemas/StatsOverview" }
+        series:
+          type: object
+          properties:
+            range: { type: string }
+            bucket_secs: { type: integer }
+            points: { type: array, items: { type: object } }
+        top_exits: { type: array, items: { $ref: "#/components/schemas/StatsExitIp" } }
+        countries: { type: array, items: { type: object } }
+        asns: { type: array, items: { type: object } }
+        latency: { type: object, description: "bounds [350, 800] ms and three counts" }
+        heatmap: { type: object, description: "bytes[7][24], weekday 0 = Monday, UTC for the HTTP API" }
+        top_endpoints: { type: array, items: { type: object } }
+        uniqueness_success_rate: { type: [number, "null"], minimum: 0, maximum: 1 }

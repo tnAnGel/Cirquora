@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-delete-proxies"
+description = "Enables the delete_proxies command without any pre-configured scope."
+commands.allow = ["delete_proxies"]
+
+[[permission]]
+identifier = "deny-delete-proxies"
+description = "Denies the delete_proxies command without any pre-configured scope."
+commands.deny = ["delete_proxies"]

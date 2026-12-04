@@ -1,0 +1,65 @@
+# Example systemd unit for the headless PROXY-POOL daemon. Review before use.
+# This is NOT whole-system mode: a daemon started like this runs as the account below and answers `requires_service` to
+# whole-system connects. Whole-system mode has its own units, run by dedicated accounts:
+# deploy/netd/cirquora-engine.service and cirquora-gateway.service (installed by scripts/system/install-linux.sh).
+# Binary path and flags below are examples; adjust to your install.
+# Install: copy the binary to /usr/local/bin, create the user, then
+#   sudo useradd --system --home-dir /var/lib/cirquora --shell /usr/sbin/nologin cirquora
+[Unit]
+Description=Cirquora Tor proxy orchestrator (headless)
+Documentation=https://github.com/tnAnGel/Cirquora
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=cirquora
+Group=cirquora
+ExecStart=/usr/local/bin/cirquora-daemon --data-dir /var/lib/cirquora --socket /run/cirquora/cirquora.sock
+Restart=on-failure
+RestartSec=5s
+
+# Runtime and state directories (created with correct ownership by systemd).
+# Control socket should live under /run/cirquora (mode 0700).
+RuntimeDirectory=cirquora
+RuntimeDirectoryMode=0700
+StateDirectory=cirquora
+StateDirectoryMode=0700
+ConfigurationDirectory=cirquora
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+# Resource limits (tune after measuring; see docs/performance.md)
+LimitNOFILE=65536
+TasksMax=512
+
+[Install]
+WantedBy=multi-user.target

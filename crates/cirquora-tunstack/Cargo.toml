@@ -1,0 +1,28 @@
+[package]
+name = "cirquora-tunstack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Userspace TCP/IP stack over an abstract TUN device for Cirquora system mode (TCP termination, DNS interception, UDP/ICMP/IPv6 policy)"
+
+[dependencies]
+cirquora-core.workspace = true
+cirquora-engine.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "sync", "time", "macros"] }
+tokio-util = { workspace = true }
+async-trait.workspace = true
+futures.workspace = true
+tracing.workspace = true
+smoltcp = { version = "0.14", default-features = false, features = ["std", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp", "async"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs", "net"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync"] }
+proptest = "1"
+
+[[example]]
+name = "bench"
+path = "examples/bench.rs"

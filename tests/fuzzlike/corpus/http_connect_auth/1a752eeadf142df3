@@ -1,0 +1,4 @@
+CONNECT 68.25.65.221:45811 HTTP/1.1
+Host: 68.25.65.221
+Proxy-Authorization: Basic dXNlcjpwdw==
+

@@ -1,0 +1,53 @@
+# Boot persistence of the kill switch (threat model V14/V23).
+# Re-arms the persisted protection plan (posture Blocking, no tunnel permit) BEFORE the network comes up.
+# Stopping or disabling this unit NEVER removes rules (there is deliberately no ExecStop). Removal is
+# only `cirquora-restore` / disconnect / uninstall.
+[Unit]
+Description=Cirquora kill switch: re-arm persisted firewall rules before the network starts
+Documentation=file:///usr/share/doc/cirquora/system-mode-install.md
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target
+After=local-fs.target systemd-sysusers.service
+RequiresMountsFor=/var/lib/cirquora-netd /usr/lib/cirquora
+Conflicts=shutdown.target
+Before=shutdown.target
+ConditionPathExists=/var/lib/cirquora-netd/protection.json
+
+# FAIL CLOSED: `--reapply-only` exits non-zero when the persisted plan cannot be re-armed (3 = refused: newer/rolled-back
+# state or older binary, 4 = fail-closed, 5 = even the emergency default-deny failed) and, in the 3/4 cases, has already installed
+# the minimal emergency default-deny (loopback + DHCP/ND only) so the machine is BLOCKED, not open. systemd therefore shows the
+# unit as FAILED; there is deliberately no SuccessExitStatus=. `cirquora-restore` removes the emergency table.
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/cirquora/cirquora-netd --reapply-only
+TimeoutStartSec=30
+
+User=root
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=
+NoNewPrivileges=yes
+# Rules must be installed in the HOST network namespace: no PrivateNetwork.
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/cirquora-netd
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @network-io
+UMask=0077
+
+[Install]
+WantedBy=sysinit.target

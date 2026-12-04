@@ -1,0 +1,14 @@
++ nft -f -
+| flush set inet cirquora relays4
+| add element inet cirquora relays4 { 198.51.100.9 . 443 }
+| flush set inet cirquora relays6
+| add element inet cirquora relays6 { 2001:db8::9 . 9001 }
++ nft -f -
+| flush chain inet cirquora permit_tun_out
+| flush chain inet cirquora permit_tun_in
++ nft -f -
+| flush chain inet cirquora permit_tun_out
+| flush chain inet cirquora permit_tun_in
+| add rule inet cirquora permit_tun_out oifname @tun_ifname accept comment "cirq:tun-permit"
+| add rule inet cirquora permit_tun_in iifname @tun_ifname accept comment "cirq:tun-permit"
++ nft delete table inet cirquora
