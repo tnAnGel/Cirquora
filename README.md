@@ -131,12 +131,14 @@ What this does **not** give you:
 
 ## Quick start
 
+> **New to this? Follow [INSTALL.md](INSTALL.md):** step-by-step instructions for downloading a release or building from source on macOS, Linux and Windows, with a check that it works. The sections below are the short version.
+
 **Release packages** (desktop installers for macOS, Linux and Windows, and CLI + daemon archives) are attached to the GitHub pre-release of each version tag, starting with `0.9.8`; file names, checksum verification and the Gatekeeper/SmartScreen steps for the unsigned builds are in [docs/installing.md](docs/installing.md). If there is no release yet, build from source: Rust stable (at least 1.94, which the locked dependencies need) and, for the desktop app, Node.js 20.19+ or 22 LTS and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/). Full details: [docs/getting-started.md](docs/getting-started.md) and [docs/building.md](docs/building.md).
 
 ### Desktop app
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # or: cargo tauri build
@@ -338,6 +340,7 @@ Full index: [docs/README.md](docs/README.md).
 
 | Document | What is in it |
 |---|---|
+| [Install, step by step](INSTALL.md) | Download or build, per operating system, for beginners |
 | [Getting started](docs/getting-started.md) | Install, first pool, first request |
 | [User guide](docs/user-guide.md) | Every screen (Home, Lanes, Statistics, ...), unique IP and rotation, geo profiles, whole-system mode, restore |
 | [Whole-system mode](docs/system-mode.md) | Guide, protection explained, limits, recovery; [installing the helper](docs/system-mode-install.md), [threat model](docs/system-mode-threat-model.md), [architecture](docs/system-mode-architecture.md) |

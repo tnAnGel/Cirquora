@@ -25,7 +25,7 @@
   <sub>インスペクターを表示した Proxies 画面。実際の Tor ネットワークではなく、<b>開発用バックエンド（サンプルデータ）</b>で動作する UI のスクリーンショットです。2026-12-04 に撮影。</sub>
 </p>
 
-> **プレアルファ版です。** プロキシプールモードの動作確認が完全に済んでいるのは macOS（Apple Silicon）のみです。Linux では、Debian 12 コンテナーで実際の Tor を使い、arm64 と x86_64（エミュレーション）のコマンドラインデーモンと CLI を実行しただけです。**ホールシステムモード（whole-system mode）は実験的です。** その Linux バックエンドは Docker コンテナー内のパケットキャプチャによるリークラボを通過しましたが（実際のデスクトップや実際の NIC では未実施）、**macOS と Windows のバックエンドは実際のシステムで一度も実行されておらず**、Windows ではここで何もテストされていません（クロスコンパイルのみ）。リリースはまだなく、ソースからビルドして使います。インターフェースは今後変更される可能性があります。プラットフォーム別・機能別の詳細は[ステータスと検証](#ステータスと検証)を参照してください。
+> **ベータ版（最初の公開バージョン 0.9.8）です。** プロキシプールモードの動作確認が完全に済んでいるのは macOS（Apple Silicon）のみで、Linux ではコマンドラインのデーモンと CLI（arm64 と、エミュレーションの x86_64）を Debian 12 コンテナ内の実際の Tor で動かしただけです。**「システム全体」モードは実験的です。** その Linux バックエンドは Docker コンテナ内でパケットキャプチャ付きのリーク検証を通過しましたが（実際のデスクトップや実際の NIC では未実施）、**macOS と Windows のバックエンドは実際のシステムで一度も動かしておらず**、Windows ではここで何もテストしていません（クロスコンパイルのみ）。リリースファイルは、バージョンタグをプッシュするとリリースワークフローが作成します（最初は `0.9.8`、署名なしインストーラーのプレリリース。[クイックスタート](#クイックスタート)参照）。このリポジトリのリリースページにまだ何もない場合は、ソースからビルドしてください。インターフェースは今後変わる可能性があります。プラットフォーム別・機能別の詳細は[ステータス](#ステータスと検証)を参照してください。
 
 > **Tor Project の公式製品ではありません。** Cirquora は独立したプロジェクトであり、Tor Project の提携、承認、後援を受けていません。「Tor」は Tor Project, Inc. の商標です。
 
@@ -132,12 +132,14 @@ Tor は帯域幅で重み付けして出口リレーを選び、2 つのサー�
 
 ## クイックスタート
 
-リリースパッケージはまだありません。ソースからビルドしてください（Rust stable は 1.94 以上で、ロックされた依存関係が必要とします。デスクトップアプリには Node.js 20.19+ または 22 LTS と [Tauri 2 の前提条件](https://v2.tauri.app/start/prerequisites/)も必要です）。詳細は [getting-started.md](getting-started.md) と [docs/building.md](../../building.md) を参照してください。
+> **初めての方は [INSTALL.md](INSTALL.md) を読んでください。** macOS、Linux、Windows でのリリースのダウンロードまたはソースからのビルドを、動作確認まで含めて順を追って説明しています。以下のセクションは簡易版です。
+
+**リリースパッケージ**（macOS、Linux、Windows 向けのデスクトップインストーラーと、CLI + デーモンのアーカイブ）は、バージョンタグ `0.9.8` 以降の各 GitHub プレリリースに添付されます。ファイル名、チェックサムの検証、署名のないビルドに対する Gatekeeper/SmartScreen の手順は [installing.md](installing.md) にあります。まだリリースがない場合は、ソースからビルドしてください。Rust stable（1.94 以上。ロックされた依存関係が必要とします）と、デスクトップアプリには Node.js 20.19+ または 22 LTS と [Tauri 2 の前提条件](https://v2.tauri.app/start/prerequisites/)が必要です。詳細は [getting-started.md](getting-started.md) と [docs/building.md](../../building.md) を参照してください。
 
 ### デスクトップアプリ
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # or: cargo tauri build
@@ -339,6 +341,7 @@ Tor はボランティアが運営する共有の公共リソースです。[Tor
 
 | ドキュメント | 内容 |
 |---|---|
+| [ステップごとのインストール](INSTALL.md) | 初心者向けに、OS ごとのダウンロードまたはビルドの手順 |
 | [はじめに](getting-started.md) | インストール、最初のプール、最初のリクエスト |
 | [ユーザーガイド](user-guide.md) | 各画面（Home、Lanes、Statistics など）、一意な IP とローテーション、ジオプロファイル、ホールシステムモード、リストア |
 | [ホールシステムモード](system-mode.md) | ガイド、保護の説明、制限、復旧。[ヘルパーのインストール](../../system-mode-install.md)、[脅威モデル](../../system-mode-threat-model.md)、[アーキテクチャ](../../system-mode-architecture.md) |

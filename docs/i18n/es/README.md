@@ -25,7 +25,7 @@ Ejecútalo como aplicación de escritorio o como servicio sin interfaz, 24/7.
   <sub>La pantalla Proxies con el inspector. Captura de la interfaz funcionando con el <b>backend de desarrollo (datos de ejemplo)</b>, no con una red Tor real. Tomada el 2026-12-04.</sub>
 </p>
 
-> **Pre-alfa.** El modo de pool de proxies solo está verificado por completo en macOS (Apple Silicon); en Linux solo se ejecutaron el daemon y la CLI de línea de comandos en arm64 y x86_64 (emulado), con Tor real en contenedores Debian 12. **El modo de todo el sistema (whole-system mode) es experimental:** su backend de Linux superó un laboratorio de fugas con captura de paquetes en contenedores Docker (nunca en un escritorio real ni con una tarjeta de red real), los **backends de macOS y Windows nunca se han ejecutado en un sistema real**, y en Windows no se ha probado nada en absoluto (solo compilación cruzada). Todavía no hay versiones publicadas: se compila desde el código fuente. Las interfaces aún pueden cambiar. Detalle por plataforma y por funcionalidad: [Estado](#estado-y-verificación).
+> **Beta (primera versión pública 0.9.8).** El modo de pool de proxies solo está verificado por completo en macOS (Apple Silicon); en Linux solo se ejecutaron el demonio y la CLI en línea de comandos (arm64 y x86_64 emulado), con Tor real en contenedores Debian 12. **El modo de todo el sistema es experimental:** su backend de Linux superó un laboratorio de fugas con captura de paquetes en contenedores Docker (nunca en un escritorio real ni con una tarjeta de red real), los **backends de macOS y Windows nunca se han ejecutado en un sistema real**, y en Windows no se ha probado nada (solo compilación cruzada). Los archivos de la versión los genera el workflow de publicación al subir una etiqueta de versión (la primera es `0.9.8`, una versión preliminar con instaladores sin firmar; véase [Inicio rápido](#inicio-rápido)); si la página de releases de este repositorio aún no muestra ninguna, compile desde el código fuente. Las interfaces pueden cambiar. Detalle por plataforma y función: [Estado](#estado-y-verificación).
 
 > **No es un producto oficial del Tor Project.** Cirquora es un proyecto independiente, sin afiliación, respaldo ni patrocinio del Tor Project. «Tor» es una marca registrada del Tor Project, Inc.
 
@@ -133,12 +133,14 @@ Lo que esto **no** te da:
 
 ## Inicio rápido
 
-Todavía no hay paquetes de versión. Compila desde el código fuente: Rust estable (al menos 1.94, que necesitan las dependencias bloqueadas) y, para la aplicación de escritorio, Node.js 20.19+ o 22 LTS y los [requisitos previos de Tauri 2](https://v2.tauri.app/start/prerequisites/). Detalles completos: [getting-started.md](getting-started.md) y [docs/building.md](../../building.md).
+> **¿Eres nuevo? Sigue [INSTALL.md](INSTALL.md):** instrucciones paso a paso para descargar una versión o compilar desde el código fuente en macOS, Linux y Windows, con una comprobación de que funciona. Las secciones de abajo son la versión corta.
+
+Los **paquetes de versión** (instaladores de escritorio para macOS, Linux y Windows, y archivos de CLI + daemon) se adjuntan a la pre-release de GitHub de cada etiqueta de versión, a partir de `0.9.8`; los nombres de archivo, la verificación de sumas de comprobación y los pasos de Gatekeeper/SmartScreen para las compilaciones sin firmar están en [docs/installing.md](installing.md). Si todavía no hay versión publicada, compila desde el código fuente: Rust estable (al menos 1.94, que necesitan las dependencias bloqueadas) y, para la aplicación de escritorio, Node.js 20.19+ o 22 LTS y los [requisitos previos de Tauri 2](https://v2.tauri.app/start/prerequisites/). Detalles completos: [docs/getting-started.md](getting-started.md) y [docs/building.md](../../building.md).
 
 ### Aplicación de escritorio
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # or: cargo tauri build
@@ -157,7 +159,7 @@ cirquora system disconnect         # or, if anything is stuck:
 cirquora system restore            # removes every rule, route, TUN device and DNS override; works without the daemon
 ```
 
-Lee primero [docs/system-mode.md](system-mode.md). El backend de Linux se verificó en un laboratorio de fugas con Docker y en una máquina virtual real Debian 12 (arm64) con systemd y Tor real ([linux-verification.md](../../linux-verification.md)); **no confíes todavía en macOS ni en Windows** (nunca se ha ejecutado en un sistema real). No existe una versión empaquetada; el paquete de escritorio compilado con `scripts/build.sh` incluye los binarios del helper y el botón **Install background service** los instala ([docs/system-mode-desktop.md](../../system-mode-desktop.md#4-packaging-tauri-resources)).
+Lee primero [docs/system-mode.md](system-mode.md). El backend de Linux se verificó en un laboratorio de fugas con Docker y en una máquina virtual real Debian 12 (arm64) con systemd y Tor real ([linux-verification.md](../../linux-verification.md)); **no confíes todavía en macOS ni en Windows** (nunca se ha ejecutado en un sistema real). Todavía no hay una versión empaquetada; el paquete de escritorio compilado con `scripts/build.sh` incluye los binarios del helper y el botón **Install background service** los instala ([docs/system-mode-desktop.md](../../system-mode-desktop.md#4-packaging-tauri-resources)).
 
 ### Script de compilación
 
@@ -340,6 +342,7 @@ Hoja de ruta: [docs/roadmap.md](../../roadmap.md).
 
 | Documento | Contenido |
 |---|---|
+| [Instalación paso a paso](INSTALL.md) | Descargar o compilar, según el sistema operativo, para principiantes |
 | [Primeros pasos](getting-started.md) | Instalación, primer pool, primera petición |
 | [Guía de usuario](user-guide.md) | Cada pantalla (Home, Lanes, Statistics, ...), IP única y rotación, perfiles geo, whole-system mode, restauración |
 | [Whole-system mode](system-mode.md) | Guía, protección explicada, límites, recuperación; [instalación del helper](../../system-mode-install.md), [modelo de amenazas](../../system-mode-threat-model.md), [arquitectura](../../system-mode-architecture.md) |

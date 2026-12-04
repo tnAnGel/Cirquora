@@ -25,7 +25,7 @@ Execute-o como aplicativo desktop ou como serviço headless, 24 horas por dia.
   <sub>A tela Proxies com o inspetor. Captura de tela da interface rodando com o <b>backend de desenvolvimento (dados de exemplo)</b>, não em uma rede Tor real. Capturada em 2026-12-04.</sub>
 </p>
 
-> **Pré-alfa.** O modo de pool de proxies está totalmente verificado apenas no macOS (Apple Silicon); no Linux foram executados apenas o daemon e a CLI de linha de comando em arm64 e x86_64 (emulado), com Tor real em contêineres Debian 12. **O modo de sistema inteiro (whole-system mode) é experimental:** seu backend Linux passou em um laboratório de vazamentos com captura de pacotes em contêineres Docker (nunca em um desktop real nem com uma placa de rede real), os **backends de macOS e Windows nunca foram executados em um sistema real**, e nada aqui foi testado no Windows (apenas compilação cruzada). Ainda não há versões publicadas: você compila a partir do código-fonte. As interfaces ainda podem mudar. Detalhes por plataforma e por recurso: [Status](#status-e-verificação).
+> **Beta (primeira versão pública 0.9.8).** O modo de pool de proxies está totalmente verificado apenas no macOS (Apple Silicon); no Linux só foram executados o daemon e a CLI em linha de comando (arm64 e x86_64 emulado), com Tor real em contêineres Debian 12. **O modo de sistema inteiro é experimental:** seu backend de Linux passou por um laboratório de vazamentos com captura de pacotes em contêineres Docker (nunca em um desktop real nem com uma placa de rede real), os **backends de macOS e Windows nunca foram executados em um sistema real**, e nada foi testado no Windows aqui (apenas compilação cruzada). Os arquivos da versão são gerados pelo workflow de release quando uma tag de versão é enviada (a primeira é `0.9.8`, uma pré-versão com instaladores sem assinatura; veja [Início rápido](#início-rápido)); se a página de releases deste repositório ainda não mostrar nenhuma, compile a partir do código-fonte. As interfaces ainda podem mudar. Detalhes por plataforma e recurso: [Status](#status-e-verificação).
 
 > **Não é um produto oficial do Tor Project.** O Cirquora é um projeto independente, sem afiliação, aval ou patrocínio do Tor Project. "Tor" é uma marca registrada do Tor Project, Inc.
 
@@ -133,12 +133,14 @@ O que isso **não** garante:
 
 ## Início rápido
 
-Ainda não há pacotes de versão. Compile a partir do código-fonte: Rust stable (pelo menos 1.94, exigido pelas dependências travadas) e, para o aplicativo desktop, Node.js 20.19+ ou 22 LTS e os [pré-requisitos do Tauri 2](https://v2.tauri.app/start/prerequisites/). Detalhes completos: [getting-started.md](getting-started.md) e [docs/building.md](../../building.md).
+> **Novo por aqui? Siga o [INSTALL.md](INSTALL.md):** instruções passo a passo para baixar uma versão ou compilar a partir do código-fonte no macOS, Linux e Windows, com uma conferência de que funciona. As seções abaixo são a versão curta.
+
+Os **pacotes de versão** (instaladores desktop para macOS, Linux e Windows, e arquivos com CLI + daemon) são anexados à pré-versão do GitHub de cada tag de versão, a partir da `0.9.8`; os nomes dos arquivos, a verificação de checksum e os passos do Gatekeeper/SmartScreen para as compilações não assinadas estão em [installing.md](installing.md). Se ainda não houver versão publicada, compile a partir do código-fonte: Rust stable (pelo menos 1.94, exigido pelas dependências travadas) e, para o aplicativo desktop, Node.js 20.19+ ou 22 LTS e os [pré-requisitos do Tauri 2](https://v2.tauri.app/start/prerequisites/). Detalhes completos: [getting-started.md](getting-started.md) e [docs/building.md](../../building.md).
 
 ### Aplicativo desktop
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # or: cargo tauri build
@@ -340,6 +342,7 @@ Roadmap: [docs/roadmap.md](../../roadmap.md).
 
 | Documento | O que contém |
 |---|---|
+| [Instalação passo a passo](INSTALL.md) | Baixar ou compilar, por sistema operacional, para iniciantes |
 | [Primeiros passos](getting-started.md) | Instalação, primeiro pool, primeira requisição |
 | [Guia do usuário](user-guide.md) | Todas as telas (Home, Lanes, Statistics, ...), IP único e rotação, perfis geográficos, modo de sistema inteiro, restore |
 | [Modo de sistema inteiro](system-mode.md) | Guia, proteção explicada, limites, recuperação; [instalação do helper](../../system-mode-install.md), [modelo de ameaças](../../system-mode-threat-model.md), [arquitetura](../../system-mode-architecture.md) |

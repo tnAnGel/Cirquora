@@ -25,7 +25,7 @@ Als Desktop-App oder als Headless-Dienst im Dauerbetrieb (24/7) nutzbar.
   <sub>Der Bildschirm „Proxies“ mit Inspector. Screenshot der Oberfläche, die gegen das <b>Entwicklungs-Backend (Beispieldaten)</b> läuft, nicht gegen ein echtes Tor-Netzwerk. Aufgenommen am 2026-12-04.</sub>
 </p>
 
-> **Pre-Alpha.** Der Modus Proxy pool ist nur unter macOS (Apple Silicon) vollständig verifiziert; unter Linux wurden nur der Headless-Daemon und die CLI für arm64 und x86_64 (emuliert) ausgeführt, mit Live-Tor in Debian-12-Containern. **Der Whole-system mode (Ganzsystemmodus) ist experimentell:** Sein Linux-Backend bestand ein Paketmitschnitt-Leak-Labor in Docker-Containern (nie auf einem echten Desktop oder mit einer echten NIC), die **Backends für macOS und Windows wurden nie gegen ein echtes System ausgeführt**, und unter Windows wurde hier überhaupt nichts getestet (nur cross-kompiliert). Es gibt noch keine Releases: Sie bauen aus dem Quellcode. Schnittstellen können sich noch ändern. Details je Plattform und Funktion: [Status](#status-und-verifizierung).
+> **Beta (erste öffentliche Version 0.9.8).** Der Proxy-Pool-Modus ist nur unter macOS (Apple Silicon) vollständig verifiziert; unter Linux wurden nur der Kommandozeilen-Daemon und die CLI ausgeführt (arm64 und x86_64 emuliert), mit echtem Tor in Debian-12-Containern. **Der Modus „Gesamtes System“ ist experimentell:** Sein Linux-Backend hat in Docker-Containern ein Leak-Labor mit Paketmitschnitt bestanden (nie auf einem echten Desktop oder mit echter Netzwerkkarte), die **Backends für macOS und Windows wurden nie auf einem echten System ausgeführt**, und unter Windows wurde hier überhaupt nichts getestet (nur Cross-Kompilierung). Release-Dateien erzeugt der Release-Workflow, wenn ein Versions-Tag gepusht wird (das erste ist `0.9.8`, ein Pre-Release mit unsignierten Installern; siehe [Schnellstart](#schnellstart)); zeigt die Releases-Seite dieses Repositorys noch kein Release, bauen Sie aus dem Quellcode. Schnittstellen können sich noch ändern. Details je Plattform und Funktion: [Status](#status-und-verifizierung).
 
 > **Kein offizielles Produkt des Tor Project.** Cirquora ist ein unabhängiges Projekt und steht in keiner Verbindung zum Tor Project, wird weder von diesem unterstützt noch gesponsert. „Tor“ ist eine Marke des Tor Project, Inc.
 
@@ -133,12 +133,14 @@ Was dies **nicht** leistet:
 
 ## Schnellstart
 
-Es gibt noch keine Release-Pakete. Bauen Sie aus dem Quellcode: Rust stable (mindestens 1.94, das die gesperrten Abhängigkeiten benötigen) und, für die Desktop-App, Node.js 20.19+ oder 22 LTS sowie die [Tauri-2-Voraussetzungen](https://v2.tauri.app/start/prerequisites/). Einzelheiten: [getting-started.md](getting-started.md) und [docs/building.md](../../building.md) (englisch).
+> **Neu hier? Folgen Sie [INSTALL.md](INSTALL.md):** Schritt-für-Schritt-Anleitung zum Herunterladen eines Releases oder zum Bauen aus dem Quellcode unter macOS, Linux und Windows, mit einer Kontrolle, ob alles funktioniert. Die folgenden Abschnitte sind die Kurzfassung.
+
+**Release-Pakete** (Desktop-Installationsprogramme für macOS, Linux und Windows sowie CLI- und Daemon-Archive) hängen am GitHub-Pre-Release jedes Versions-Tags, beginnend mit `0.9.8`; Dateinamen, Prüfsummenkontrolle und die Gatekeeper-/SmartScreen-Schritte für die nicht signierten Builds stehen in [docs/installing.md](installing.md). Gibt es noch kein Release, bauen Sie aus dem Quellcode: Rust stable (mindestens 1.94, das die gesperrten Abhängigkeiten benötigen) und, für die Desktop-App, Node.js 20.19+ oder 22 LTS sowie die [Tauri-2-Voraussetzungen](https://v2.tauri.app/start/prerequisites/). Einzelheiten: [docs/getting-started.md](getting-started.md) und [docs/building.md](../../building.md) (englisch).
 
 ### Desktop-App
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # oder: cargo tauri build
@@ -157,7 +159,7 @@ cirquora system disconnect         # oder, falls etwas hängt:
 cirquora system restore            # entfernt jede Regel, Route, jedes TUN-Gerät und jede DNS-Überschreibung; funktioniert ohne den Daemon
 ```
 
-Lesen Sie zuerst [system-mode.md](system-mode.md). Das Linux-Backend wurde in einem Docker-Leak-Labor und in einer echten Debian-12-VM (arm64) mit systemd und echtem Tor verifiziert ([linux-verification.md](../../linux-verification.md), englisch); **verlassen Sie sich noch nicht auf macOS oder Windows** (nie auf einem echten System ausgeführt). Ein verpacktes Release gibt es nicht; das mit `scripts/build.sh` gebaute Desktop-Bundle enthält die Helper-Binärdateien, und die Schaltfläche **Install background service** installiert sie ([docs/system-mode-desktop.md](../../system-mode-desktop.md#4-packaging-tauri-resources), englisch).
+Lesen Sie zuerst [system-mode.md](system-mode.md). Das Linux-Backend wurde in einem Docker-Leak-Labor und in einer echten Debian-12-VM (arm64) mit systemd und echtem Tor verifiziert ([linux-verification.md](../../linux-verification.md), englisch); **verlassen Sie sich noch nicht auf macOS oder Windows** (nie auf einem echten System ausgeführt). Ein verpacktes Release gibt es noch nicht; das mit `scripts/build.sh` gebaute Desktop-Bundle enthält die Helper-Binärdateien, und die Schaltfläche **Install background service** installiert sie ([docs/system-mode-desktop.md](../../system-mode-desktop.md#4-packaging-tauri-resources), englisch).
 
 ### Build-Skript
 
@@ -340,6 +342,7 @@ Vollständiger Index: [Dokumentationsindex](index.md).
 
 | Dokument | Inhalt |
 |---|---|
+| [Installation Schritt für Schritt](INSTALL.md) | Herunterladen oder bauen, je Betriebssystem, für Einsteiger |
 | [Erste Schritte](getting-started.md) | Installation, erster Pool, erste Anfrage |
 | [Benutzerhandbuch](user-guide.md) | Jeder Bildschirm (Home, Lanes, Statistics, ...), eindeutige IP und Rotation, Geo-Profile, Whole-system mode, Wiederherstellung |
 | [Whole-system mode](system-mode.md) | Handbuch, Schutz erklärt, Grenzen, Wiederherstellung; [Installation des Helpers](../../system-mode-install.md), [Bedrohungsmodell](../../system-mode-threat-model.md), [Architektur](../../system-mode-architecture.md) (die drei letzten englisch) |

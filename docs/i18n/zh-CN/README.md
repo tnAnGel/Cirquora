@@ -25,7 +25,7 @@
   <sub>带检查器的“Proxies”界面。截图为 UI 连接<b>开发用后端(示例数据)</b>时的画面,并非真实的 Tor 网络。拍摄于 2026-12-04。</sub>
 </p>
 
-> **Pre-alpha(预览早期阶段)。** 代理池模式仅在 macOS(Apple Silicon)上得到完整验证;在 Linux 上只运行过 arm64 和 x86_64(模拟)的命令行守护进程和 CLI,是在 Debian 12 容器中使用真实 Tor 运行的。**整机模式是实验性的:**它的 Linux 后端在 Docker 容器中通过了抓包泄漏实验(从未在真实桌面或真实网卡上运行),**macOS 和 Windows 后端从未针对真实系统运行过**,Windows 上则根本没有测试过任何内容(仅做过交叉编译)。目前尚无发布版本:需要从源码构建。接口仍可能变化。各平台和各功能的详细情况:[状态与验证](#状态与验证)。
+> **Beta(首个公开版本 0.9.8)。** 代理池模式仅在 macOS(Apple Silicon)上得到完整验证;在 Linux 上只运行了命令行守护进程和 CLI(arm64,以及模拟运行的 x86_64),使用 Debian 12 容器中的真实 Tor。**“整个系统”模式是实验性的:** 其 Linux 后端在 Docker 容器中通过了带抓包的泄漏实验室测试(从未在真实桌面或真实网卡上运行),**macOS 和 Windows 后端从未在真实系统上运行过**,在 Windows 上这里没有做过任何测试(仅交叉编译)。发布文件由发布工作流在推送版本标签时生成(第一个是 `0.9.8`,带未签名安装包的预发布版本;见[快速开始](#快速开始));如果本仓库的 Releases 页面还没有发布版本,请从源码构建。接口仍可能变化。各平台和各功能的详细情况见[状态](#状态与验证)。
 
 > **并非 Tor Project 官方产品。** Cirquora 是独立项目,与 Tor Project 没有隶属、认可或赞助关系。“Tor”是 Tor Project, Inc. 的商标。
 
@@ -133,12 +133,14 @@ Tor 按带宽加权选择出口中继,并且**不承诺**两条线路会得到�
 
 ## 快速开始
 
-目前没有发布包。请从源码构建(Rust stable,至少 1.94,这是已锁定的依赖项所需要的;桌面应用还需要 Node.js 20.19+ 或 22 LTS,以及 [Tauri 2 先决条件](https://v2.tauri.app/start/prerequisites/))。详细说明见:[getting-started.md](getting-started.md) 和 [docs/building.md](../../building.md)。
+> **刚接触?请看 [INSTALL.md](INSTALL.md):** 分步说明如何在 macOS、Linux 和 Windows 上下载发布版或从源码构建,并包含确认可用的检查。下面各节是简短版本。
+
+**发布包**(适用于 macOS、Linux 和 Windows 的桌面安装包,以及 CLI + 守护进程压缩包)会附在从 `0.9.8` 起每个版本标签对应的 GitHub 预发布版本上;文件名、校验和验证,以及未签名构建所需的 Gatekeeper/SmartScreen 步骤见 [installing.md](installing.md)。如果还没有发布版,请从源码构建:Rust stable(至少 1.94,这是已锁定的依赖项所需要的);桌面应用还需要 Node.js 20.19+ 或 22 LTS,以及 [Tauri 2 先决条件](https://v2.tauri.app/start/prerequisites/)。详细说明见:[getting-started.md](getting-started.md) 和 [docs/building.md](../../building.md)。
 
 ### 桌面应用
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # 或:cargo tauri build
@@ -340,6 +342,7 @@ Tor 是由志愿者运营的共享公共资源。请依照 [Tor Project 的准�
 
 | 文档 | 内容 |
 |---|---|
+| [分步安装](INSTALL.md) | 面向新手,按操作系统说明下载或构建 |
 | [快速上手](getting-started.md) | 安装、第一个代理池、第一个请求 |
 | [用户指南](user-guide.md) | 每个界面(Home、Lanes、Statistics 等)、唯一 IP 与轮换、地理配置文件、整机模式、恢复 |
 | [整机模式](system-mode.md) | 指南、保护详解、局限、恢复;[安装 helper](../../system-mode-install.md)、[威胁模型](../../system-mode-threat-model.md)、[架构](../../system-mode-architecture.md) |

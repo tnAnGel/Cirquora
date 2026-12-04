@@ -25,7 +25,7 @@
   <sub>인스펙터가 열린 Proxies 화면입니다. 실제 Tor 네트워크가 아니라 <b>개발용 백엔드(샘플 데이터)</b>로 실행한 UI의 스크린샷입니다. 2026-12-04에 촬영했습니다.</sub>
 </p>
 
-> **프리알파.** 프록시 풀 모드는 macOS(Apple Silicon)에서만 완전히 검증되었습니다. Linux에서는 arm64와 x86_64(에뮬레이션) 명령줄 데몬과 CLI만 Debian 12 컨테이너에서 실제 Tor로 실행했습니다. **Whole-system mode는 실험적입니다.** Linux 백엔드는 Docker 컨테이너의 패킷 캡처 누출 랩을 통과했지만(실제 데스크톱이나 실제 NIC에서는 한 번도 시험하지 않음), **macOS와 Windows 백엔드는 실제 시스템에서 한 번도 실행된 적이 없고**, 여기의 어떤 것도 Windows에서는 전혀 테스트되지 않았습니다(크로스 컴파일만 함). 아직 릴리스가 없으므로 소스에서 직접 빌드해야 합니다. 인터페이스는 변경될 수 있습니다. 플랫폼별, 기능별 세부 내용은 [상태](#상태와-검증)를 참고하십시오.
+> **베타(첫 공개 버전 0.9.8).** 프록시 풀 모드는 macOS(Apple Silicon)에서만 완전히 검증되었습니다. Linux에서는 명령줄 데몬과 CLI(arm64와 에뮬레이션된 x86_64)만 Debian 12 컨테이너의 실제 Tor로 실행했습니다. **전체 시스템 모드는 실험적입니다.** Linux 백엔드는 Docker 컨테이너에서 패킷 캡처 기반 누출 실험을 통과했지만(실제 데스크톱이나 실제 NIC에서는 한 번도 실행하지 않음), **macOS와 Windows 백엔드는 실제 시스템에서 한 번도 실행된 적이 없고**, Windows에서는 여기서 아무것도 테스트하지 않았습니다(크로스 컴파일만 함). 릴리스 파일은 버전 태그를 푸시하면 릴리스 워크플로가 만듭니다(첫 번째는 `0.9.8`, 서명되지 않은 설치 프로그램의 프리릴리스이며 [빠른 시작](#빠른-시작) 참조). 이 저장소의 릴리스 페이지에 아직 릴리스가 없으면 소스에서 빌드하십시오. 인터페이스는 아직 바뀔 수 있습니다. 플랫폼별·기능별 자세한 내용은 [상태](#상태와-검증)를 참조하십시오.
 
 > **Tor Project의 공식 제품이 아닙니다.** Cirquora는 독립 프로젝트이며 Tor Project와 제휴, 승인 또는 후원 관계가 없습니다. "Tor"는 Tor Project, Inc.의 상표입니다.
 
@@ -133,12 +133,14 @@ Tor는 대역폭에 가중치를 두어 출구 릴레이를 선택하며, 서로
 
 ## 빠른 시작
 
-아직 릴리스 패키지가 없습니다. 소스에서 빌드하십시오. Rust stable(고정된 의존성이 요구하는 1.94 이상)과, 데스크톱 앱에는 Node.js 20.19+ 또는 22 LTS 및 [Tauri 2 사전 요구 사항](https://v2.tauri.app/start/prerequisites/)이 필요합니다. 자세한 내용은 [getting-started.md](getting-started.md)와 [docs/building.md](../../building.md)를 참고하십시오.
+> **처음이라면 [INSTALL.md](INSTALL.md)를 따라 하십시오.** macOS, Linux, Windows에서 릴리스를 내려받거나 소스에서 빌드하는 방법을 동작 확인까지 포함해 단계별로 설명합니다. 아래 섹션은 요약본입니다.
+
+**릴리스 패키지**(macOS, Linux, Windows용 데스크톱 설치 파일과 CLI + 데몬 아카이브)는 `0.9.8`부터 각 버전 태그의 GitHub 프리릴리스에 첨부됩니다. 파일 이름, 체크섬 검증, 서명되지 않은 빌드를 위한 Gatekeeper/SmartScreen 절차는 [installing.md](installing.md)에 있습니다. 아직 릴리스가 없다면 소스에서 빌드하십시오. Rust stable(고정된 의존성이 요구하는 1.94 이상)과, 데스크톱 앱에는 Node.js 20.19+ 또는 22 LTS 및 [Tauri 2 사전 요구 사항](https://v2.tauri.app/start/prerequisites/)이 필요합니다. 자세한 내용은 [getting-started.md](getting-started.md)와 [docs/building.md](../../building.md)를 참고하십시오.
 
 ### 데스크톱 앱
 
 ```sh
-git clone <this repository> && cd Cirquora
+git clone https://github.com/tnAnGel/Cirquora.git && cd Cirquora
 cd apps/desktop/ui && npm ci && cd ../src-tauri
 cargo install tauri-cli --version "^2" --locked
 cargo tauri dev                      # 또는: cargo tauri build
@@ -340,6 +342,7 @@ Tor는 자원봉사자가 운영하는 공유 공공 자원입니다. [Tor Proje
 
 | 문서 | 내용 |
 |---|---|
+| [단계별 설치](INSTALL.md) | 초보자를 위한 운영체제별 다운로드 또는 빌드 방법 |
 | [시작하기](getting-started.md) | 설치, 첫 풀, 첫 요청 |
 | [사용자 가이드](user-guide.md) | 모든 화면(Home, Lanes, Statistics 등), 고유 IP와 교체, 지역 프로필, whole-system mode, 복구 |
 | [Whole-system mode](system-mode.md) | 가이드, 보호 설명, 한계, 복구. [helper 설치](../../system-mode-install.md), [위협 모델](../../system-mode-threat-model.md), [아키텍처](../../system-mode-architecture.md) |
