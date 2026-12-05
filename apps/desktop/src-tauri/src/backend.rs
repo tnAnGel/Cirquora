@@ -598,6 +598,8 @@ mod split_tests {
         assert_eq!(main.calls(), ["ping"]);
     }
 
+    // The grant over the gateway's control socket exists on unix only.
+    #[cfg(unix)]
     #[tokio::test]
     async fn a_failed_authorisation_stops_the_disconnect_before_the_service_hears_of_it() {
         let main = Fake::new("main", Value::Null);

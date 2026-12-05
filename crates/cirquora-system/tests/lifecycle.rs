@@ -313,10 +313,10 @@ async fn settings_are_validated_and_applied_live_or_on_reconnect() {
     );
     rig.ctl
         .wait_for(Duration::from_secs(10), |s| {
-            s.lanes_alive == 12 && s.lanes_total == 12
+            s.lanes_alive == 12 && s.lanes_total == 12 && s.state == SystemState::Connected
         })
         .await
-        .expect("12 lanes");
+        .expect("12 lanes and Connected");
     assert_eq!(rig.ctl.status().state, SystemState::Connected);
     assert!(
         rig.ev()
@@ -401,7 +401,15 @@ async fn stats_hook_receives_statuses_and_events() {
     rig.ctl.add_hook(h.clone());
     rig.up().await;
     rig.ctl.disconnect(false).await.unwrap();
-    tokio::time::sleep(Duration::from_millis(100)).await;
+    // Hooks are fed from a background task: poll instead of sleeping a fixed time.
+    for _ in 0..200 {
+        if h.0.load(std::sync::atomic::Ordering::SeqCst) >= 3
+            && h.1.load(std::sync::atomic::Ordering::SeqCst) >= 6
+        {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(25)).await;
+    }
     assert!(h.0.load(std::sync::atomic::Ordering::SeqCst) >= 3);
     assert!(h.1.load(std::sync::atomic::Ordering::SeqCst) >= 6);
 }
