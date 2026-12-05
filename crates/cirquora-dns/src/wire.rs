@@ -10,7 +10,7 @@
 //! cross-checked in tests against `simple-dns` as an independent parser/oracle.
 //!
 //! Everything here is total: no function panics on any input (slice access is bounds-checked
-//! through [`Cursor`]); property tests feed arbitrary bytes.
+//! through `Cursor`); property tests feed arbitrary bytes.
 
 pub const HEADER_LEN: usize = 12;
 /// Largest message we accept at all (a 64 KiB TCP frame is the protocol maximum; no sane query

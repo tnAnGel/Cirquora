@@ -454,7 +454,7 @@ pub mod windows {
     }
 }
 
-/// Where a client connects. Tests inject duplex streams through [`Connector`] instead.
+/// Where a client connects. Tests inject duplex streams through `Connector` (see the client module) instead.
 #[derive(Clone, Debug)]
 pub struct Endpoint {
     pub path: String,

@@ -1,6 +1,6 @@
 //! TUN device acquisition. The privileged helper creates the interface; the unprivileged daemon only receives
 //! a packet device. On unix that is a file descriptor handed over by the helper (SCM_RIGHTS) wrapped in
-//! [`FdTun`]; in tests it is an in-memory pair.
+//! `FdTun`; in tests it is an in-memory pair.
 
 use crate::error::SystemError;
 use async_trait::async_trait;

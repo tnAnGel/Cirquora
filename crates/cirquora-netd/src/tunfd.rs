@@ -7,7 +7,7 @@
 //! * **Windows**: the Wintun session is SYSTEM-only, so the helper keeps it and exposes a framed packet channel
 //!   over an authenticated data pipe (see [`crate::datapipe`]).
 //!
-//! The only `unsafe` in this module is [`attach_linux_tun`]: one `ioctl(TUNSETIFF)` on a descriptor we just
+//! The only `unsafe` in this module is `attach_linux_tun`: one `ioctl(TUNSETIFF)` on a descriptor we just
 //! opened, with a zeroed `ifreq` we own (see the SAFETY comments).
 
 use crate::datapipe::{PacketPort, PipeTun};

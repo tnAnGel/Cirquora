@@ -72,7 +72,7 @@ impl PacketPort for SyncPortAdapter {
     }
 }
 
-/// In-memory port: what the "applications" send is readable through [`LoopbackPort::app_recv`] and vice versa.
+/// In-memory port: what the "applications" send is readable through [`LoopbackApp::from_tun`] and vice versa.
 /// Used by the mock backend and the tests.
 pub struct LoopbackPort {
     to_helper: tokio::sync::Mutex<mpsc::Receiver<Vec<u8>>>,

@@ -8,7 +8,9 @@ use cirquora_core::{
 use cirquora_daemon::IpcHandler;
 use cirquora_daemon::{Manager, ManagerConfig};
 use cirquora_desktop_lib::api::{Api, UiOverview};
-use cirquora_desktop_lib::backend::{Backend, BackendKind, Embedded, Remote};
+#[cfg(unix)]
+use cirquora_desktop_lib::backend::Remote;
+use cirquora_desktop_lib::backend::{Backend, BackendKind, Embedded};
 use cirquora_desktop_lib::events::{
     self, Flags, Sink, EV_ENGINE, EV_GEOIP, EV_GEOIP_UPDATED, EV_STATS, EV_STATUS,
 };

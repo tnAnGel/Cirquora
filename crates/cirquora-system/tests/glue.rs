@@ -1,8 +1,12 @@
 mod common;
 
 use async_trait::async_trait;
-use cirquora_netd::{Engine, MockBackend, NetPlan};
-use cirquora_system::{LanForwarder, MemTunProvider, SystemConfig, SystemController, TunProvider};
+#[cfg(unix)]
+use cirquora_netd::NetPlan;
+use cirquora_netd::{Engine, MockBackend};
+#[cfg(unix)]
+use cirquora_system::TunProvider;
+use cirquora_system::{LanForwarder, MemTunProvider, SystemConfig, SystemController};
 use cirquora_tunstack::TunDevice;
 use common::*;
 use std::net::{Ipv4Addr, SocketAddrV4};

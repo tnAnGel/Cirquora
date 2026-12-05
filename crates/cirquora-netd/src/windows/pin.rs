@@ -6,7 +6,7 @@
 //! denies writes and deletes for the whole time between hashing and loading. An empty pin means "refuse": the
 //! maintainer fills the table from the official release (see `docs/system-mode-windows.md`, "Wintun").
 
-/// The Wintun release the pins belong to (https://www.wintun.net/). Documentation only.
+/// The Wintun release the pins belong to (<https://www.wintun.net/>). Documentation only.
 pub const WINTUN_VERSION: &str = "0.14.1";
 
 /// `(target arch, lower-case hex SHA-256 of that arch's wintun.dll)`. EMPTY until a maintainer pins the release
