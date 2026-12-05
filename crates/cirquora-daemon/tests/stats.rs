@@ -164,10 +164,21 @@ async fn report_totals_match_metrics_counters_and_attribution_rule() {
     m.stop_many(&ids).await;
     m.engine_stop().await.unwrap();
 
-    let rep = m
-        .stats_report(StatsRange::All, ExitSort::Traffic, Some(1000), 0)
-        .await
-        .unwrap();
+    // The uptime is booked by the engine watcher when it sees the state leave Ready, which
+    // happens a moment after `engine_stop` returns: poll instead of reading once.
+    let mut rep;
+    let mut waited = 0;
+    loop {
+        rep = m
+            .stats_report(StatsRange::All, ExitSort::Traffic, Some(1000), 0)
+            .await
+            .unwrap();
+        if rep.overview.totals.engine_uptime_secs >= 1 || waited >= 100 {
+            break;
+        }
+        waited += 1;
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
     let t = &rep.overview.totals;
 
     // 1. totals == the metrics aggregator's counters, exactly

@@ -1159,11 +1159,12 @@ fn data_dir() -> String {
     if let Some(d) = std::env::var_os("CIRQUORA_DATA_DIR").filter(|v| !v.is_empty()) {
         return Path::new(&d).display().to_string();
     }
+    #[cfg(target_os = "windows")]
+    let p = std::env::var_os("APPDATA").map(|a| std::path::PathBuf::from(a).join("Cirquora"));
+    #[cfg(not(target_os = "windows"))]
     let home = std::env::var_os("HOME").map(std::path::PathBuf::from);
     #[cfg(target_os = "macos")]
     let p = home.map(|h| h.join("Library/Application Support/Cirquora"));
-    #[cfg(target_os = "windows")]
-    let p = std::env::var_os("APPDATA").map(|a| std::path::PathBuf::from(a).join("Cirquora"));
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     let p = std::env::var_os("XDG_DATA_HOME")
         .filter(|v| !v.is_empty())

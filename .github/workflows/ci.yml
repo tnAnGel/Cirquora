@@ -114,7 +114,7 @@ jobs:
       # green run (then set test_experimental to false in the matrix). Live-network tests are #[ignore]d in the code.
       - name: Test
         continue-on-error: ${{ matrix.test_experimental }}
-        run: cargo test --workspace --all-features --locked
+        run: cargo test --workspace --all-features --locked --no-fail-fast
       # Default features too (what release binaries use): all-features adds mock-engine/http-api on top.
       - name: Clippy (default features)
         run: cargo clippy --workspace --all-targets --locked -- -D warnings

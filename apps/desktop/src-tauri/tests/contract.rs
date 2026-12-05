@@ -4,7 +4,9 @@
 use cirquora_core::{
     AppSettings, EngineState, GroupConfig, GroupId, Overridable, Protocol, ProxyConfig, ProxyId,
 };
-use cirquora_daemon::{IpcHandler, Manager, ManagerConfig};
+#[cfg(unix)]
+use cirquora_daemon::IpcHandler;
+use cirquora_daemon::{Manager, ManagerConfig};
 use cirquora_desktop_lib::api::{Api, UiOverview};
 use cirquora_desktop_lib::backend::{Backend, BackendKind, Embedded, Remote};
 use cirquora_desktop_lib::events::{
@@ -12,7 +14,9 @@ use cirquora_desktop_lib::events::{
 };
 use cirquora_desktop_lib::secrets::{KeychainResolver, MemoryStore, SecretStore};
 use cirquora_engine::{MockBehavior, MockEngine};
-use cirquora_ipc::{Command, Endpoint, IpcServer, ServerConfig};
+use cirquora_ipc::Command;
+#[cfg(unix)]
+use cirquora_ipc::{Endpoint, IpcServer, ServerConfig};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -240,6 +244,8 @@ async fn profile_export_import_roundtrip() {
     mgr.shutdown().await;
 }
 
+// Unix-domain socket in /tmp: the Windows transport is covered by the IPC crate's own tests.
+#[cfg(unix)]
 #[tokio::test]
 async fn remote_backend_over_ipc() {
     let dir = tempfile::Builder::new()
@@ -574,6 +580,8 @@ async fn geoip_status_command_and_forwarded_events() {
 
 // ------------------------------------------------------------------ statistics
 
+// Unix-domain socket in /tmp: the Windows transport is covered by the IPC crate's own tests.
+#[cfg(unix)]
 #[tokio::test]
 async fn stats_commands_over_embedded_and_remote_with_validation() {
     use cirquora_core::{ExitSort, StatsRange};

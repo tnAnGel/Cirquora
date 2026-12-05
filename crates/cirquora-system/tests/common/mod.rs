@@ -217,6 +217,19 @@ impl Rig {
         self.ev().iter().filter(|e| f(e)).count()
     }
 
+    /// Events are recorded a moment after the state they describe changes: wait (up to 5 s) until at least
+    /// `at_least` events match, then return the count. Reading the log right after `wait_state` can miss them.
+    pub async fn wait_events(&self, at_least: usize, f: impl Fn(&SystemEvent) -> bool) -> usize {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        loop {
+            let n = self.count_ev(&f);
+            if n >= at_least || std::time::Instant::now() >= deadline {
+                return n;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        }
+    }
+
     pub fn ops(&self, op: &str) -> usize {
         self.mock.ok_ops().iter().filter(|o| *o == op).count()
     }
