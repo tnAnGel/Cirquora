@@ -341,21 +341,16 @@ async fn concurrent_rotate_stop_start_delete_races_stay_consistent() {
     e.mgr.shutdown().await;
 }
 
+// Only the unix-only tests below ask this (permissions are not enforced the same way elsewhere).
+#[cfg(unix)]
 fn running_as_root() -> bool {
-    #[cfg(unix)]
-    {
-        // SAFETY-free check: a root process can write into a 0555 directory.
-        let d = tempfile::tempdir().unwrap();
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(d.path(), std::fs::Permissions::from_mode(0o555)).unwrap();
-        let w = std::fs::write(d.path().join("x"), b"x").is_ok();
-        std::fs::set_permissions(d.path(), std::fs::Permissions::from_mode(0o755)).unwrap();
-        w
-    }
-    #[cfg(not(unix))]
-    {
-        true
-    }
+    // SAFETY-free check: a root process can write into a 0555 directory.
+    let d = tempfile::tempdir().unwrap();
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(d.path(), std::fs::Permissions::from_mode(0o555)).unwrap();
+    let w = std::fs::write(d.path().join("x"), b"x").is_ok();
+    std::fs::set_permissions(d.path(), std::fs::Permissions::from_mode(0o755)).unwrap();
+    w
 }
 
 /// A read-only data directory (also what a full disk looks like to the opener: the database
